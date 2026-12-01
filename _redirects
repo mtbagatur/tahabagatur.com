@@ -22,3 +22,11 @@
 /menzil /kiris/ 301
 /menzil/ /kiris/ 301
 /menzil/* /kiris/ 301
+
+# Build logs moved from /lab/.
+/lab/canary/ /logs/canary/ 301
+/lab/jetson-orin-pytorch-opencv/ /logs/jetson-orin-pytorch-opencv/ 301
+/tr/lab/canary/ /tr/logs/canary/ 301
+/tr/lab/jetson-orin-pytorch-opencv/ /tr/logs/jetson-orin-pytorch-opencv/ 301
+/lab/* /logs/:splat 301
+/tr/lab/* /tr/logs/:splat 301
