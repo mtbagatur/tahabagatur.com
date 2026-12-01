@@ -59,7 +59,8 @@ test.describe('1. Sitemap, robots.txt & Atom feeds', () => {
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
 
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    expect(locs.length).toBe(SITEMAP_PAGES.length);
+    expect(locs.length).toBe(SITEMAP_PAGES.length + 1); // + the game
+    expect(locs).toContain(BASE_ORIGIN + '/kiris/');
     expect(new Set(locs).size).toBe(locs.length);
     for (const p of SITEMAP_PAGES) {
       expect(locs).toContain(BASE_ORIGIN + p);
@@ -152,7 +153,7 @@ test.describe('2. Clean URLs, redirects, 404 & security headers', () => {
     expect(h['x-frame-options']).toBe('DENY');
     expect(h['referrer-policy']).toBe('strict-origin-when-cross-origin');
     expect(h['content-security-policy']).toContain("default-src 'self'");
-    expect(h['content-security-policy']).toContain('https://static.cloudflareinsights.com/beacon.min.js');
+    expect(h['content-security-policy']).toContain('https://static.cloudflareinsights.com');
     expect(h['content-security-policy']).toContain('https://cloudflareinsights.com');
     expect(h['strict-transport-security']).toMatch(/max-age=\d{7,}/);
 
@@ -420,7 +421,7 @@ test.describe('7. Touch feedback and wide tables', () => {
   test('home page links the Ulak product page in both languages', async ({ page }) => {
     for (const p of ['/', '/tr/']) {
       await page.goto(p);
-      await expect(page.locator('#divan a[href="https://ulak.tahabagatur.com/"]')).toHaveCount(1);
+      await expect(page.locator('#agents a[href="https://ulak.tahabagatur.com/"]')).toHaveCount(1);
     }
   });
 });
