@@ -30,7 +30,7 @@
 <meta name="twitter:description" content="Üretimdeki yapay zekâ sistemlerini ve altındaki altyapıyı kuruyor ve işletiyorum — LLM sunumu, RAG hatları, Kubernetes kümeleri, gözlemlenebilirlik ve uç GPU filoları.">
 <meta name="twitter:image" content="https://tahabagatur.com/og.png?v=4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Crect width='11' height='11' fill='%2316233f'/%3E%3Cpath fill='%23f5f0e6' d='M6 2h1v3H6zM1 5h3v1H1zM5 5h5v1H5zM1 6h1v2H1zM3 6h1v2H3zM5 6h1v2H5zM9 6h1v2H9zM1 8h9v1H1z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/site.css?v=20261127">
+<link rel="stylesheet" href="/assets/site.css?v=20261201">
 <script src="/assets/tema.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tahabagatur.com/#website","name":"Taha Bagatur","url":"https://tahabagatur.com/","inLanguage":["en","tr"]},{"@type":"ProfilePage","@id":"https://tahabagatur.com/tr/#page","url":"https://tahabagatur.com/tr/","inLanguage":"tr","isPartOf":{"@id":"https://tahabagatur.com/#website"},"mainEntity":{"@id":"https://tahabagatur.com/#person"}},{"@type":"Person","@id":"https://tahabagatur.com/#person","name":"Taha Bagatur","alternateName":"Mehmet Taha Bağatur","jobTitle":"Platform Engineer (DevOps / MLOps)","url":"https://tahabagatur.com/","sameAs":["https://www.linkedin.com/in/mtbagatur","https://github.com/mtbagatur","https://x.com/mtbagatur","https://medium.com/@mtbagatur"],"knowsAbout":["AI infrastructure","LLM serving","RAG systems","Kubernetes","Observability","Prometheus","Terraform","Computer vision"]}]}
@@ -46,11 +46,11 @@
       <nav aria-label="Bölümler">
         <a href="/tr/#work">Vakalar</a>
         <a href="/tr/notes/">Notlar</a>
-        <a href="/tr/#divan">Divan</a>
+        <a href="/tr/#agents">Ajanlar</a>
         <a href="/tr/#speaking">Konuşmalar</a>
         <a href="/tr/#ask">Danış bana</a>
       </nav>
-      <button class="tema" type="button" aria-label="Geceye geç" aria-pressed="false" title="Gündüz / gece"><svg class="semse" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></g><circle class="ic" cx="12" cy="12" r="3.2"/></svg><svg class="hilal" viewBox="0 0 24 24" aria-hidden="true"><path class="y" d="M15.5 3.2A9 9 0 1 0 20.8 16 7.2 7.2 0 0 1 15.5 3.2Z"/></svg></button>
+      <button class="tema" type="button" aria-label="Geceye geç" aria-pressed="false" title="Gündüz / gece"><svg class="semse" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></g><circle class="ic" cx="12" cy="12" r="3.2"/></svg><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path class="y" d="M15.5 3.2A9 9 0 1 0 20.8 16 7.2 7.2 0 0 1 15.5 3.2Z"/></svg></button>
       <a class="lang" href="/" hreflang="en" lang="en">English</a>
     </div>
   </div>
@@ -97,18 +97,18 @@
     </div>
   </section>
 
-  <section id="divan" class="divan">
+  <section id="agents" class="agents">
     <div class="wrap">
-      <div class="sh"><span class="k mono">Divan</span><h2>Divan</h2><p class="lead">Küçük bir yapay zekâ ajanı divanıyla çalışıyorum. Her biri bir Osmanlı unvanı taşıyor, çünkü eski unvanlar işi zaten anlatıyor.</p></div>
+      <div class="sh"><span class="k mono">Ajanlar</span><h2>Yapay zekâ ajanlarım</h2><p class="lead">Küçük bir yapay zekâ ajanı ekibiyle çalışıyorum. Her birinin tek ve net bir işi var.</p></div>
       <div class="body">
-        <ul class="council">
-          <li><span class="name">Lala</span><span class="gloss mono">şehzadeleri yetiştiren hoca</span><p><b>Kurmay başkanı.</b> Günü yönlendirir, diğerlerini işte tutar.</p></li>
-          <li><span class="name">Kurmay</span><span class="gloss mono">plan subayı</span><p><b>Planlayıcı.</b> Hedefleri her gün için tek net işe çevirir.</p></li>
-          <li><span class="name">Bekçi</span><span class="gloss mono">gece bekçisi</span><p><b>Muhafız.</b> Riskli her kabuk komutunu çalışmadan önce denetler. <a href="https://github.com/mtbagatur/bekci" rel="noopener">Açık kaynak</a>.</p></li>
-          <li><span class="name">Ulak</span><span class="gloss mono">haberci</span><p><b>Haberci.</b> Gelişmeleri telefonuma taşır. <a href="https://ulak.tahabagatur.com/" rel="noopener">Ürün sayfası</a>.</p></li>
-          <li><span class="name">Tuğra</span><span class="gloss mono">padişahın imzası</span><p><b>Kimlik.</b> Bu siteyi ve profillerimi tek seste tutar.</p></li>
+        <ul class="agent-list">
+          <li><span class="name">Koordinatör</span><span class="gloss mono">yönlendirme</span><p>Günü yönlendirir, diğerlerini işte tutar.</p></li>
+          <li><span class="name">Planlayıcı</span><span class="gloss mono">günlük plan</span><p>Hedefleri her gün için tek net işe çevirir.</p></li>
+          <li><span class="name">Bekçi</span><span class="gloss mono">komut denetimi</span><p>Riskli her kabuk komutunu çalışmadan önce denetler. <a href="https://github.com/mtbagatur/bekci" rel="noopener">Açık kaynak</a>.</p></li>
+          <li><span class="name">Ulak</span><span class="gloss mono">bildirim</span><p>Gelişmeleri telefonuma taşır. <a href="https://ulak.tahabagatur.com/" rel="noopener">Ürün sayfası</a>.</p></li>
+          <li><span class="name">Editör</span><span class="gloss mono">tek ses</span><p>Bu siteyi ve profillerimi tutarlı tutar.</p></li>
         </ul>
-        <p class="aside">Divanın bazı üyeleri özel işlere bakar; bu sayfada yer almazlar. Divan nasıl güvende kalıyor: <a href="/tr/notes/bekci-agent-security">8 günde 223 karar</a>.</p>
+        <p class="aside">Bazı ajanlar özel işlere bakar; bu sayfada yer almazlar. Ajanlar nasıl güvende kalıyor: <a href="/tr/notes/bekci-agent-security">8 günde 223 karar</a>.</p>
       </div>
     </div>
   </section>
@@ -143,7 +143,7 @@
         <li><a href="mailto:taha@tahabagatur.com?subject=Kubernetes%20ve%20GPU%20dugum%20operasyonlari">Güvenilir Kubernetes ve GPU düğümleri</a></li>
         <li><a href="mailto:taha@tahabagatur.com?subject=Gozlemlenebilirlik%20ve%20alarm%20gurultusu">Riski gizlemeden daha az alarm gürültüsü</a></li>
         <li><a href="mailto:taha@tahabagatur.com?subject=Ucta%20bilgisayarli%20goru%20dagitimi">Uçta bilgisayarlı görü</a></li>
-        <li><a href="mailto:taha@tahabagatur.com?subject=Yapay%20zeka%20ajan%20divani">Bir yapay zekâ ajan divanını işletmek</a></li>
+        <li><a href="mailto:taha@tahabagatur.com?subject=Yapay%20zeka%20ajan%20ekibi">Bir yapay zekâ ajan ekibini işletmek</a></li>
       </ul>
     </div>
   </section>
@@ -161,7 +161,7 @@
 <!-- Cloudflare Web Analytics ekleme noktası: Taha site token'ını verdikten sonra etkinleştir. -->
 <!-- <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;TOKEN_FROM_TAHA&quot;}"></script> -->
 <footer>
-  <div class="wrap"><svg class="seal" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><rect class="s-bg" width="11" height="11"/><path class="s-fg" d="M6 2h1v3H6zM1 5h3v1H1zM5 5h5v1H5zM1 6h1v2H1zM3 6h1v2H3zM5 6h1v2H5zM9 6h1v2H9zM1 8h9v1H1z"/></svg><!-- Bagatur: 𐰉𐰍𐰀:𐱃𐰆𐰺, Wilkens 2021 s.136; Clauson 1972 s.313 --><svg class="runes" viewBox="40 300 3850 800" role="img" aria-label="Göktürk harfleriyle Bagatur"><title>Bagatur, Göktürkçe: kahraman</title><path d="M416 1069V652L141 810L87 765Q106 720 116.0 672.0Q126 624 126 570Q126 460 60 355H155Q181 403 197.0 453.5Q213 504 213 565Q213 591 210.0 624.5Q207 658 196 688L416 560V355H506V1069ZM706 1069V1004Q706 962 711.0 927.0Q716 892 732.0 859.0Q748 826 779.0 790.5Q810 755 862 712Q810 669 779.0 633.5Q748 598 732.0 565.0Q716 532 711.0 497.0Q706 462 706 420V355H796V402Q796 447 801.0 480.5Q806 514 825.0 546.0Q844 578 884.0 617.0Q924 656 993 712Q924 768 884.0 807.0Q844 846 825.0 878.0Q806 910 801.0 943.5Q796 977 796 1022V1069ZM1297 1069 1089 841 1297 635V461L1107 616L1063 552L1342 327L1621 552L1577 616L1387 461V635L1595 841L1387 1069ZM1342 993 1482 843 1342 701 1202 843ZM2205 1069 1946 890 1997 817 2205 966V355H2295L2563 544L2514 614L2295 457V1069ZM3232 832Q3138 776 3082.0 716.0Q3026 656 3026 590Q3026 523 3081.5 463.5Q3137 404 3232 349L3279 414Q3197 460 3156.0 506.0Q3115 552 3115 590Q3115 629 3154.5 675.0Q3194 721 3279 767ZM2670 832 2623 767Q2708 721 2747.5 675.0Q2787 629 2787 590Q2787 552 2746.0 506.0Q2705 460 2623 414L2670 349Q2765 404 2820.5 463.5Q2876 523 2876 590Q2876 656 2820.0 716.0Q2764 776 2670 832ZM2906 1069V694H2995V1069ZM3615 1079Q3537 1079 3482.0 1047.5Q3427 1016 3398.0 960.5Q3369 905 3369 832Q3369 777 3382.5 736.0Q3396 695 3409 677H3500Q3487 697 3473.0 739.5Q3459 782 3459 832Q3459 877 3477.0 914.5Q3495 952 3530.5 974.0Q3566 996 3617 996Q3692 996 3735.0 948.0Q3778 900 3778 827Q3778 755 3747.5 708.0Q3717 661 3661 615Q3629 588 3611.0 566.0Q3593 544 3586.5 520.5Q3580 497 3580 468V355H3670V465Q3670 487 3679.0 504.0Q3688 521 3713 542Q3756 578 3791.0 616.5Q3826 655 3847.0 705.0Q3868 755 3868 827Q3868 890 3838.5 948.0Q3809 1006 3752.5 1042.5Q3696 1079 3615 1079Z M1751 490h90v90h-90Z M1751 860h90v90h-90Z"/></svg><span>© 2026 Taha Bagatur · Bursa · Çerez yok.</span> · <a href="/tr/feed.xml">Atom akışı</a> · <a href="/kiriş/">Kiriş</a>, beş dakikalık nefes oyunu</div>
+  <div class="wrap"><svg class="seal" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><rect class="s-bg" width="11" height="11"/><path class="s-fg" d="M6 2h1v3H6zM1 5h3v1H1zM5 5h5v1H5zM1 6h1v2H1zM3 6h1v2H3zM5 6h1v2H5zM9 6h1v2H9zM1 8h9v1H1z"/></svg><!-- Bagatur: 𐰉𐰍𐰀:𐱃𐰆𐰺, Wilkens 2021 s.136; Clauson 1972 s.313 --><svg class="runes" viewBox="40 300 3850 800" role="img" aria-label="Göktürk harfleriyle Bagatur"><title>Bagatur, Göktürkçe: kahraman</title><path d="M416 1069V652L141 810L87 765Q106 720 116.0 672.0Q126 624 126 570Q126 460 60 355H155Q181 403 197.0 453.5Q213 504 213 565Q213 591 210.0 624.5Q207 658 196 688L416 560V355H506V1069ZM706 1069V1004Q706 962 711.0 927.0Q716 892 732.0 859.0Q748 826 779.0 790.5Q810 755 862 712Q810 669 779.0 633.5Q748 598 732.0 565.0Q716 532 711.0 497.0Q706 462 706 420V355H796V402Q796 447 801.0 480.5Q806 514 825.0 546.0Q844 578 884.0 617.0Q924 656 993 712Q924 768 884.0 807.0Q844 846 825.0 878.0Q806 910 801.0 943.5Q796 977 796 1022V1069ZM1297 1069 1089 841 1297 635V461L1107 616L1063 552L1342 327L1621 552L1577 616L1387 461V635L1595 841L1387 1069ZM1342 993 1482 843 1342 701 1202 843ZM2205 1069 1946 890 1997 817 2205 966V355H2295L2563 544L2514 614L2295 457V1069ZM3232 832Q3138 776 3082.0 716.0Q3026 656 3026 590Q3026 523 3081.5 463.5Q3137 404 3232 349L3279 414Q3197 460 3156.0 506.0Q3115 552 3115 590Q3115 629 3154.5 675.0Q3194 721 3279 767ZM2670 832 2623 767Q2708 721 2747.5 675.0Q2787 629 2787 590Q2787 552 2746.0 506.0Q2705 460 2623 414L2670 349Q2765 404 2820.5 463.5Q2876 523 2876 590Q2876 656 2820.0 716.0Q2764 776 2670 832ZM2906 1069V694H2995V1069ZM3615 1079Q3537 1079 3482.0 1047.5Q3427 1016 3398.0 960.5Q3369 905 3369 832Q3369 777 3382.5 736.0Q3396 695 3409 677H3500Q3487 697 3473.0 739.5Q3459 782 3459 832Q3459 877 3477.0 914.5Q3495 952 3530.5 974.0Q3566 996 3617 996Q3692 996 3735.0 948.0Q3778 900 3778 827Q3778 755 3747.5 708.0Q3717 661 3661 615Q3629 588 3611.0 566.0Q3593 544 3586.5 520.5Q3580 497 3580 468V355H3670V465Q3670 487 3679.0 504.0Q3688 521 3713 542Q3756 578 3791.0 616.5Q3826 655 3847.0 705.0Q3868 755 3868 827Q3868 890 3838.5 948.0Q3809 1006 3752.5 1042.5Q3696 1079 3615 1079Z M1751 490h90v90h-90Z M1751 860h90v90h-90Z"/></svg><span>© 2026 Taha Bagatur · Bursa · Çerez yok.</span> · <a href="/tr/feed.xml">Atom akışı</a> · <a href="/kiris/">Kiriş</a>, beş dakikalık nefes oyunu</div>
 </footer>
 <!--/email_off-->
 </body>
