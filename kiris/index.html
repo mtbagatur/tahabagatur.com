@@ -2,7 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#060a14">
 <title>Kiriş — Uludağ’da Sabah Okçuluğu</title>
 <link rel="canonical" href="https://tahabagatur.com/kiris/">
 <meta name="description" content="Kiriş: Uludağ eteğinde sabah vakti nefesle okçuluk. 5-10 dakikalık sakin bir oyun.">
@@ -20,8 +21,8 @@
     --text-main: #f3f5fb;
     --text-tinted: #b6c4e4;
     --text-warm: #ffd49e;
-    --surface-glass: rgba(8, 13, 26, 0.74);
-    --surface-border: rgba(92, 135, 255, 0.26);
+    --surface-glass: rgba(8, 13, 26, 0.76);
+    --surface-border: rgba(92, 135, 255, 0.28);
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   }
 
@@ -34,19 +35,23 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
   }
 
   html, body {
     width: 100%;
     height: 100%;
+    height: 100dvh;
     overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
     background-color: var(--charcoal);
     color: var(--text-main);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
     touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -54,6 +59,7 @@
     display: block;
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
     cursor: crosshair;
     touch-action: none;
   }
@@ -67,7 +73,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 22px;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-right, 0px)) 12px calc(20px + env(safe-area-inset-left, 0px));
     pointer-events: none;
     z-index: 10;
     gap: 10px;
@@ -76,7 +82,7 @@
   .hud-right {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     pointer-events: auto;
   }
 
@@ -98,7 +104,7 @@
 
   .target-pill {
     border-color: rgba(255, 190, 107, 0.38);
-    background: rgba(14, 19, 36, 0.80);
+    background: rgba(14, 19, 36, 0.82);
   }
 
   .brand-title {
@@ -208,15 +214,16 @@
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--surface-border);
     color: var(--text-main);
-    padding: 8px 14px;
-    min-height: 36px;
+    padding: 8px 13px;
+    min-height: 38px;
     border-radius: 999px;
-    font-size: 0.81rem;
+    font-size: 0.80rem;
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     white-space: nowrap;
+    touch-action: manipulation;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
     transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 140ms var(--ease-out);
   }
@@ -251,7 +258,7 @@
   /* Alt Nefes, Mesafe Terazisi ve Rehber */
   .hud-bottom {
     position: fixed;
-    bottom: 20px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translateX(-50%);
     text-align: center;
@@ -261,10 +268,10 @@
   }
 
   .guide-card {
-    background: rgba(7, 12, 24, 0.72);
+    background: rgba(7, 12, 24, 0.74);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(92, 135, 255, 0.25);
+    border: 1px solid rgba(92, 135, 255, 0.26);
     border-radius: 18px;
     padding: 12px 18px;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
@@ -272,11 +279,11 @@
   }
 
   .guide-card.golden {
-    border-color: rgba(255, 190, 107, 0.68);
+    border-color: rgba(255, 190, 107, 0.72);
   }
 
   .guide-card.strain {
-    border-color: rgba(232, 93, 42, 0.75);
+    border-color: rgba(232, 93, 42, 0.78);
   }
 
   .guide-main {
@@ -309,7 +316,7 @@
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 280ms var(--ease-out), visibility 280ms;
+    transition: opacity 260ms var(--ease-out), visibility 260ms;
   }
 
   .modal-overlay.visible {
@@ -322,13 +329,16 @@
     background: linear-gradient(168deg, rgba(17, 29, 56, 0.97), rgba(8, 13, 26, 0.99));
     border: 1px solid rgba(92, 135, 255, 0.36);
     border-radius: 24px;
-    padding: 30px 28px 26px;
-    max-width: 475px;
+    padding: 28px 26px 24px;
+    max-width: 480px;
+    max-height: 92dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     width: 100%;
     text-align: left;
     box-shadow: 0 28px 68px rgba(0, 0, 0, 0.65);
     transform: scale(0.96) translateY(8px);
-    transition: transform 280ms var(--ease-out);
+    transition: transform 260ms var(--ease-out);
   }
 
   .modal-overlay.visible .modal-card {
@@ -345,7 +355,7 @@
 
   .modal-title {
     font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-    font-size: 2.0rem;
+    font-size: 1.95rem;
     font-weight: 700;
     color: var(--text-main);
     letter-spacing: -0.015em;
@@ -353,7 +363,7 @@
   }
 
   .modal-rank {
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 600;
     color: var(--dawn-gold);
     background: rgba(244, 123, 62, 0.16);
@@ -364,10 +374,10 @@
   }
 
   .modal-desc {
-    font-size: 0.88rem;
+    font-size: 0.87rem;
     color: var(--text-tinted);
-    line-height: 1.5;
-    margin-bottom: 18px;
+    line-height: 1.48;
+    margin-bottom: 16px;
   }
 
   .valley-map-wrap {
@@ -375,30 +385,32 @@
     border: 1px solid rgba(92, 135, 255, 0.24);
     border-radius: 16px;
     padding: 10px 12px 8px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
 
   #valleyMapCanvas {
     display: block;
     width: 100%;
-    height: 94px;
+    height: 92px;
+    cursor: pointer;
+    touch-action: manipulation;
   }
 
   .ledger-list {
     border-top: 1px solid rgba(182, 196, 228, 0.14);
     border-bottom: 1px solid rgba(182, 196, 228, 0.14);
     padding: 10px 0;
-    margin-bottom: 18px;
+    margin-bottom: 12px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
   }
 
   .ledger-row {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     font-variant-numeric: tabular-nums;
   }
 
@@ -413,7 +425,91 @@
 
   .ledger-val.highlight {
     color: var(--dawn-gold);
-    font-size: 0.98rem;
+    font-size: 0.96rem;
+  }
+
+  .defter-summary {
+    font-size: 0.78rem;
+    color: var(--text-tinted);
+    background: rgba(15, 25, 48, 0.55);
+    border: 1px solid rgba(92, 135, 255, 0.18);
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 10px;
+  }
+
+  .defter-summary span {
+    white-space: nowrap;
+  }
+
+  .stone-seals-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .stone-seal-chip {
+    flex: 1;
+    min-width: 0;
+    background: rgba(10, 17, 34, 0.65);
+    border: 1px solid rgba(92, 135, 255, 0.22);
+    border-radius: 10px;
+    padding: 6px 4px;
+    min-height: 34px;
+    text-align: center;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--text-tinted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+  }
+
+  .stone-seal-chip:active {
+    transform: scale(0.96);
+  }
+
+  .stone-seal-chip:focus-visible {
+    outline: 2px solid var(--dawn-gold);
+    outline-offset: 2px;
+  }
+
+  .stone-seal-chip.selected {
+    border-color: var(--royal-glow);
+    background: rgba(34, 58, 120, 0.55);
+    color: var(--text-main);
+  }
+
+  .stone-seal-chip.conquered {
+    border-color: rgba(255, 190, 107, 0.48);
+    color: var(--text-warm);
+    background: rgba(38, 28, 16, 0.58);
+  }
+
+  .stone-seal-chip.bull {
+    border-color: rgba(42, 161, 152, 0.68);
+    color: #7ef0e6;
+    background: rgba(14, 46, 50, 0.68);
+  }
+
+  .stone-seal-chip.past-conquered {
+    border-color: rgba(255, 190, 107, 0.28);
+    color: rgba(255, 212, 158, 0.78);
+  }
+
+  .stone-seal-chip.past-bull {
+    border-color: rgba(42, 161, 152, 0.35);
+    color: rgba(126, 240, 230, 0.80);
   }
 
   .modal-footer-row {
@@ -424,7 +520,7 @@
   }
 
   .modal-note {
-    font-size: 0.8rem;
+    font-size: 0.80rem;
     color: var(--text-warm);
     font-style: italic;
     line-height: 1.4;
@@ -437,10 +533,12 @@
     border: 1px solid rgba(130, 168, 255, 0.5);
     border-radius: 999px;
     padding: 11px 22px;
+    min-height: 42px;
     font-size: 0.88rem;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
+    touch-action: manipulation;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
     transition: transform 140ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 200ms var(--ease-out);
   }
@@ -453,16 +551,17 @@
     }
   }
 
+  /* Audit A11y: prefers-reduced-motion için sert 0.01ms kill yerine hareketi kaldıran ama yumuşak opaklık geçişini koruyan kural */
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
+    .modal-card, .q-dot, .icon-btn, .btn-primary, .wind-svg {
+      transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease !important;
+      transform: none !important;
     }
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 760px) {
     .hud-top {
-      padding: 10px 12px;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 8px 12px;
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 7px;
@@ -488,13 +587,13 @@
       height: 5px;
     }
     .quiver-dots {
-      gap: 3px;
+      display: none;
     }
     #arrowCountText {
-      min-width: 32px;
+      min-width: 34px;
       font-size: 0.76rem;
     }
-    #soundLabel, .target-tier-tag {
+    #soundLabel, #seasonLabel, .target-tier-tag {
       display: none;
     }
     .target-pill {
@@ -505,7 +604,7 @@
       padding: 6px 12px;
     }
     .hud-bottom {
-      bottom: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     }
     .guide-card {
       padding: 10px 14px;
@@ -522,10 +621,74 @@
     .modal-title {
       font-size: 1.5rem;
     }
+    .defter-summary {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .stone-seal-chip {
+      min-height: 40px;
+    }
     .modal-footer-row {
       flex-direction: column;
       align-items: stretch;
       text-align: center;
+    }
+  }
+
+  /* Yatay Telefon (Landscape) ve Kısa Ekran (max-height: 520px) Uyumu */
+  @media (max-height: 520px) {
+    .hud-top {
+      padding: 8px 14px;
+      gap: 6px;
+    }
+    .brand-pill, .target-pill, .status-pill, .icon-btn {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      min-height: 32px;
+    }
+    #soundLabel, #seasonLabel, .quiver-dots, .target-tier-tag {
+      display: none;
+    }
+    .hud-bottom {
+      bottom: 8px;
+      width: min(88vw, 500px);
+    }
+    .guide-card {
+      padding: 7px 14px;
+      border-radius: 14px;
+    }
+    .guide-main {
+      font-size: 0.82rem;
+      margin-bottom: 2px;
+    }
+    .guide-sub {
+      font-size: 0.76rem;
+    }
+    .modal-card {
+      padding: 16px 20px;
+      max-width: 560px;
+    }
+    .modal-title {
+      font-size: 1.45rem;
+    }
+    .modal-desc {
+      margin-bottom: 10px;
+      font-size: 0.80rem;
+    }
+    .valley-map-wrap {
+      padding: 6px 10px;
+      margin-bottom: 10px;
+    }
+    #valleyMapCanvas {
+      height: 66px;
+    }
+    .ledger-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 16px;
+      padding: 8px 0;
+      margin-bottom: 8px;
     }
   }
 </style>
@@ -558,7 +721,13 @@
       </svg>
       <span id="windText">Sakin</span>
     </div>
-    <button class="icon-btn" id="soundToggleBtn" type="button" aria-label="Sesi Aç veya Kapat">
+    <button class="icon-btn" id="seasonToggleBtn" type="button" aria-label="Uludağ Sabah Atmosferini Değiştir" title="Sabah atmosferini değiştir (Seher / Sis / Kar / Bahar)">
+      <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--dawn-gold);">
+        <path id="seasonSvgPath" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </svg>
+      <span id="seasonLabel">Seher</span>
+    </button>
+    <button class="icon-btn" id="soundToggleBtn" type="button" aria-label="Sesi ve Titreşimi Aç veya Kapat" title="Ses ve dokunsal titreşim (M)">
       <svg class="svg-icon" id="soundSvg" viewBox="0 0 24 24" aria-hidden="true">
         <path id="soundSvgPath" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
       </svg>
@@ -567,10 +736,10 @@
   </div>
 </header>
 
-<canvas id="gameCanvas"></canvas>
+<canvas id="gameCanvas" aria-label="Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi"></canvas>
 
 <div class="hud-bottom">
-  <div class="guide-card" id="guideCard">
+  <div class="guide-card" id="guideCard" aria-live="polite">
     <div class="guide-main" id="guideMain">Basılı tut: Nefes al ve Siftah Taşı'na (360 gez • ±38 gez) nişan al</div>
     <div class="guide-sub" id="guideSub">Dikey sürükle veya ↑/↓: kepaze açısı • 4.0 sn'de bırak (fazla tutarsan kol titrer)</div>
   </div>
@@ -585,7 +754,7 @@
     <p class="modal-desc" id="endDesc">Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.</p>
 
     <div class="valley-map-wrap">
-      <canvas id="valleyMapCanvas"></canvas>
+      <canvas id="valleyMapCanvas" role="img" aria-label="10 okun vadideki dağılımı ve 5 nişan taşı haritası"></canvas>
     </div>
 
     <div class="ledger-list">
@@ -607,6 +776,13 @@
       </div>
     </div>
 
+    <div class="defter-summary" id="defterSummary">
+      <span id="defterLeft">Okçu Defteri: 1. Gün • 10 Ok</span>
+      <span id="defterRight">En İyi Atış: 0 gez</span>
+    </div>
+
+    <div class="stone-seals-row" id="stoneSealsRow" aria-label="Vurulan nişan taşları"></div>
+
     <div class="modal-footer-row">
       <p class="modal-note" id="endReflection">“Okçunun ilk hedefi, taştan önce kendi nefesidir.”</p>
       <button class="btn-primary" id="restartBtn" type="button">Yeni Gün</button>
@@ -614,6 +790,6 @@
   </div>
 </div>
 
-<script src="/kiris/kiris.js?v=20261201b" defer></script>
+<script src="/kiris/kiris.js?v=20261201c" defer></script>
 </body>
 </html>
