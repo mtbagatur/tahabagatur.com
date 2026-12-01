@@ -17,3 +17,8 @@
 /tr/notes/empty-source-backups /tr/notes/ 302
 /notes/ai-tool-review /notes/ 302
 /tr/notes/ai-tool-review /tr/notes/ 302
+
+# The breathing game moved to a new name.
+/menzil /kiris/ 301
+/menzil/ /kiris/ 301
+/menzil/* /kiris/ 301

@@ -51,12 +51,12 @@ def build(tr=False):
     structured = json.dumps({"@context":"https://schema.org","@type":"WebPage","name":title,"description":intro,"inLanguage":lang,"url":"https://tahabagatur.com"+path}, ensure_ascii=False, separators=(",", ":"))
     marker = '<!-- Cloudflare Web Analytics insertion point: token supplied by Taha. -->\n<!-- <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;TOKEN_FROM_TAHA&quot;}"></script> -->'
     if tr:
-        nav = '<nav aria-label="Bölümler"><a href="/tr/#work">Vakalar</a><a href="/tr/notes/">Notlar</a><a href="/tr/#divan">Divan</a><a href="/tr/#ask">Danış bana</a></nav>'
+        nav = '<nav aria-label="Bölümler"><a href="/tr/#work">Vakalar</a><a href="/tr/notes/">Notlar</a><a href="/tr/#agents">Ajanlar</a><a href="/tr/#ask">Danış bana</a></nav>'
         crumb = '<a href="/tr/">Ana sayfa</a> › Canlı durum'
         feed_link = '<a href="/tr/feed.xml">Atom akışı</a>'
         footer_text = f'© 2026 Taha Bagatur · Çerez yok. · {feed_link}'
     else:
-        nav = '<nav aria-label="Sections"><a href="/#work">Cases</a><a href="/notes/">Notes</a><a href="/#divan">Divan</a><a href="/#ask">Ask me</a></nav>'
+        nav = '<nav aria-label="Sections"><a href="/#work">Cases</a><a href="/notes/">Notes</a><a href="/#agents">Agents</a><a href="/#ask">Ask me</a></nav>'
         crumb = '<a href="/">Home</a> › Live'
         feed_link = '<a href="/feed.xml">Atom feed</a>'
         footer_text = f'© 2026 Taha Bagatur · No cookies. · {feed_link}'
@@ -76,7 +76,7 @@ def build(tr=False):
 <link rel="alternate" hreflang="tr" href="https://tahabagatur.com/tr/live/">
 <link rel="alternate" hreflang="x-default" href="https://tahabagatur.com/live/">
 <link rel="icon" href="{FAVICON}">
-<link rel="stylesheet" href="/assets/site.css?v=20261124">
+<link rel="stylesheet" href="/assets/site.css?v=20261201">
 <script type="application/ld+json">{structured}</script>
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(intro)}">
