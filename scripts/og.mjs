@@ -23,9 +23,9 @@ const KICKERS = [
   ['work/', 'CASE STUDY', 'VAKA ÇALIŞMASI'],
   ['notes/index', 'FIELD NOTES', 'SAHA NOTLARI'],
   ['notes/', 'FIELD NOTE', 'SAHA NOTU'],
-  ['lab/canary/', 'PROMPT-INJECTION CANARY', 'PROMPT INJECTION KANARYASI'],
-  ['lab/jetson-', 'LAB · BUILD LOG', 'LAB · KURULUM KAYDI'],
-  ['lab/', 'LAB', 'LAB'],
+  ['logs/canary/', 'PROMPT-INJECTION CANARY', 'PROMPT INJECTION KANARYASI'],
+  ['logs/jetson-', 'BUILD LOG', 'KURULUM KAYDI'],
+  ['logs/', 'LOG', 'KAYIT'],
 ];
 
 function walk(dir, out = []) {
