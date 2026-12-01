@@ -35,31 +35,31 @@
   const IDEAL_INHALE = 4.0;
   const IDEAL_EXHALE = 4.0;
   const DEFAULT_AIM_DEG = 36;
-  const MUHUR_TOLERANCE_GEZ = 7; // ±7 gez tam merkez -> Mühr-ü Kemankeş!
+  const BULL_TOLERANCE_GEZ = 7; // ±7 gez tam merkez -> Tam isabet!
 
-  // 5 Kademeli Osmanlı Nişan Taşı — İlerledikçe hedef çemberi (tolerance) ve nefes penceresi (breathWin) daralır, rüzgâr etkisi (windMult) artar
+  // 5 Kademeli Nişan Taşı — İlerledikçe hedef çemberi (tolerance) ve nefes penceresi (breathWin) daralır, rüzgâr etkisi (windMult) artar
   const STONES = [
     {
       gez: 360,
       name: 'Siftah Taşı',
       tier: '1. Kademe • Isınma',
       height: 42,
-      cap: 'sikke',
+      cap: 'sivri',
       freq: 293.66,
       hintDeg: 26,
       tolerance: 38,
       breathWin: 0.55,
       windMult: 0.75,
-      blindWind: false, // Terazi tam menzili gösterir
+      blindWind: false, // Terazi tam mesafesi gösterir
       conquered: false,
-      muhur: false
+      bull: false
     },
     {
       gez: 500,
       name: 'Sabır Taşı',
       tier: '2. Kademe • Denge',
       height: 48,
-      cap: 'kavuk',
+      cap: 'yuvarlak',
       freq: 329.63,
       hintDeg: 31,
       tolerance: 30,
@@ -67,11 +67,11 @@
       windMult: 1.0,
       blindWind: false,
       conquered: false,
-      muhur: false
+      bull: false
     },
     {
       gez: 620,
-      name: 'Sekine Taşı',
+      name: 'Sükûnet Taşı',
       tier: '3. Kademe • Gökdere Rüzgârı',
       height: 55,
       cap: 'lale',
@@ -80,14 +80,14 @@
       tolerance: 24,
       breathWin: 0.36,
       windMult: 1.35,
-      blindWind: true, // Terazi rüzgârsız saf menzili gösterir, rüzgârı oyuncu okur!
+      blindWind: true, // Terazi rüzgârsız saf mesafesi gösterir, rüzgârı oyuncu okur!
       conquered: false,
-      muhur: false
+      bull: false
     },
     {
       gez: 740,
-      name: 'İhlas Taşı',
-      tier: '4. Kademe • Dar Menzil',
+      name: 'Odak Taşı',
+      tier: '4. Kademe • Dar Hedef',
       height: 60,
       cap: 'kubbe',
       freq: 440.00,
@@ -97,14 +97,14 @@
       windMult: 1.65,
       blindWind: true,
       conquered: false,
-      muhur: false
+      bull: false
     },
     {
       gez: 850,
-      name: 'Uludağ Menzili',
-      tier: '5. Kademe • Baş Kemankeş',
+      name: 'Zirve Taşı',
+      tier: '5. Kademe • Zirve',
       height: 68,
-      cap: 'alem',
+      cap: 'zirve',
       freq: 523.25,
       hintDeg: 44,
       tolerance: 15,
@@ -112,7 +112,7 @@
       windMult: 1.95,
       blindWind: true,
       conquered: false,
-      muhur: false
+      bull: false
     }
   ];
 
@@ -132,10 +132,10 @@
     cameraX: 0,
     cameraVel: 0,
     targetCameraX: 0,
-    // Menzil Mücadelesi & Ustalık
+    // Mesafe Mücadelesi & Ustalık
     activeTargetIdx: 0,
     conqueredCount: 0,
-    muhurCount: 0,
+    bullCount: 0,
     harmonyStreak: 0,
     maxStreak: 1,
     estimatedGez: 360,
@@ -213,7 +213,7 @@
     return STONES[Math.min(state.activeTargetIdx, STONES.length - 1)];
   }
 
-  // Kepaze açısı (22°..48°), 4.0 sn sakin nefes, kol yorgunluğu (>4.35 sn) ve kademeli vadi rüzgârına göre menzil hesabı
+  // Kepaze açısı (22°..48°), 4.0 sn sakin nefes, kol yorgunluğu (>4.35 sn) ve kademeli vadi rüzgârına göre mesafe hesabı
   function computeShotMetrics(pullSec, effectiveAimDeg, harmony, includeJitter = false) {
     const targetStone = getActiveTargetStone();
     const normAngle = clamp((effectiveAimDeg - 26) / (44 - 26), -0.25, 1.25);
@@ -566,7 +566,7 @@
       }
     },
 
-    playLand(conquered, isMuhur, nearStone, stoneFreq = 392.0) {
+    playLand(conquered, isBull, nearStone, stoneFreq = 392.0) {
       if (!this.enabled || !this.ctx) return;
       const now = this.ctx.currentTime;
 
@@ -583,35 +583,35 @@
       thud.stop(now + 0.17);
 
       if (conquered || nearStone) {
-        const kudum = this.ctx.createOscillator();
+        const drum = this.ctx.createOscillator();
         const kGain = this.ctx.createGain();
-        kudum.type = 'sine';
-        kudum.frequency.setValueAtTime(isMuhur ? 196.0 : 164.81, now);
-        kudum.frequency.exponentialRampToValueAtTime(146.83, now + 0.07);
+        drum.type = 'sine';
+        drum.frequency.setValueAtTime(isBull ? 196.0 : 164.81, now);
+        drum.frequency.exponentialRampToValueAtTime(146.83, now + 0.07);
         kGain.gain.setValueAtTime(conquered ? 0.08 : 0.05, now);
         kGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
-        kudum.connect(kGain);
+        drum.connect(kGain);
         kGain.connect(this.masterGain);
-        kudum.start(now);
-        kudum.stop(now + 0.62);
+        drum.start(now);
+        drum.stop(now + 0.62);
 
-        const notes = isMuhur
+        const notes = isBull
           ? [stoneFreq, stoneFreq * 1.25, stoneFreq * 1.5, stoneFreq * 2.0]
           : (conquered ? [stoneFreq, stoneFreq * 1.25, stoneFreq * 1.5] : [stoneFreq]);
 
         notes.forEach((f, idx) => {
-          const ney = this.ctx.createOscillator();
+          const flute = this.ctx.createOscillator();
           const nGain = this.ctx.createGain();
-          ney.type = 'sine';
+          flute.type = 'sine';
           const tStart = now + 0.03 + idx * 0.10;
-          ney.frequency.setValueAtTime(f, tStart);
+          flute.frequency.setValueAtTime(f, tStart);
           nGain.gain.setValueAtTime(0.0001, tStart);
           nGain.gain.linearRampToValueAtTime(0.026 / (1 + idx * 0.3), tStart + 0.12);
           nGain.gain.exponentialRampToValueAtTime(0.0001, tStart + 2.0);
-          ney.connect(nGain);
+          flute.connect(nGain);
           nGain.connect(this.birdBus || this.masterGain);
-          ney.start(tStart);
-          ney.stop(tStart + 2.05);
+          flute.start(tStart);
+          flute.stop(tStart + 2.05);
         });
       }
     },
@@ -819,8 +819,8 @@
 
     const targetStone = getActiveTargetStone();
     if (state.conqueredCount >= STONES.length) {
-      targetStoneTextEl.textContent = '5/5 Baş Kemankeş Menzili Tamam!';
-      targetTierTagEl.textContent = 'Mühür İçin At';
+      targetStoneTextEl.textContent = '5/5 taş tamam!';
+      targetTierTagEl.textContent = 'Tam isabet için at';
     } else {
       targetStoneTextEl.textContent = `Hedef: ${targetStone.name} (${targetStone.gez} gez)`;
       targetTierTagEl.textContent = `±${targetStone.tolerance} gez${targetStone.blindWind ? ' • Saf Terazi' : ''}`;
@@ -903,7 +903,7 @@
     sound.startBowDraw();
     guideMainEl.textContent = `Nefes alınıyor... (0.0 / 4.0 sn) • ${Math.round(state.aimAngleDeg)}° açı`;
     guideSubEl.textContent = tStone.blindWind
-      ? `${tStone.tier} (±${tStone.tolerance} gez) • Terazi saf menzili verir, rüzgâr payını ekle!`
+      ? `${tStone.tier} (±${tStone.tolerance} gez) • Terazi rüzgârsız mesafeyi verir, rüzgâr payını ekle!`
       : `${tStone.tier} (±${tStone.tolerance} gez) • Hedef: ${tStone.name} (${tStone.gez} gez)`;
   }
 
@@ -1005,30 +1005,30 @@
     }
 
     let newlyConqueredStone = null;
-    let isMuhurHit = false;
+    let isBullHit = false;
     const targetDiff = Math.abs(targetStone.gez - arrow.gez);
 
     // Kademeye özgü daralan tolerans kontrolü!
     if (!targetStone.conquered && targetDiff <= targetStone.tolerance) {
       targetStone.conquered = true;
       newlyConqueredStone = targetStone;
-      if (targetDiff <= MUHUR_TOLERANCE_GEZ) {
-        targetStone.muhur = true;
-        isMuhurHit = true;
-        state.muhurCount++;
+      if (targetDiff <= BULL_TOLERANCE_GEZ) {
+        targetStone.bull = true;
+        isBullHit = true;
+        state.bullCount++;
       }
     } else if (nearestStone && !nearestStone.conquered && minStoneDiff <= nearestStone.tolerance * 0.85) {
       nearestStone.conquered = true;
       newlyConqueredStone = nearestStone;
-      if (minStoneDiff <= MUHUR_TOLERANCE_GEZ) {
-        nearestStone.muhur = true;
-        isMuhurHit = true;
-        state.muhurCount++;
+      if (minStoneDiff <= BULL_TOLERANCE_GEZ) {
+        nearestStone.bull = true;
+        isBullHit = true;
+        state.bullCount++;
       }
-    } else if (nearestStone && nearestStone.conquered && minStoneDiff <= MUHUR_TOLERANCE_GEZ && !nearestStone.muhur) {
-      nearestStone.muhur = true;
-      isMuhurHit = true;
-      state.muhurCount++;
+    } else if (nearestStone && nearestStone.conquered && minStoneDiff <= BULL_TOLERANCE_GEZ && !nearestStone.bull) {
+      nearestStone.bull = true;
+      isBullHit = true;
+      state.bullCount++;
     }
 
     if (newlyConqueredStone) {
@@ -1036,7 +1036,7 @@
       const nextIdx = STONES.findIndex(s => !s.conquered);
       if (nextIdx !== -1) {
         state.activeTargetIdx = nextIdx;
-        // İlk 2 taşta açıyı otomatik yaklaştır, 3. taştan itibaren açıyı kemankeşin kendisi bulsun (daha zorlayıcı!)
+        // İlk 2 taşta açıyı otomatik yaklaştır, 3. taştan itibaren açıyı okçunun kendisi bulsun (daha zorlayıcı!)
         if (nextIdx <= 1) {
           state.targetAimDeg = STONES[nextIdx].hintDeg;
         }
@@ -1045,16 +1045,16 @@
       state.floatingBanners.push({
         x: gezToWorldX(newlyConqueredStone.gez),
         y: getGroundY(gezToWorldX(newlyConqueredStone.gez)) - newlyConqueredStone.height - 26,
-        text: isMuhurHit ? `★ MÜHR-Ü KEMANKEŞ • ${newlyConqueredStone.name}!` : `${newlyConqueredStone.name} Fethedildi!`,
+        text: isBullHit ? `★ TAM İSABET • ${newlyConqueredStone.name}!` : `${newlyConqueredStone.name} vuruldu!`,
         sub: `${arrow.gez} gez (±${Math.abs(newlyConqueredStone.gez - arrow.gez)} gez fark)${state.harmonyStreak >= 2 ? ` • Ahenk x${state.harmonyStreak}` : ''}`,
-        isMuhur: isMuhurHit,
+        isBull: isBullHit,
         elapsed: 0,
         duration: 2.5
       });
     }
 
     const nearHit = nearestStone ? minStoneDiff <= nearestStone.tolerance : false;
-    sound.playLand(Boolean(newlyConqueredStone), isMuhurHit, nearHit, nearestStone ? nearestStone.freq : 392.0);
+    sound.playLand(Boolean(newlyConqueredStone), isBullHit, nearHit, nearestStone ? nearestStone.freq : 392.0);
 
     const landAngle = clamp(0.42 + (arrow.aimDeg - 32) * 0.012, 0.36, 0.74);
     state.landedArrows.push({
@@ -1064,12 +1064,12 @@
       gez: arrow.gez,
       harmony: arrow.harmony,
       nearHit: nearHit || Boolean(newlyConqueredStone),
-      isMuhur: isMuhurHit
+      isBull: isBullHit
     });
 
     const dustParticles = [];
     if (!prefersReducedMotion) {
-      const pCount = isMuhurHit ? 20 : (newlyConqueredStone ? 14 : 8);
+      const pCount = isBullHit ? 20 : (newlyConqueredStone ? 14 : 8);
       for (let i = 0; i < pCount; i++) {
         dustParticles.push({
           vx: (Math.random() - 0.45 + state.wind * 0.5) * (newlyConqueredStone ? 46 : 26),
@@ -1083,10 +1083,10 @@
       y: arrow.endY,
       elapsed: 0,
       duration: newlyConqueredStone ? 1.8 : 1.3,
-      maxR: isMuhurHit ? 88 : (newlyConqueredStone ? 68 : (nearHit ? 48 : 28)),
+      maxR: isBullHit ? 88 : (newlyConqueredStone ? 68 : (nearHit ? 48 : 28)),
       gold: nearHit || Boolean(newlyConqueredStone),
       conquered: Boolean(newlyConqueredStone),
-      isMuhur: isMuhurHit,
+      isBull: isBullHit,
       dust: dustParticles
     });
 
@@ -1097,17 +1097,17 @@
       aimDeg: arrow.aimDeg,
       nearStone: nearHit ? nearestStone.name : null,
       conquered: newlyConqueredStone ? newlyConqueredStone.name : null,
-      muhur: isMuhurHit
+      bull: isBullHit
     });
 
     const harmonyPct = Math.round(arrow.harmony * 100);
     if (newlyConqueredStone) {
       const nextStone = getActiveTargetStone();
-      const prefix = isMuhurHit ? '★ Mühr-ü Kemankeş! ' : '';
-      guideMainEl.textContent = `${prefix}${newlyConqueredStone.name} Fethedildi (${arrow.gez} gez • %${harmonyPct} uyum)`;
+      const prefix = isBullHit ? '★ Tam isabet! ' : '';
+      guideMainEl.textContent = `${prefix}${newlyConqueredStone.name} vuruldu (${arrow.gez} gez • %${harmonyPct} uyum)`;
       guideSubEl.textContent = state.conqueredCount < STONES.length
         ? `Yeni Hedef: ${nextStone.name} (${nextStone.gez} gez • ±${nextStone.tolerance} gez)${nextStone.blindWind ? ' • Rüzgâr telafisine dikkat!' : ''}`
-        : 'Beş menzil taşının tamamı fethedildi! Baş Kemankeş mertebesi.';
+        : 'Beş nişan taşının tamamı vuruldu!';
     } else {
       const delta = arrow.gez - targetStone.gez;
       const absDelta = Math.abs(delta);
@@ -1115,7 +1115,7 @@
       if (arrow.overdrawn) {
         advice = 'Yayı 4.3 sn\'den fazla tutunca kol titredi; tam 4.0 sn\'de bırak';
       } else if (arrow.pullSec < 3.3) {
-        advice = 'Erken bıraktın; 4.0 sn tam nefes menzili dengeler';
+        advice = 'Erken bıraktın; 4.0 sn tam nefes mesafeyi dengeler';
       } else if (targetStone.blindWind && Math.abs(arrow.windDriftGez) >= 12) {
         const wDir = arrow.windDriftGez > 0 ? `+${arrow.windDriftGez} gez ileri itti` : `${arrow.windDriftGez} gez kısalttı`;
         advice = `Rüzgâr oku ${wDir}; açıyı buna göre ${delta < 0 ? 'yükselt' : 'düşür'}`;
@@ -1190,7 +1190,7 @@
     STONES.forEach(st => {
       const sx = gToX(st.gez);
       const sy = groundY(st.gez);
-      mapCtx.strokeStyle = st.muhur ? '#7ef0e6' : (st.conquered ? '#ffbe6b' : 'rgba(182, 196, 228, 0.35)');
+      mapCtx.strokeStyle = st.bull ? '#7ef0e6' : (st.conquered ? '#ffbe6b' : 'rgba(182, 196, 228, 0.35)');
       mapCtx.lineWidth = st.conquered ? 2.2 : 1.4;
       mapCtx.beginPath();
       mapCtx.moveTo(sx, sy);
@@ -1198,9 +1198,9 @@
       mapCtx.stroke();
 
       if (st.conquered) {
-        mapCtx.fillStyle = st.muhur ? '#7ef0e6' : '#ffbe6b';
+        mapCtx.fillStyle = st.bull ? '#7ef0e6' : '#ffbe6b';
         mapCtx.beginPath();
-        mapCtx.arc(sx, sy - 18, st.muhur ? 2.8 : 2.2, 0, Math.PI * 2);
+        mapCtx.arc(sx, sy - 18, st.bull ? 2.8 : 2.2, 0, Math.PI * 2);
         mapCtx.fill();
       }
 
@@ -1219,7 +1219,7 @@
       const ty = groundY(s.gez);
       const isBest = s.gez === maxShotGez;
 
-      mapCtx.strokeStyle = s.muhur
+      mapCtx.strokeStyle = s.bull
         ? 'rgba(126, 240, 230, 0.65)'
         : (s.conquered ? 'rgba(255, 190, 107, 0.52)' : 'rgba(92, 135, 255, 0.24)');
       mapCtx.lineWidth = (s.conquered || isBest) ? 1.5 : 1.0;
@@ -1228,7 +1228,7 @@
       mapCtx.quadraticCurveTo((startX + tx) * 0.5, Math.min(startY, ty) - 26, tx, ty);
       mapCtx.stroke();
 
-      mapCtx.fillStyle = s.muhur ? '#7ef0e6' : (s.conquered ? '#ffbe6b' : (s.harmony >= 0.72 ? '#2aa198' : '#5c87ff'));
+      mapCtx.fillStyle = s.bull ? '#7ef0e6' : (s.conquered ? '#ffbe6b' : (s.harmony >= 0.72 ? '#2aa198' : '#5c87ff'));
       mapCtx.beginPath();
       mapCtx.arc(tx, ty, isBest ? 3.8 : 2.6, 0, Math.PI * 2);
       mapCtx.fill();
@@ -1245,25 +1245,25 @@
     ).toFixed(1);
 
     let rank = 'Talip';
-    if (state.conqueredCount >= 5 && state.muhurCount >= 1) rank = 'Sertîr Baş Kemankeş';
-    else if (state.conqueredCount >= 5) rank = 'Baş Kemankeş';
-    else if (state.conqueredCount >= 4 || (state.conqueredCount >= 3 && avgHarmony >= 78)) rank = 'Menzil Üstadı';
-    else if (state.conqueredCount >= 2 || avgHarmony >= 68) rank = 'Kemankeş';
-    else if (state.conqueredCount >= 1) rank = 'Kabza Ehli';
+    if (state.conqueredCount >= 5 && state.bullCount >= 1) rank = 'Zirve Okçusu';
+    else if (state.conqueredCount >= 5) rank = 'Usta Okçu';
+    else if (state.conqueredCount >= 4 || (state.conqueredCount >= 3 && avgHarmony >= 78)) rank = 'Keskin Okçu';
+    else if (state.conqueredCount >= 2 || avgHarmony >= 68) rank = 'Okçu';
+    else if (state.conqueredCount >= 1) rank = 'Yolun Başında';
 
     endRankBadgeEl.textContent = rank;
-    const muhurStr = state.muhurCount > 0 ? ` • ★${state.muhurCount} Mühür` : '';
-    statStonesEl.textContent = `${state.conqueredCount} / ${STONES.length} taş${muhurStr}`;
+    const bullStr = state.bullCount > 0 ? ` • ★${state.bullCount} tam isabet` : '';
+    statStonesEl.textContent = `${state.conqueredCount} / ${STONES.length} taş${bullStr}`;
     statMaxDistEl.textContent = `${maxGez} gez`;
     statBreathSyncEl.textContent = `%${avgHarmony}`;
     statCalmRhythmEl.textContent = `${avgPull} sn • Ahenk x${state.maxStreak}`;
 
     if (state.conqueredCount >= 4) {
-      endReflectionEl.textContent = '“Nefesin yayla bir oldu; Uludağ vadisindeki nişan taşları şafakla selam durdu.”';
+      endReflectionEl.textContent = '“Nefesin yayla bir oldu; Uludağ vadisinde gün aydınlandı.”';
     } else if (avgHarmony >= 70) {
-      endReflectionEl.textContent = '“Her ok bir nefes, her nefes Bursa şafağında zihni berraklaştıran bir menzil.”';
+      endReflectionEl.textContent = '“Her ok bir nefes; her nefes Bursa sabahında zihni berraklaştırır.”';
     } else {
-      endReflectionEl.textContent = '“Kemankeşin menzili taştan önce kendi nefesinin sükûnetidir.”';
+      endReflectionEl.textContent = '“Okçunun ilk hedefi, taştan önce kendi nefesinin sakinliğidir.”';
     }
 
     endModalEl.classList.add('visible');
@@ -1277,7 +1277,7 @@
     endModalEl.classList.remove('visible');
     STONES.forEach(s => {
       s.conquered = false;
-      s.muhur = false;
+      s.bull = false;
     });
     state.arrowIndex = 0;
     state.phase = 'IDLE';
@@ -1288,7 +1288,7 @@
     state.targetCameraX = 0;
     state.activeTargetIdx = 0;
     state.conqueredCount = 0;
-    state.muhurCount = 0;
+    state.bullCount = 0;
     state.harmonyStreak = 0;
     state.maxStreak = 1;
     state.targetAimDeg = STONES[0].hintDeg;
@@ -1668,59 +1668,59 @@
     ctx.closePath();
     ctx.fill();
 
-    // A) Tophane Saat Kulesi
-    const tophaneX = w * 0.25 + p2;
-    const tophaneY = getBursaRidgeY(tophaneX) + 3;
+    // A) Kule
+    const kuleX = w * 0.25 + p2;
+    const kuleY = getBursaRidgeY(kuleX) + 3;
     ctx.fillStyle = mtn2;
-    ctx.fillRect(tophaneX - 24, tophaneY - 7, 44, 12);
-    ctx.fillRect(tophaneX - 3.2, tophaneY - 34, 6.4, 34);
-    ctx.fillRect(tophaneX - 4.0, tophaneY - 26, 8.0, 2);
-    ctx.fillRect(tophaneX - 3.8, tophaneY - 35, 7.6, 2);
+    ctx.fillRect(kuleX - 24, kuleY - 7, 44, 12);
+    ctx.fillRect(kuleX - 3.2, kuleY - 34, 6.4, 34);
+    ctx.fillRect(kuleX - 4.0, kuleY - 26, 8.0, 2);
+    ctx.fillRect(kuleX - 3.8, kuleY - 35, 7.6, 2);
     ctx.fillStyle = `rgba(255, 200, 120, ${0.75 - dawn * 0.45})`;
     ctx.beginPath();
-    ctx.arc(tophaneX, tophaneY - 30, 1.4, 0, Math.PI * 2);
+    ctx.arc(kuleX, kuleY - 30, 1.4, 0, Math.PI * 2);
     ctx.fill();
 
-    // B) Bursa Ulu Cami
-    const camiX = w * 0.52 + p2;
-    const camiY = getBursaRidgeY(camiX) + 4;
+    // B) Kubbeli yapı
+    const yapiX = w * 0.52 + p2;
+    const yapiY = getBursaRidgeY(yapiX) + 4;
     ctx.fillStyle = mtn2;
-    ctx.fillRect(camiX - 42, camiY - 11, 84, 16);
+    ctx.fillRect(yapiX - 42, yapiY - 11, 84, 16);
     [-30, -15, 0, 15, 30].forEach((dx, idx) => {
       const r = idx === 2 ? 9.5 : 8.0;
       ctx.beginPath();
-      ctx.arc(camiX + dx, camiY - 11, r, Math.PI, 0);
+      ctx.arc(yapiX + dx, yapiY - 11, r, Math.PI, 0);
       ctx.fill();
-      ctx.fillRect(camiX + dx - 0.4, camiY - 11 - r - 3, 0.8, 3);
+      ctx.fillRect(yapiX + dx - 0.4, yapiY - 11 - r - 3, 0.8, 3);
     });
 
     [-47, 45].forEach(mxOffset => {
-      const mx = camiX + mxOffset;
+      const mx = yapiX + mxOffset;
       const mh = 54;
       ctx.fillStyle = mtn2;
-      ctx.fillRect(mx - 2.5, camiY - 14, 5.0, 16);
-      ctx.fillRect(mx - 1.7, camiY - mh, 3.4, mh);
-      ctx.fillRect(mx - 3.5, camiY - mh + 13, 7.0, 2.3);
-      ctx.fillRect(mx - 3.1, camiY - mh + 26, 6.2, 2.1);
+      ctx.fillRect(mx - 2.5, yapiY - 14, 5.0, 16);
+      ctx.fillRect(mx - 1.7, yapiY - mh, 3.4, mh);
+      ctx.fillRect(mx - 3.5, yapiY - mh + 13, 7.0, 2.3);
+      ctx.fillRect(mx - 3.1, yapiY - mh + 26, 6.2, 2.1);
       ctx.beginPath();
-      ctx.moveTo(mx - 1.8, camiY - mh);
-      ctx.lineTo(mx, camiY - mh - 14);
-      ctx.lineTo(mx + 1.8, camiY - mh);
+      ctx.moveTo(mx - 1.8, yapiY - mh);
+      ctx.lineTo(mx, yapiY - mh - 14);
+      ctx.lineTo(mx + 1.8, yapiY - mh);
       ctx.closePath();
       ctx.fill();
-      ctx.fillRect(mx - 0.4, camiY - mh - 18, 0.8, 4);
+      ctx.fillRect(mx - 0.4, yapiY - mh - 18, 0.8, 4);
 
-      // Minare şerefe kandilleri (seher vakti parlar)
-      const kandilAlpha = Math.max(0, 0.75 - dawn * 0.85);
-      if (kandilAlpha > 0.05) {
-        ctx.fillStyle = `rgba(255, 200, 118, ${kandilAlpha})`;
+      // Kule ışıkları (seher vakti parlar)
+      const isikAlpha = Math.max(0, 0.75 - dawn * 0.85);
+      if (isikAlpha > 0.05) {
+        ctx.fillStyle = `rgba(255, 200, 118, ${isikAlpha})`;
         ctx.beginPath();
-        ctx.arc(mx, camiY - mh + 13, 1.3, 0, Math.PI * 2);
+        ctx.arc(mx, yapiY - mh + 13, 1.3, 0, Math.PI * 2);
         ctx.fill();
       }
     });
 
-    // C) Gökdere Kemerli Irgandı Köprüsü Silüeti (Ulu Cami ile Yeşil Türbe arasındaki vadide)
+    // C) Gökdere Kemerli Irgandı Köprüsü Silüeti (vadide)
     const irgandiX = w * 0.645 + p2;
     const irgandiY = getBursaRidgeY(irgandiX) + 7;
     ctx.fillStyle = mtn2;
@@ -1734,27 +1734,27 @@
     ctx.closePath();
     ctx.fill();
 
-    // D) Yeşil Türbe
-    const turbeX = w * 0.75 + p2;
-    const turbeY = getBursaRidgeY(turbeX) + 3;
+    // D) Turkuaz kubbe
+    const kubbe2X = w * 0.75 + p2;
+    const kubbe2Y = getBursaRidgeY(kubbe2X) + 3;
     ctx.fillStyle = mtn2;
-    ctx.fillRect(turbeX - 18, turbeY - 5, 36, 12);
+    ctx.fillRect(kubbe2X - 18, kubbe2Y - 5, 36, 12);
     ctx.fillStyle = lerpColor('#0e2b36', '#1a5c5c', 0.35 + dawn * 0.5);
-    ctx.fillRect(turbeX - 10, turbeY - 17, 10, 13);
+    ctx.fillRect(kubbe2X - 10, kubbe2Y - 17, 10, 13);
     ctx.fillStyle = lerpColor('#154550', '#278a84', 0.4 + dawn * 0.55);
-    ctx.fillRect(turbeX, turbeY - 17, 10, 13);
+    ctx.fillRect(kubbe2X, kubbe2Y - 17, 10, 13);
     ctx.beginPath();
-    ctx.moveTo(turbeX - 10, turbeY - 17);
-    ctx.quadraticCurveTo(turbeX - 9, turbeY - 30, turbeX, turbeY - 35);
-    ctx.quadraticCurveTo(turbeX + 9, turbeY - 30, turbeX + 10, turbeY - 17);
+    ctx.moveTo(kubbe2X - 10, kubbe2Y - 17);
+    ctx.quadraticCurveTo(kubbe2X - 9, kubbe2Y - 30, kubbe2X, kubbe2Y - 35);
+    ctx.quadraticCurveTo(kubbe2X + 9, kubbe2Y - 30, kubbe2X + 10, kubbe2Y - 17);
     ctx.closePath();
     ctx.fill();
     ctx.strokeStyle = `rgba(126, 240, 230, ${0.26 + dawn * 0.32})`;
     ctx.lineWidth = 1.1;
     ctx.beginPath();
-    ctx.moveTo(turbeX, turbeY - 35);
-    ctx.quadraticCurveTo(turbeX + 9, turbeY - 30, turbeX + 10, turbeY - 17);
-    ctx.lineTo(turbeX + 10, turbeY - 4);
+    ctx.moveTo(kubbe2X, kubbe2Y - 35);
+    ctx.quadraticCurveTo(kubbe2X + 9, kubbe2Y - 30, kubbe2X + 10, kubbe2Y - 17);
+    ctx.lineTo(kubbe2X + 10, kubbe2Y - 4);
     ctx.stroke();
 
     // Bursa etekleri seher ışıkları
@@ -1825,8 +1825,8 @@
     }
   }
 
-  // 7. Osmanlı Menzil Taşları (Daralan Kabul Çemberi + Taş Tepesi Rüzgâr Kurdelesi)
-  function drawMenzilStone(st, idx, dawn) {
+  // 7. Nişan Taşları (Daralan Kabul Çemberi + Taş Tepesi Rüzgâr Kurdelesi)
+  function drawStone(st, idx, dawn) {
     const sx = gezToWorldX(st.gez);
     const sy = getGroundY(sx);
     const sh = st.height;
@@ -1852,11 +1852,11 @@
       ctx.arc(0, 0, st.tolerance * 2.45, 0, Math.PI * 2);
       ctx.stroke();
 
-      // İç Mühr-ü Kemankeş (±7 gez) merkez halkası
+      // İç tam isabet (±7 gez) merkez halkası
       ctx.strokeStyle = `rgba(126, 240, 230, ${0.45 + 0.25 * pulse})`;
       ctx.lineWidth = 1.3;
       ctx.beginPath();
-      ctx.arc(0, 0, MUHUR_TOLERANCE_GEZ * 2.45, 0, Math.PI * 2);
+      ctx.arc(0, 0, BULL_TOLERANCE_GEZ * 2.45, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     } else {
@@ -1871,7 +1871,7 @@
       ctx.stroke();
     }
 
-    // Taş Tepesinde Rüzgârla Dalgalanan İnce İpek Kurdele (Uzak menzilde rüzgârı okumak için)
+    // Taş Tepesinde Rüzgârla Dalgalanan İnce İpek Kurdele (Uzak mesafede rüzgârı okumak için)
     const ribbonY = sy - sh - 4;
     const ribbonLen = 11 + Math.abs(state.wind) * (st.windMult || 1) * 10;
     const ribbonDir = state.wind >= 0 ? 1 : -1;
@@ -1912,7 +1912,7 @@
     ctx.fillStyle = bodyColor;
     const capY = sy - sh + 8.5;
     ctx.beginPath();
-    if (st.cap === 'kavuk') {
+    if (st.cap === 'yuvarlak') {
       ctx.arc(sx, capY - 4.8, 5.4, 0, Math.PI * 2);
     } else if (st.cap === 'lale') {
       ctx.moveTo(sx - 5, capY);
@@ -1936,7 +1936,7 @@
     ctx.lineTo(sx + 5.8, sy - 8);
     ctx.stroke();
 
-    ctx.fillStyle = st.muhur ? '#ffbe6b' : (st.conquered ? '#7ef0e6' : '#ffbe6b');
+    ctx.fillStyle = st.bull ? '#ffbe6b' : (st.conquered ? '#7ef0e6' : '#ffbe6b');
     ctx.beginPath();
     ctx.arc(sx, sy - sh - 5, st.conquered ? 3.2 : 2.5, 0, Math.PI * 2);
     ctx.fill();
@@ -1948,12 +1948,12 @@
 
     ctx.fillStyle = isTarget ? '#ffd49e' : (st.conquered ? '#7ef0e6' : 'rgba(255, 190, 107, 0.72)');
     ctx.font = '10px -apple-system, BlinkMacSystemFont, sans-serif';
-    const statusPrefix = st.muhur ? '★ ' : (st.conquered ? '✓ ' : (isTarget ? '◎ ' : ''));
+    const statusPrefix = st.bull ? '★ ' : (st.conquered ? '✓ ' : (isTarget ? '◎ ' : ''));
     ctx.fillText(`${statusPrefix}${st.name}`, sx, sy + 31);
   }
 
-  // 8. Kemankeş, C-Refleks Türk Yayı, Kol Titremesi ve Canlı Menzil Terazisi
-  function drawKemankes() {
+  // 8. Okçu, C-Refleks Türk Yayı, Kol Titremesi ve Canlı Mesafe Terazisi
+  function drawArcher() {
     const ax = getArcherWorldX();
     const ay = getGroundY(ax);
     const d = clamp(state.drawAmount, 0, 1.18);
@@ -2022,7 +2022,7 @@
         ctx.stroke();
       }
 
-      // Kemankeş Menzil Terazisi (3. taştan itibaren rüzgârsız "Saf" menzili verir, oyuncu rüzgârı kendisi ekler!)
+      // Okçu Mesafe Terazisi (3. taştan itibaren rüzgârsız "Saf" mesafesi verir, oyuncu rüzgârı kendisi ekler!)
       if (state.phase === 'INHALE') {
         const shownGez = targetStone.blindWind ? state.pureGez : state.estimatedGez;
         const estDiff = Math.abs(state.estimatedGez - targetStone.gez);
@@ -2063,7 +2063,7 @@
       }
     }
 
-    // B) Kemankeş Silüeti
+    // B) Okçu Silüeti
     const coatSway = prefersReducedMotion ? 0 : Math.sin(state.time * 2.2) * state.wind * 3.5;
     ctx.fillStyle = '#050913';
     ctx.strokeStyle = '#050913';
@@ -2106,7 +2106,7 @@
     ctx.closePath();
     ctx.fill();
 
-    // C) Kurulu Keman (C-Refleks Türk Yayı)
+    // C) Kurulu Yay (C-Refleks Türk Yayı)
     const shoulderX = ax + 3;
     const shoulderY = ay - 46;
 
@@ -2267,7 +2267,7 @@
     ctx.translate(-state.cameraX, 0);
 
     for (let i = 0; i < STONES.length; i++) {
-      drawMenzilStone(STONES[i], i, dawn);
+      drawStone(STONES[i], i, dawn);
     }
 
     const startWorldX = state.cameraX - 60;
@@ -2319,7 +2319,7 @@
       }
     }
 
-    // Rüzgâr Sancağı
+    // Rüzgâr Bayrağı
     const flagX = getArcherWorldX() + 72;
     const flagY = getGroundY(flagX);
     ctx.strokeStyle = 'rgba(243, 245, 251, 0.55)';
@@ -2364,15 +2364,15 @@
       ctx.save();
       ctx.translate(ef.x, ef.y);
       ctx.scale(1, 0.34);
-      ctx.strokeStyle = ef.isMuhur
+      ctx.strokeStyle = ef.isBull
         ? `rgba(255, 190, 107, ${alpha})`
         : (ef.conquered ? `rgba(126, 240, 230, ${alpha})` : `rgba(92, 135, 255, ${alpha})`);
-      ctx.lineWidth = ef.isMuhur ? 3.2 : (ef.conquered ? 2.6 : 1.9);
+      ctx.lineWidth = ef.isBull ? 3.2 : (ef.conquered ? 2.6 : 1.9);
       ctx.beginPath();
       ctx.arc(0, 0, r, 0, Math.PI * 2);
       ctx.stroke();
 
-      if (ef.isMuhur) {
+      if (ef.isBull) {
         ctx.strokeStyle = `rgba(126, 240, 230, ${alpha * 0.85})`;
         ctx.lineWidth = 2.0;
         ctx.beginPath();
@@ -2393,7 +2393,7 @@
       }
     }
 
-    // Fetih ve Mühür Duyuru Yazıları
+    // İsabet ve Tam İsabet Duyuru Yazıları
     for (const fb of state.floatingBanners) {
       const p = clamp(fb.elapsed / fb.duration, 0, 1);
       const yLift = p * 28;
@@ -2401,7 +2401,7 @@
 
       ctx.save();
       ctx.globalAlpha = clamp(alpha, 0, 1);
-      ctx.fillStyle = fb.isMuhur ? '#ffbe6b' : '#ffd49e';
+      ctx.fillStyle = fb.isBull ? '#ffbe6b' : '#ffd49e';
       ctx.font = '700 13px -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(fb.text, fb.x, fb.y - yLift);
@@ -2417,14 +2417,14 @@
       ctx.save();
       ctx.translate(arr.x, arr.y);
       ctx.rotate(arr.angle);
-      ctx.strokeStyle = arr.isMuhur ? '#7ef0e6' : (arr.nearHit ? '#ffbe6b' : 'rgba(255, 190, 107, 0.72)');
-      ctx.lineWidth = arr.isMuhur ? 2.2 : 1.8;
+      ctx.strokeStyle = arr.isBull ? '#7ef0e6' : (arr.nearHit ? '#ffbe6b' : 'rgba(255, 190, 107, 0.72)');
+      ctx.lineWidth = arr.isBull ? 2.2 : 1.8;
       ctx.beginPath();
       ctx.moveTo(-23, 0);
       ctx.lineTo(3, 0);
       ctx.stroke();
 
-      ctx.fillStyle = arr.isMuhur ? '#ffbe6b' : (arr.nearHit ? '#2aa198' : '#2e5ce6');
+      ctx.fillStyle = arr.isBull ? '#ffbe6b' : (arr.nearHit ? '#2aa198' : '#2e5ce6');
       ctx.beginPath();
       ctx.moveTo(-23, 0);
       ctx.lineTo(-28, -3.5);
@@ -2434,7 +2434,7 @@
       ctx.restore();
     }
 
-    drawKemankes();
+    drawArcher();
 
     if (state.activeArrow) {
       drawActiveArrow(state.activeArrow);
@@ -2557,8 +2557,8 @@
       } else if (diff <= bWin) {
         guideMainEl.textContent = `★ Tam Kıvamı! (${s} / 4.0 sn) • ${Math.round(effectiveAim)}° açı`;
         guideSubEl.textContent = tStone.blindWind
-          ? `Saf Menzil ~${state.pureGez} gez • Rüzgâr etkisini (${state.liveWindDriftGez >= 0 ? '+' : ''}${state.liveWindDriftGez}g) hesaba kattıysan bırak!`
-          : `◎ ${tStone.name} (${tStone.gez} gez • ±${tStone.tolerance} gez) menzilde! Şimdi bırak`;
+          ? `Rüzgârsız mesafe ~${state.pureGez} gez • Rüzgâr etkisini (${state.liveWindDriftGez >= 0 ? '+' : ''}${state.liveWindDriftGez}g) hesaba kattıysan bırak!`
+          : `◎ ${tStone.name} (${tStone.gez} gez • ±${tStone.tolerance} gez) hizasında! Şimdi bırak`;
       } else {
         guideMainEl.textContent = `Nefes alınıyor... (${s} / 4.0 sn) • ${Math.round(effectiveAim)}° açı`;
         guideSubEl.textContent = tStone.blindWind

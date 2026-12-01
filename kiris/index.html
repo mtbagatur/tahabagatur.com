@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<link rel="canonical" href="https://tahabagatur.com/menzil/">
-<meta name="description" content="Menzil: şafak vakti Uludağ eteğinde nefesle okçuluk. 5-10 dakikalık sakin bir oyun.">
-<title>Menzil — Uludağ Şafağında Kemankeş</title>
+<title>Kiriş — Uludağ’da Sabah Okçuluğu</title>
+<link rel="canonical" href="https://tahabagatur.com/kiris/">
+<meta name="description" content="Kiriş: Uludağ eteğinde sabah vakti nefesle okçuluk. 5-10 dakikalık sakin bir oyun.">
 <style>
   :root {
     --charcoal: #060a14;
@@ -58,7 +58,7 @@
     touch-action: none;
   }
 
-  /* Üst Bilgi ve Menzil Hedef Çubuğu */
+  /* Üst Bilgi ve Mesafe Hedef Çubuğu */
   .hud-top {
     position: fixed;
     top: 0;
@@ -248,7 +248,7 @@
     outline-offset: 2px;
   }
 
-  /* Alt Nefes, Menzil Terazisi ve Rehber */
+  /* Alt Nefes, Mesafe Terazisi ve Rehber */
   .hud-bottom {
     position: fixed;
     bottom: 20px;
@@ -534,13 +534,13 @@
 
 <header class="hud-top">
   <div class="brand-pill">
-    <span class="brand-title">Menzil</span>
+    <span class="brand-title">Kiriş</span>
     <span class="divider"></span>
     <div class="quiver-dots" id="quiverDots" aria-label="Tirkeşteki oklar"></div>
     <span id="arrowCountText">1 / 10</span>
   </div>
 
-  <div class="target-pill" id="targetPill" title="Sıradaki nişan taşı hedefi ve menzil hassasiyeti">
+  <div class="target-pill" id="targetPill" title="Sıradaki nişan taşı ve isabet payı">
     <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--dawn-gold);">
       <path d="M12 3l3 6v12H9V9l3-6z"/>
       <circle cx="12" cy="3" r="1.5"/>
@@ -580,9 +580,9 @@
   <div class="modal-card">
     <div class="modal-header-row">
       <h1 class="modal-title" id="endTitle">Gün tamam</h1>
-      <span class="modal-rank" id="endRankBadge">Kemankeş</span>
+      <span class="modal-rank" id="endRankBadge">Okçu</span>
     </div>
-    <p class="modal-desc" id="endDesc">Tirkeşteki on ok Uludağ şafağıyla menzile ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.</p>
+    <p class="modal-desc" id="endDesc">Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.</p>
 
     <div class="valley-map-wrap">
       <canvas id="valleyMapCanvas"></canvas>
@@ -590,11 +590,11 @@
 
     <div class="ledger-list">
       <div class="ledger-row">
-        <span class="ledger-key">Fethedilen Nişan Taşı &amp; Mühür</span>
+        <span class="ledger-key">Vurulan Taş &amp; Tam İsabet</span>
         <span class="ledger-val highlight" id="statStones">0 / 5 taş</span>
       </div>
       <div class="ledger-row">
-        <span class="ledger-key">En Uzak Menzil</span>
+        <span class="ledger-key">En Uzak Atış</span>
         <span class="ledger-val" id="statMaxDist">0 gez</span>
       </div>
       <div class="ledger-row">
@@ -608,12 +608,12 @@
     </div>
 
     <div class="modal-footer-row">
-      <p class="modal-note" id="endReflection">“Kemankeşin menzili taştan önce kendi nefesidir.”</p>
-      <button class="btn-primary" id="restartBtn" type="button">Yeni Şafak</button>
+      <p class="modal-note" id="endReflection">“Okçunun ilk hedefi, taştan önce kendi nefesidir.”</p>
+      <button class="btn-primary" id="restartBtn" type="button">Yeni Gün</button>
     </div>
   </div>
 </div>
 
-<script src="/menzil/menzil.js?v=20261201" defer></script>
+<script src="/kiris/kiris.js?v=20261201b" defer></script>
 </body>
 </html>
