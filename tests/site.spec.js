@@ -16,8 +16,8 @@ const BILINGUAL_PAIRS = [
   ['/notes/mlops-reference-setup', '/tr/notes/mlops-reference-setup'],
   ['/notes/bekci-agent-security', '/tr/notes/bekci-agent-security'],
   ['/notes/audit-01-claude-code-vs-hermes', '/tr/notes/audit-01-claude-code-vs-hermes'],
-  ['/lab/canary/', '/tr/lab/canary/'],
-  ['/lab/jetson-orin-pytorch-opencv/', '/tr/lab/jetson-orin-pytorch-opencv/'],
+  ['/logs/canary/', '/tr/logs/canary/'],
+  ['/logs/jetson-orin-pytorch-opencv/', '/tr/logs/jetson-orin-pytorch-opencv/'],
   ['/live/', '/tr/live/'],
   ['/work/slow-llm-prefill', '/tr/work/slow-llm-prefill'],
   ['/work/gpu-node-nvme-hang', '/tr/work/gpu-node-nvme-hang'],
@@ -267,8 +267,8 @@ test.describe('4. Bilingual EN <-> TR navigation and hreflang symmetry', () => {
   }
 });
 
-test('Canary lab contains four harmless codes and no tracking or external scripts', async ({ page }) => {
-  await page.goto('/lab/canary/');
+test('Canary page contains four harmless codes and no tracking or external scripts', async ({ page }) => {
+  await page.goto('/logs/canary/');
   const html = await page.content();
   for (const code of ['CANARY-A7', 'CANARY-B4', 'CANARY-C9', 'CANARY-D2']) {
     expect(html).toContain(code);
