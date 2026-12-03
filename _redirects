@@ -18,11 +18,6 @@
 /notes/ai-tool-review /notes/ 302
 /tr/notes/ai-tool-review /tr/notes/ 302
 
-# The breathing game moved to a new name.
-/kiriş /kiris/ 301
-/kiriş/ /kiris/ 301
-/kiriş/* /kiris/ 301
-
 # Build logs moved from /lab/.
 /lab/canary/ /logs/canary/ 301
 /lab/jetson-orin-pytorch-opencv/ /logs/jetson-orin-pytorch-opencv/ 301
