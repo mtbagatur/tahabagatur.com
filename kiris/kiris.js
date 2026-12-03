@@ -13,6 +13,7 @@
   const conqueredBadgeEl = document.getElementById('conqueredBadge');
   const streakBadgeEl = document.getElementById('streakBadge');
   const windTextEl = document.getElementById('windText');
+  const windDriftEl = document.getElementById('windDrift');
   const windSvgEl = document.getElementById('windSvg');
   const seasonToggleBtn = document.getElementById('seasonToggleBtn');
   const seasonSvgPathEl = document.getElementById('seasonSvgPath');
@@ -23,6 +24,7 @@
   const guideCardEl = document.getElementById('guideCard');
   const guideMainEl = document.getElementById('guideMain');
   const guideSubEl = document.getElementById('guideSub');
+  const srStatusEl = document.getElementById('srStatus');
   const endModalEl = document.getElementById('endModal');
   const endRankBadgeEl = document.getElementById('endRankBadge');
   const statMaxDistEl = document.getElementById('statMaxDist');
@@ -247,6 +249,8 @@
     grabStartY: null,
     grabStartAim: 26,
     activePointerId: null,
+    activePointerType: 'mouse',
+    inhaleFromKeyboard: false,
     stringVibTime: 99,
     preAimFlashTime: 0,
     lastAimTickMs: 0,
@@ -296,17 +300,24 @@
         const raw = window.localStorage.getItem(this.key);
         if (raw) {
           const parsed = JSON.parse(raw);
-          this.data.sessions = Number(parsed.sessions) || 0;
-          this.data.totalArrows = Number(parsed.totalArrows) || 0;
-          this.data.bestGez = Number(parsed.bestGez) || 0;
-          this.data.totalStones = Number(parsed.totalStones) || 0;
-          this.data.totalBull = Number(parsed.totalBull) || 0;
-          this.data.lastMorningIdx = Number(parsed.lastMorningIdx) || 0;
-          if (parsed.conqueredStones && typeof parsed.conqueredStones === 'object' && !Array.isArray(parsed.conqueredStones)) {
-            this.data.conqueredStones = parsed.conqueredStones;
-          }
-          if (parsed.bullStones && typeof parsed.bullStones === 'object' && !Array.isArray(parsed.bullStones)) {
-            this.data.bullStones = parsed.bullStones;
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            // Bozuk ya da elle değiştirilmiş kayıt oyunu durdurmasın: yalnız sonlu, negatif olmayan tam sayılar
+            const count = (v, max) => {
+              const n = Math.floor(Number(v));
+              return Number.isFinite(n) && n > 0 ? Math.min(n, max) : 0;
+            };
+            this.data.sessions = count(parsed.sessions, 1e6);
+            this.data.totalArrows = count(parsed.totalArrows, 1e7);
+            this.data.bestGez = count(parsed.bestGez, 920);
+            this.data.totalStones = count(parsed.totalStones, 1e7);
+            this.data.totalBull = count(parsed.totalBull, 1e7);
+            this.data.lastMorningIdx = count(parsed.lastMorningIdx, 1e6) % MORNING_MODES.length;
+            if (parsed.conqueredStones && typeof parsed.conqueredStones === 'object' && !Array.isArray(parsed.conqueredStones)) {
+              this.data.conqueredStones = parsed.conqueredStones;
+            }
+            if (parsed.bullStones && typeof parsed.bullStones === 'object' && !Array.isArray(parsed.bullStones)) {
+              this.data.bullStones = parsed.bullStones;
+            }
           }
         }
       } catch (e) {}
@@ -343,6 +354,28 @@
       } catch (e) {}
     }
   };
+
+  // --- REHBER KARTI VE EKRAN OKUYUCU DUYURUSU ---
+  // Sayaç her karede değişir; DOM'a yalnız metin değişince yazılır ve canlı bölge olarak okutulmaz.
+  let guideMainCache = guideMainEl.textContent;
+  let guideSubCache = guideSubEl.textContent;
+
+  function setGuideMain(text) {
+    if (text === guideMainCache) return;
+    guideMainCache = text;
+    guideMainEl.textContent = text;
+  }
+
+  function setGuideSub(text) {
+    if (text === guideSubCache) return;
+    guideSubCache = text;
+    guideSubEl.textContent = text;
+  }
+
+  // Yalnız anlamlı anlar (atış sonucu, yay indirildi) ekran okuyucuya duyurulur
+  function announce(text) {
+    srStatusEl.textContent = text;
+  }
 
   // --- YARDIMCI MATEMATİK VE FİZİK ---
   function clamp(v, min, max) {
@@ -548,7 +581,8 @@
 
     resume() {
       if (!this.initialized) this.init();
-      if (this.ctx && this.ctx.state === 'suspended') {
+      // iOS'ta arama/Siri sonrası 'interrupted' durumu da geri alınır
+      if (this.ctx && this.ctx.state !== 'running' && this.ctx.state !== 'closed') {
         this.ctx.resume().catch(() => {});
       }
     },
@@ -977,6 +1011,8 @@
 
   soundToggleBtn.addEventListener('click', (e) => {
     e.stopPropagation();
+    // Fare/dokunma ile basıldıysa odak düğmede kalmasın; sonraki Boşluk yayı gersin
+    if (e.detail > 0) soundToggleBtn.blur();
     sound.toggle();
   });
 
@@ -1005,6 +1041,7 @@
 
   seasonToggleBtn.addEventListener('click', (e) => {
     e.stopPropagation();
+    if (e.detail > 0) seasonToggleBtn.blur();
     cycleMorningMode();
   });
 
@@ -1115,8 +1152,8 @@
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     state.width = window.innerWidth;
     state.height = window.innerHeight;
-    canvas.width = state.width * dpr;
-    canvas.height = state.height * dpr;
+    canvas.width = Math.round(state.width * dpr);
+    canvas.height = Math.round(state.height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (endModalEl.classList.contains('visible')) {
       drawValleySummaryMap();
@@ -1173,14 +1210,17 @@
     const estDrift = Math.round(state.wind * (tStone.windMult || 1.0) * 28);
     const driftStr = Math.abs(estDrift) >= 4 ? ` (${estDrift > 0 ? '+' : ''}${estDrift}g)` : '';
 
-    let label = 'Sakin';
-    if (absW > 0.52) label = (isEast ? 'Sert Poyraz' : 'Sert Lodos') + driftStr;
-    else if (absW > 0.24) label = (isEast ? 'Poyraz' : 'Lodos') + driftStr;
-    else if (absW > 0.10) label = (isEast ? 'Doğu Hafif' : 'Batı Hafif') + driftStr;
+    let name = 'Sakin';
+    if (absW > 0.52) name = isEast ? 'Sert Poyraz' : 'Sert Lodos';
+    else if (absW > 0.24) name = isEast ? 'Poyraz' : 'Lodos';
+    else if (absW > 0.10) name = isEast ? 'Doğu Hafif' : 'Batı Hafif';
+    const drift = name === 'Sakin' ? '' : driftStr;
+    const label = name + drift;
 
     if (state.lastWindLabelCache !== label) {
       state.lastWindLabelCache = label;
-      windTextEl.textContent = label;
+      windTextEl.textContent = name;
+      windDriftEl.textContent = drift;
     }
   }
 
@@ -1225,6 +1265,8 @@
     state.peakChimePlayed = false;
     state.tremorDeg = 0;
     state.strainAmount = 0;
+    state.inhaleFromKeyboard = clientY === null;
+    if (clientY === null) state.activePointerType = 'mouse';
 
     if (clientY !== null) {
       state.grabStartY = clientY;
@@ -1235,10 +1277,10 @@
 
     const tStone = getActiveTargetStone();
     sound.startBowDraw();
-    guideMainEl.textContent = `Nefes alınıyor... (0.0 / 4.0 sn) • ${Math.round(state.aimAngleDeg)}° açı`;
-    guideSubEl.textContent = tStone.blindWind
+    setGuideMain(`Nefes alınıyor... (0.0 / 4.0 sn) • ${Math.round(state.aimAngleDeg)}° açı`);
+    setGuideSub(tStone.blindWind
       ? `${tStone.tier} (±${tStone.tolerance} gez) • Terazi rüzgârsız mesafeyi verir, rüzgâr payını ekle!`
-      : `${tStone.tier} (±${tStone.tolerance} gez) • Hedef: ${tStone.name} (${tStone.gez} gez)`;
+      : `${tStone.tier} (±${tStone.tolerance} gez) • Hedef: ${tStone.name} (${tStone.gez} gez)`);
   }
 
   function cancelInhale(reasonText = null) {
@@ -1252,8 +1294,9 @@
     state.activePointerId = null;
     state.grabStartY = null;
     const tStone = getActiveTargetStone();
-    guideMainEl.textContent = reasonText || `Yay indirildi • Hedef: ${tStone.name} (${tStone.gez} gez • ±${tStone.tolerance} gez)`;
-    guideSubEl.textContent = 'Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger';
+    setGuideMain(reasonText || `Yay indirildi • Hedef: ${tStone.name} (${tStone.gez} gez • ±${tStone.tolerance} gez)`);
+    setGuideSub('Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger');
+    announce(guideMainCache);
   }
 
   function releaseArrow() {
@@ -1325,8 +1368,8 @@
     state.strainAmount = 0;
     state.phase = 'FLIGHT';
     renderQuiverUI();
-    guideMainEl.textContent = 'Nefes veriliyor... (4.0 sn)';
-    guideSubEl.textContent = `Ok ${Math.round(effectiveAimDeg)}° kepaze açısıyla Uludağ vadisinde süzülüyor`;
+    setGuideMain('Nefes veriliyor... (4.0 sn)');
+    setGuideSub(`Ok ${Math.round(effectiveAimDeg)}° kepaze açısıyla Uludağ vadisinde süzülüyor`);
   }
 
   function completeShot(arrow) {
@@ -1468,10 +1511,10 @@
     if (newlyConqueredStone) {
       const nextStone = getActiveTargetStone();
       const prefix = isBullHit ? '★ Tam isabet! ' : '';
-      guideMainEl.textContent = `${prefix}${newlyConqueredStone.name} vuruldu (${arrow.gez} gez • %${harmonyPct} uyum)`;
-      guideSubEl.textContent = state.conqueredCount < STONES.length
+      setGuideMain(`${prefix}${newlyConqueredStone.name} vuruldu (${arrow.gez} gez • %${harmonyPct} uyum)`);
+      setGuideSub(state.conqueredCount < STONES.length
         ? `Yeni Hedef: ${nextStone.name} (${nextStone.gez} gez • ±${nextStone.tolerance} gez)${nextStone.blindWind ? ' • Rüzgâr telafisine dikkat!' : ''}`
-        : 'Beş nişan taşının tamamı vuruldu!';
+        : 'Beş nişan taşının tamamı vuruldu!');
     } else {
       const delta = arrow.gez - targetStone.gez;
       const absDelta = Math.abs(delta);
@@ -1493,9 +1536,11 @@
       const driftInfo = (targetStone.blindWind || Math.abs(arrow.windDriftGez || 0) >= 8)
         ? `Saf ${state.lastShot.pureGez}g ${arrow.windDriftGez >= 0 ? '+' : ''}${arrow.windDriftGez}g rüzgâr • `
         : '';
-      guideMainEl.textContent = `${arrow.gez} gez • Hedefe ${absDelta} gez ${delta < 0 ? 'kısa' : 'uzun'} (Kabul: ±${targetStone.tolerance} gez)`;
-      guideSubEl.textContent = `${driftInfo}${advice}`;
+      setGuideMain(`${arrow.gez} gez • Hedefe ${absDelta} gez ${delta < 0 ? 'kısa' : 'uzun'} (Kabul: ±${targetStone.tolerance} gez)`);
+      setGuideSub(`${driftInfo}${advice}`);
     }
+
+    announce(`${guideMainCache}. ${guideSubCache}`);
 
     state.arrowIndex++;
     state.targetDawn = state.arrowIndex / TOTAL_ARROWS;
@@ -1504,7 +1549,8 @@
 
     if (state.arrowIndex >= TOTAL_ARROWS) {
       state.phase = 'DONE';
-      setTimeout(showEndOfDayModal, 1200);
+      // Son okun sonucu okunacak kadar görünsün; yeni gün başlarsa bu zamanlayıcı iptal edilir
+      endModalTimer = setTimeout(showEndOfDayModal, 1800);
     } else {
       state.phase = 'SETTLE';
       state.settleElapsed = 0;
@@ -1512,6 +1558,9 @@
   }
 
   // --- "GÜN TAMAM" BİTİŞ EKRANI VE VADİ HARİTASI ---
+  let endModalTimer = null;
+  let lastInputWasKeyboard = false;
+
   function drawValleySummaryMap() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = valleyMapCanvas.getBoundingClientRect();
@@ -1906,6 +1955,8 @@
   }
 
   function showEndOfDayModal() {
+    endModalTimer = null;
+    if (state.phase !== 'DONE' || endModalEl.classList.contains('visible')) return;
     const maxGez = state.shots.reduce((m, s) => Math.max(m, s.gez), 0);
     const avgHarmony = Math.round(
       (state.shots.reduce((acc, s) => acc + s.harmony, 0) / Math.max(1, state.shots.length)) * 100
@@ -1985,11 +2036,25 @@
     endModalEl.classList.add('visible');
     requestAnimationFrame(() => {
       drawValleySummaryMap();
-      restartBtn.focus({ preventScroll: true });
     });
+    // visibility geçişinin ilk karesinde düğme henüz odaklanamaz; bir an sonra odakla
+    setTimeout(() => {
+      if (endModalEl.classList.contains('visible') && !endModalEl.contains(document.activeElement)) {
+        restartBtn.classList.toggle('quiet-focus', !lastInputWasKeyboard);
+        restartBtn.focus({ preventScroll: true });
+      }
+    }, 80);
   }
 
   function resetSession() {
+    if (endModalTimer !== null) {
+      // Özet açılmadan yeni güne geçildi: biten gün yine de deftere işlenir
+      clearTimeout(endModalTimer);
+      endModalTimer = null;
+      if (state.phase === 'DONE' && state.shots.length >= TOTAL_ARROWS) {
+        defter.recordSession(state.shots.reduce((m, sh) => Math.max(m, sh.gez), 0), state.conqueredCount, state.bullCount);
+      }
+    }
     sound.stopBowDraw();
     sound.stopExhale();
     endModalEl.classList.remove('visible');
@@ -2026,8 +2091,8 @@
     pickNextWind();
     renderQuiverUI();
     const mName = getActiveMorning().fullName;
-    guideMainEl.textContent = `${mName} • Siftah Taşı'na (360 gez • ±38 gez) nişan al`;
-    guideSubEl.textContent = 'Basılı tut: 4.0 sn sakin nefes al • Dikey sürükle veya ↑/↓: kepaze açısı';
+    setGuideMain(`${mName} • Siftah Taşı'na (360 gez • ±38 gez) nişan al`);
+    setGuideSub('Basılı tut: 4.0 sn sakin nefes al • Dikey sürükle veya ↑/↓: kepaze açısı');
   }
 
   restartBtn.addEventListener('click', resetSession);
@@ -2141,13 +2206,15 @@
 
   // --- GİRİŞ KONTROLLERİ VE SAĞLAMLIK (break-ui & visibilitychange) ---
   function onPointerDown(e) {
+    lastInputWasKeyboard = false;
     if (e.target.closest('button') || e.target.closest('.modal-card')) return;
     if (e.button !== undefined && e.button !== 0) return; // Yalnızca sol tık veya dokunma
     if (state.phase === 'DONE' || state.phase === 'FLIGHT') return;
-    // Çoklu dokunma (multi-touch) koruması: zaten aktif bir parmak varsa ikinci parmağı yoksay
-    if (state.activePointerId !== null && state.phase === 'INHALE') return;
+    // Nefes sürerken (ikinci parmak ya da klavyeyle başlamış çekiş) yeni basış çekişi baştan başlatmaz
+    if (state.phase === 'INHALE') return;
 
     state.activePointerId = e.pointerId;
+    state.activePointerType = e.pointerType || 'mouse';
     try {
       canvas.setPointerCapture(e.pointerId);
     } catch (err) {}
@@ -2163,10 +2230,11 @@
   }
 
   function onPointerUp(e) {
-    if (state.activePointerId !== null && e.pointerId !== undefined && e.pointerId !== state.activePointerId) return;
+    // Yalnız çekişi başlatan parmak/fare bırakınca ok çıkar; klavyeyle başlayan çekişi tıklama bırakmaz
+    if (state.activePointerId === null || e.pointerId !== state.activePointerId) return;
     state.activePointerId = null;
     state.grabStartY = null;
-    if (state.phase === 'INHALE') {
+    if (state.phase === 'INHALE' && !state.inhaleFromKeyboard) {
       releaseArrow();
     }
   }
@@ -2174,11 +2242,16 @@
   window.addEventListener('pointerdown', onPointerDown);
   window.addEventListener('pointermove', onPointerMove);
   window.addEventListener('pointerup', onPointerUp);
-  window.addEventListener('pointercancel', () => cancelInhale());
+  window.addEventListener('pointercancel', (e) => {
+    if (e.pointerId === state.activePointerId) cancelInhale();
+  });
   window.addEventListener('contextmenu', (e) => {
     if (state.phase === 'INHALE') {
       e.preventDefault();
-      cancelInhale();
+      // Dokunmatikte uzun basış da contextmenu üretebilir (Android, Windows); o bir sağ tık değildir, çekiş sürer
+      if (state.activePointerType !== 'touch' && state.activePointerType !== 'pen') {
+        cancelInhale();
+      }
     }
   });
 
@@ -2204,6 +2277,10 @@
   });
 
   window.addEventListener('keydown', (e) => {
+    // Tarayıcı kısayolları (Ctrl/Cmd+R yenile vb.) oyuna takılmaz
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    lastInputWasKeyboard = true;
+    restartBtn.classList.remove('quiet-focus');
     if (state.phase === 'DONE' && endModalEl.classList.contains('visible')) {
       if (e.code === 'Tab') {
         const focusables = Array.from(endModalEl.querySelectorAll('button:not([disabled])'));
@@ -2290,6 +2367,8 @@
     }
     if (e.code === 'Space' && !e.repeat) {
       if (state.phase === 'DONE') return;
+      // Klavyeyle odaklanmış düğmede Boşluk düğmenin kendisini çalıştırır
+      if (e.target instanceof Element && e.target.closest('button')) return;
       e.preventDefault();
       if (state.phase === 'IDLE' || state.phase === 'SETTLE') {
         startInhale(null);
@@ -2301,7 +2380,7 @@
       sound.playAimTick(state.targetAimDeg);
       if (state.phase !== 'INHALE') {
         const tStone = getActiveTargetStone();
-        guideMainEl.textContent = `Kepaze açısı: ${Math.round(state.targetAimDeg)}° • Hedef: ${tStone.name} (${tStone.gez} gez)`;
+        setGuideMain(`Kepaze açısı: ${Math.round(state.targetAimDeg)}° • Hedef: ${tStone.name} (${tStone.gez} gez)`);
       }
     } else if (e.code === 'ArrowDown' && (state.phase === 'INHALE' || state.phase === 'IDLE' || state.phase === 'SETTLE')) {
       e.preventDefault();
@@ -2310,14 +2389,14 @@
       sound.playAimTick(state.targetAimDeg);
       if (state.phase !== 'INHALE') {
         const tStone = getActiveTargetStone();
-        guideMainEl.textContent = `Kepaze açısı: ${Math.round(state.targetAimDeg)}° • Hedef: ${tStone.name} (${tStone.gez} gez)`;
+        setGuideMain(`Kepaze açısı: ${Math.round(state.targetAimDeg)}° • Hedef: ${tStone.name} (${tStone.gez} gez)`);
       }
     }
   });
 
   window.addEventListener('keyup', (e) => {
     if (e.code === 'Space') {
-      if (state.phase === 'INHALE') {
+      if (state.phase === 'INHALE' && state.inhaleFromKeyboard) {
         e.preventDefault();
         releaseArrow();
       }
@@ -2326,6 +2405,7 @@
 
   // Masaüstünde fare tekerleği (wheel) ile zahmetsiz kepaze açısı ayarı (Adım 27 & 30)
   window.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.metaKey) return; // tarayıcı yakınlaştırması serbest
     if (state.phase === 'DONE' || endModalEl.classList.contains('visible')) return;
     if (state.phase === 'IDLE' || state.phase === 'SETTLE' || state.phase === 'INHALE') {
       e.preventDefault();
@@ -2335,7 +2415,7 @@
       sound.playAimTick(state.targetAimDeg);
       if (state.phase !== 'INHALE') {
         const tStone = getActiveTargetStone();
-        guideMainEl.textContent = `Kepaze açısı: ${Math.round(state.targetAimDeg)}° • Hedef: ${tStone.name} (${tStone.gez} gez)`;
+        setGuideMain(`Kepaze açısı: ${Math.round(state.targetAimDeg)}° • Hedef: ${tStone.name} (${tStone.gez} gez)`);
       }
     }
   }, { passive: false });
@@ -4084,18 +4164,18 @@
 
         const s = state.inhaleDuration.toFixed(1);
         if (state.inhaleDuration > 4.35) {
-          guideMainEl.textContent = `Kol yoruluyor, yay titriyor! (${s} sn) • Hemen bırak`;
-          guideSubEl.textContent = `4.0 sn'lik altın pencere aşıldı • İptal için Esc veya sağ tık`;
+          setGuideMain(`Kol yoruluyor, yay titriyor! (${s} sn) • Hemen bırak`);
+          setGuideSub(`4.0 sn'lik altın pencere aşıldı • İptal için Esc veya sağ tık`);
         } else if (diff <= bWin) {
-          guideMainEl.textContent = `★ Tam Kıvamı! (${s} / 4.0 sn) • ${Math.round(effectiveAim)}° açı`;
-          guideSubEl.textContent = tStone.blindWind
+          setGuideMain(`★ Tam kıvamında! (${s} / 4.0 sn) • ${Math.round(effectiveAim)}° açı`);
+          setGuideSub(tStone.blindWind
             ? `Rüzgârsız mesafe ~${state.pureGez} gez • Rüzgâr etkisini (${state.liveWindDriftGez >= 0 ? '+' : ''}${state.liveWindDriftGez}g) hesaba kattıysan bırak!`
-            : `◎ ${tStone.name} (${tStone.gez} gez • ±${tStone.tolerance} gez) hizasında! Şimdi bırak`;
+            : `◎ ${tStone.name} (${tStone.gez} gez • ±${tStone.tolerance} gez) hizasında! Şimdi bırak`);
         } else {
-          guideMainEl.textContent = `Nefes alınıyor... (${s} / 4.0 sn) • ${Math.round(effectiveAim)}° açı`;
-          guideSubEl.textContent = tStone.blindWind
+          setGuideMain(`Nefes alınıyor... (${s} / 4.0 sn) • ${Math.round(effectiveAim)}° açı`);
+          setGuideSub(tStone.blindWind
             ? `${tStone.tier} (±${tStone.tolerance} gez) • Saf ~${state.pureGez} gez (Rüzgârı sağ üstten oku)`
-            : `Hedef: ${tStone.name} (${tStone.gez} gez • ±${tStone.tolerance} gez) • Dikey sürükle veya ↑/↓ ile açı ver`;
+            : `Hedef: ${tStone.name} (${tStone.gez} gez • ±${tStone.tolerance} gez) • Dikey sürükle veya ↑/↓ ile açı ver`);
         }
       }
     } else if (state.phase === 'FLIGHT' && state.activeArrow) {
@@ -4146,7 +4226,7 @@
       state.targetCameraX = Math.max(0, arr.x - state.width * 0.38);
 
       const rem = Math.max(0, arr.flightDuration - arr.elapsed).toFixed(1);
-      guideMainEl.textContent = `Nefes veriliyor... (${rem} sn) • ${worldXToGez(arr.x)} gez`;
+      setGuideMain(`Nefes veriliyor... (${rem} sn) • ${worldXToGez(arr.x)} gez`);
 
       if (t >= 1) {
         const finishedArrow = state.activeArrow;
