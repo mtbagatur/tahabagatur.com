@@ -26,6 +26,7 @@ const KICKERS = [
   ['logs/canary/', 'PROMPT-INJECTION CANARY', 'PROMPT INJECTION KANARYASI'],
   ['logs/jetson-', 'BUILD LOG', 'KURULUM KAYDI'],
   ['logs/', 'LOG', 'KAYIT'],
+  ['kiris/', 'BREATHING GAME', 'NEFES OYUNU'],
 ];
 
 function walk(dir, out = []) {
@@ -45,8 +46,9 @@ const meta = (html, attr, key) => {
 };
 
 function cardFor(file, html) {
-  const tr = file.startsWith('tr/');
-  const rel = tr ? file.slice(3) : file;
+  const rel = file.startsWith('tr/') ? file.slice(3) : file;
+  // A Turkish-only page outside /tr/ (the game) still gets the Turkish kicker.
+  const tr = file.startsWith('tr/') || /<html lang="tr"/.test(html);
   const title = (meta(html, 'property', 'og:title') || '').replace(/ · Taha Bagatur$/, '');
   const desc = meta(html, 'property', 'og:description') || '';
   const k = KICKERS.find(([pre]) => rel.startsWith(pre));

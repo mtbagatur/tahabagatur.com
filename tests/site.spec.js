@@ -236,6 +236,35 @@ test.describe('3. SEO, JSON-LD, OpenGraph & email_off across all pages', () => {
   }
 });
 
+// The game is a Turkish-only page outside /tr/ with its own markup, so it is not in ALL_PAGES.
+test('Game page /kiris/ has the same sharing metadata as the other pages', async ({ page }) => {
+  const res = await page.goto('/kiris/');
+  expect(res && res.status()).toBe(200);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+  const content = sel => page.locator(sel).getAttribute('content');
+
+  const title = await page.title();
+  expect(title.length).toBeGreaterThanOrEqual(10);
+  const desc = await content('meta[name="description"]');
+  expect(desc && desc.length).toBeGreaterThan(30);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', BASE_ORIGIN + '/kiris/');
+
+  expect(await content('meta[property="og:title"]')).toBe(title);
+  expect(await content('meta[property="og:description"]')).toBe(desc);
+  expect(await content('meta[property="og:url"]')).toBe(BASE_ORIGIN + '/kiris/');
+  expect(await content('meta[property="og:type"]')).toBe('website');
+  expect(await content('meta[property="og:site_name"]')).toBe('Taha Bagatur');
+  expect(await content('meta[property="og:locale"]')).toBe('tr_TR');
+  expect(await content('meta[name="twitter:card"]')).toBe('summary_large_image');
+
+  const ogImg = await content('meta[property="og:image"]');
+  expect(ogImg).toMatch(/^https:\/\/tahabagatur\.com\/og\/kiris\.png\?v=\d+$/);
+  expect(await content('meta[name="twitter:image"]')).toBe(ogImg);
+  const imgRes = await page.request.get(ogImg.replace(BASE_ORIGIN, ''));
+  expect(imgRes.status()).toBe(200);
+  expect(imgRes.headers()['content-type']).toContain('image/png');
+});
+
 test.describe('4. Bilingual EN <-> TR navigation and hreflang symmetry', () => {
   for (const [enPath, trPath] of BILINGUAL_PAIRS) {
     test(`Language toggle & hreflang pair: ${enPath} <-> ${trPath}`, async ({ page }) => {
