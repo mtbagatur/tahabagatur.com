@@ -24,6 +24,7 @@
     --surface-glass: rgba(8, 13, 26, 0.76);
     --surface-border: rgba(92, 135, 255, 0.28);
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    color-scheme: dark;
   }
 
   ::selection {
@@ -84,6 +85,12 @@
     align-items: center;
     gap: 8px;
     pointer-events: auto;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+
+  .brand-pill {
+    flex-shrink: 0;
   }
 
   .brand-pill, .target-pill, .status-pill {
@@ -105,6 +112,26 @@
   .target-pill {
     border-color: rgba(255, 190, 107, 0.38);
     background: rgba(14, 19, 36, 0.82);
+    min-width: 0;
+  }
+
+  /* Uzun etiketlerde düğmeler ekran dışına itilmesin: önce ikincil yazı kısalır */
+  .target-tier-tag, #windText {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .target-stone-label, .target-progress-badge, .streak-badge, .wind-drift {
+    flex-shrink: 0;
+  }
+
+  .status-pill {
+    min-width: 0;
+  }
+
+  .wind-drift {
+    margin-left: -6px;
   }
 
   .brand-title {
@@ -255,6 +282,11 @@
     outline-offset: 2px;
   }
 
+  /* Dokunma/fare ile gelinen gün sonunda otomatik odak halkası gösterilmez; Tab'a basınca geri gelir */
+  .btn-primary.quiet-focus:focus-visible {
+    outline: none;
+  }
+
   /* Alt Nefes, Mesafe Terazisi ve Rehber */
   .hud-bottom {
     position: fixed;
@@ -301,6 +333,16 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* Yalnız ekran okuyucuya görünen duyuru alanı */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   /* Gün Tamam Bitiş Ekranı */
   .modal-overlay {
     position: fixed;
@@ -316,13 +358,14 @@
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 260ms var(--ease-out), visibility 260ms;
+    transition: opacity 180ms var(--ease-out), visibility 180ms;
   }
 
   .modal-overlay.visible {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    transition-duration: 260ms;
   }
 
   .modal-card {
@@ -338,11 +381,13 @@
     text-align: left;
     box-shadow: 0 28px 68px rgba(0, 0, 0, 0.65);
     transform: scale(0.96) translateY(8px);
-    transition: transform 260ms var(--ease-out);
+    transition: transform 180ms var(--ease-out);
+    touch-action: pan-y;
   }
 
   .modal-overlay.visible .modal-card {
     transform: scale(1) translateY(0);
+    transition-duration: 260ms;
   }
 
   .modal-header-row {
@@ -410,17 +455,22 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+    gap: 12px;
     font-size: 0.85rem;
     font-variant-numeric: tabular-nums;
   }
 
   .ledger-key {
     color: var(--text-tinted);
+    min-width: 0;
   }
 
   .ledger-val {
     font-weight: 600;
     color: var(--text-main);
+    text-align: right;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .ledger-val.highlight {
@@ -450,18 +500,19 @@
 
   .stone-seals-row {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: 6px;
     margin-bottom: 16px;
   }
 
   .stone-seal-chip {
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
     background: rgba(10, 17, 34, 0.65);
     border: 1px solid rgba(92, 135, 255, 0.22);
     border-radius: 10px;
-    padding: 6px 4px;
+    padding: 6px 8px;
     min-height: 34px;
     text-align: center;
     font-family: inherit;
@@ -553,17 +604,43 @@
 
   /* Audit A11y: prefers-reduced-motion için sert 0.01ms kill yerine hareketi kaldıran ama yumuşak opaklık geçişini koruyan kural */
   @media (prefers-reduced-motion: reduce) {
-    .modal-card, .q-dot, .icon-btn, .btn-primary, .wind-svg {
+    .modal-card, .q-dot, .icon-btn, .btn-primary, .stone-seal-chip {
       transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease !important;
       transform: none !important;
+    }
+    /* Rüzgâr oku yön bilgisidir: dönüşü kalır, yalnız geçiş kalkar */
+    .wind-svg {
+      transition: none !important;
+    }
+  }
+
+  /* Tablet dikey ve dar pencere: hedef hapı ikinci satıra iner, düğmeler hep ekranda kalır */
+  @media (max-width: 1100px) and (min-height: 521px) {
+    .hud-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .brand-pill {
+      justify-self: start;
+    }
+    .hud-right {
+      justify-self: end;
+    }
+    .target-pill {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-self: center;
+      max-width: 100%;
     }
   }
 
   @media (max-width: 760px) {
     .hud-top {
-      padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 8px 12px;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) 8px calc(12px + env(safe-area-inset-left, 0px));
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       gap: 7px;
       align-items: center;
     }
@@ -626,8 +703,13 @@
       align-items: flex-start;
       gap: 4px;
     }
+    .stone-seals-row {
+      gap: 4px;
+    }
     .stone-seal-chip {
       min-height: 40px;
+      padding: 6px 4px;
+      font-size: 0.72rem;
     }
     .modal-footer-row {
       flex-direction: column;
@@ -636,11 +718,37 @@
     }
   }
 
+  /* Dar telefon (≤400px): rüzgâr payı bayrağın altında zaten yazıyor; hedef hapı gerekirse iki satıra kırılır */
+  @media (max-width: 400px) {
+    .wind-drift {
+      display: none;
+    }
+    .target-pill {
+      flex-wrap: wrap;
+      row-gap: 4px;
+      border-radius: 18px;
+      white-space: normal;
+    }
+  }
+
+  /* En dar telefon (≤360px): marka adı yerini rüzgâr ve düğmelere bırakır */
+  @media (max-width: 360px) {
+    .brand-title, .brand-pill .divider {
+      display: none;
+    }
+    #arrowCountText {
+      min-width: 0;
+    }
+  }
+
   /* Yatay Telefon (Landscape) ve Kısa Ekran (max-height: 520px) Uyumu */
   @media (max-height: 520px) {
     .hud-top {
-      padding: 8px 14px;
+      padding: calc(8px + env(safe-area-inset-top, 0px)) calc(14px + env(safe-area-inset-right, 0px)) 8px calc(14px + env(safe-area-inset-left, 0px));
       gap: 6px;
+    }
+    .wind-drift {
+      display: none;
     }
     .brand-pill, .target-pill, .status-pill, .icon-btn {
       padding: 5px 10px;
@@ -651,7 +759,7 @@
       display: none;
     }
     .hud-bottom {
-      bottom: 8px;
+      bottom: calc(8px + env(safe-area-inset-bottom, 0px));
       width: min(88vw, 500px);
     }
     .guide-card {
@@ -719,7 +827,7 @@
       <svg class="svg-icon wind-svg" id="windSvg" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M5 12h14M13 6l6 6-6 6"/>
       </svg>
-      <span id="windText">Sakin</span>
+      <span id="windText">Sakin</span><span class="wind-drift" id="windDrift"></span>
     </div>
     <button class="icon-btn" id="seasonToggleBtn" type="button" aria-label="Uludağ Sabah Atmosferini Değiştir" title="Sabah atmosferini değiştir (Seher / Sis / Kar / Bahar)">
       <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--dawn-gold);">
@@ -736,14 +844,16 @@
   </div>
 </header>
 
-<canvas id="gameCanvas" aria-label="Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi"></canvas>
+<canvas id="gameCanvas" role="img" aria-label="Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi"></canvas>
 
 <div class="hud-bottom">
-  <div class="guide-card" id="guideCard" aria-live="polite">
+  <div class="guide-card" id="guideCard">
     <div class="guide-main" id="guideMain">Basılı tut: Nefes al ve Siftah Taşı'na (360 gez • ±38 gez) nişan al</div>
     <div class="guide-sub" id="guideSub">Dikey sürükle veya ↑/↓: kepaze açısı • 4.0 sn'de bırak (fazla tutarsan kol titrer)</div>
   </div>
 </div>
+
+<div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
 
 <div class="modal-overlay" id="endModal" role="dialog" aria-labelledby="endTitle" aria-modal="true">
   <div class="modal-card">
@@ -790,6 +900,6 @@
   </div>
 </div>
 
-<script src="/kiris/kiris.js?v=20261201c" defer></script>
+<script src="/kiris/kiris.js?v=20261203a" defer></script>
 </body>
 </html>
