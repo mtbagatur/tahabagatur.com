@@ -341,15 +341,20 @@ test.describe('5. Accessibility (axe-core WCAG AA) & responsive layout', () => {
     { name: 'tablet-768', width: 768, height: 1024 },
     { name: 'desktop-1280', width: 1280, height: 800 },
   ]) {
+    // Every served page, not a sample: one unbreakable token on a page the sample skips
+    // (a compiler flag, a commit hash) is enough to make a phone scroll sideways.
     test(`No horizontal overflow on ${vp.name}`, async ({ page }) => {
+      test.setTimeout(45000);
       await page.setViewportSize({ width: vp.width, height: vp.height });
-      for (const p of ['/', '/tr/', '/notes/', '/notes/red-team-my-own-rag-bot', '/work/slow-llm-prefill', '/live/', '/tr/live/']) {
+      const wide = [];
+      for (const p of [...ALL_PAGES, '/notes/audit-01-claude-code-vs-hermes/', '/kiris/', '/404']) {
         await page.goto(p);
-        const overflow = await page.evaluate(() => {
-          return document.documentElement.scrollWidth > document.documentElement.clientWidth;
+        const extra = await page.evaluate(() => {
+          return document.documentElement.scrollWidth - document.documentElement.clientWidth;
         });
-        expect(overflow, `Overflow on ${p} at ${vp.name}`).toBe(false);
+        if (extra > 0) wide.push(`${p} +${extra}px`);
       }
+      expect(wide, `Pages wider than the viewport at ${vp.name}`).toEqual([]);
     });
   }
 });
