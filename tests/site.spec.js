@@ -265,6 +265,12 @@ test('Game page /kiris/ has the same sharing metadata as the other pages', async
   const imgRes = await page.request.get(ogImg.replace(BASE_ORIGIN, ''));
   expect(imgRes.status()).toBe(200);
   expect(imgRes.headers()['content-type']).toContain('image/png');
+
+  // Same tab icon as the rest of the site.
+  await expect(page.locator('link[rel="icon"]')).toHaveCount(1);
+  const icon = await page.locator('link[rel="icon"]').getAttribute('href');
+  await page.goto('/');
+  expect(icon).toBe(await page.locator('link[rel="icon"]').getAttribute('href'));
 });
 
 test.describe('4. Bilingual EN <-> TR navigation and hreflang symmetry', () => {
