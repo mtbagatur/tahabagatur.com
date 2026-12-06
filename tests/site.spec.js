@@ -460,4 +460,17 @@ test.describe('7. Touch feedback and wide tables', () => {
       await expect(page.locator('#agents a[href="https://ulak.tahabagatur.com/"]')).toHaveCount(1);
     }
   });
+
+  test('home footer keeps the comma tight against the Kiriş link', async ({ page }) => {
+    for (const p of ['/', '/tr/']) {
+      await page.goto(p);
+      const gap = await page.locator('footer a[href="/kiris/"]').evaluate((a) => {
+        const comma = document.createRange();
+        comma.setStart(a.nextSibling, 0);
+        comma.setEnd(a.nextSibling, 1);
+        return comma.getBoundingClientRect().left - a.getBoundingClientRect().right;
+      });
+      expect(gap, `space between the link and its comma on ${p}`).toBeLessThan(1);
+    }
+  });
 });
