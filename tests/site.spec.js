@@ -102,6 +102,10 @@ test.describe('1. Sitemap, robots.txt & Atom feeds', () => {
       expect(xml).toContain(`<id>${BASE_ORIGIN}${notePath}</id>`);
       expect(xml).toContain('<entry>');
       expect(xml).toContain('<summary>');
+      // A reader that trusts the feed-level date must not skip the newest note.
+      const [feedUpdated, ...entryUpdated] = [...xml.matchAll(/<updated>([^<]+)<\/updated>/g)].map((m) => Date.parse(m[1]));
+      expect(entryUpdated.length).toBeGreaterThan(0);
+      expect(feedUpdated, `${feedPath} feed-level <updated> is older than its newest entry`).toBeGreaterThanOrEqual(Math.max(...entryUpdated));
     }
   });
 });
