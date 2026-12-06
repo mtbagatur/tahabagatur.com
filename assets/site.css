@@ -246,7 +246,7 @@ code{font-family:var(--mono);font-size:14px;background:var(--paper-2);padding:1p
 .status-card .meta{margin:4px 0 0}
 .not-found{padding-top:64px;padding-bottom:64px;max-width:var(--artw)}
 .not-found .tr{margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}
-.not-found h1{font-size:clamp(30px,4.8vw,44px);line-height:1.1;letter-spacing:-0.025em;margin:0 0 10px}
+.not-found h1,.not-found h2{font-size:clamp(30px,4.8vw,44px);line-height:1.1;letter-spacing:-0.025em;margin:0 0 10px}
 .not-found p{color:var(--muted);margin:0 0 14px}
 
 /* ---------- Home ---------- */

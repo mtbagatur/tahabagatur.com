@@ -110,8 +110,10 @@ test.describe('2. Clean URLs, redirects, 404 & security headers', () => {
   test('404 page returns HTTP 404 with bilingual help and noindex', async ({ page }) => {
     const res = await page.goto('/non-existent-route-12345');
     expect(res && res.status()).toBe(404);
-    await expect(page.locator('h1').first()).toContainText('Page not found');
-    await expect(page.locator('.tr h1')).toContainText('Sayfa bulunamadı');
+    // One page, one h1: the Turkish help is a section of the same page.
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toContainText('Page not found');
+    await expect(page.locator('.tr h2')).toContainText('Sayfa bulunamadı');
     const robots = await page.locator('meta[name="robots"]').getAttribute('content');
     expect(robots).toBe('noindex');
   });
