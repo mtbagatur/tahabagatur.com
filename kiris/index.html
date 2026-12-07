@@ -381,7 +381,8 @@
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transition-duration: 260ms;
+    /* Açılışta görünürlük beklemez: pencere ilk anda odak alabilir. Kapanışta 180 ms'lik solma bitince gizlenir. */
+    transition: opacity 260ms var(--ease-out), visibility 0s;
   }
 
   .modal-card {
@@ -960,6 +961,6 @@
   </div>
 </div>
 
-<script src="/kiris/kiris.js?v=20261207a" defer></script>
+<script src="/kiris/kiris.js?v=20261207b" defer></script>
 </body>
 </html>
