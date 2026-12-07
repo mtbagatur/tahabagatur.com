@@ -416,6 +416,23 @@ code{font-family:var(--mono);font-size:14px;background:var(--paper-2);padding:1p
 @media (hover:hover) and (pointer:fine){.tema:hover{background:var(--paper-2)}}
 @media (prefers-reduced-motion:reduce){.tema svg{transition:none}}
 @media (max-width:640px){.tema{order:2;margin-left:auto}.lang{margin-left:0}}
+/* Touch screens: a finger needs about 44px, a mouse does not. Menu links and the brand grow for
+   real, so two menu rows never share a strip. The language pill and the day/night toggle keep
+   their drawn size; only the area that takes the tap grows (offsets count from inside the 1px
+   border). Stand-alone text links get a taller box to clear the 24px floor; inline padding
+   moves nothing. */
+@media (pointer:coarse){
+  header .brand{min-height:44px}
+  nav a{padding-top:14px;padding-bottom:14px}
+  .lang{position:relative}
+  .lang::after,.tema::after{content:"";position:absolute}
+  .lang::after{left:-1px;right:-1px;top:-7.6px;bottom:-7.6px}
+  .tema::after{inset:-4px}
+  .crumbs a,.section-foot a,.cta-alt,.cv a,.box a,footer a{padding-top:5px;padding-bottom:5px}
+}
+@media (pointer:coarse) and (max-width:640px){
+  header .wrap{padding-bottom:0;row-gap:0}
+}
 /* Telefonda gül ortadan kırpılınca ekran dışında kalıyordu: sabit ölçek, gül başlığın sağında */
 @media (max-width:640px){
   .rhumb{top:-52px;right:auto;bottom:auto;left:calc(100% - 892px);width:1080px;height:480px;overflow:visible}

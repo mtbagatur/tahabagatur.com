@@ -659,3 +659,62 @@ test.describe('12. Section menu on phones', () => {
     expect(stray, 'menus whose last row holds a single item').toEqual([]);
   });
 });
+
+test.describe('13. Touch targets', () => {
+  // A finger needs about 44px. Checked the way a finger meets the page: the points 21px above,
+  // below, left and right of a control's centre must still land on that control.
+  const TOUCH_PAGES = ['/', '/tr/', '/notes/gpu-persistence-mode', '/tr/work/slow-llm-prefill', '/tr/logs/canary/', '/404', '/live/'];
+  const touchPage = async (browser, baseURL, width) => {
+    const context = await browser.newContext({ baseURL, viewport: { width, height: 800 }, hasTouch: true, isMobile: true });
+    const page = await context.newPage();
+    await page.goto('/');
+    expect(await page.evaluate(() => matchMedia('(pointer:coarse)').matches), 'the test browser reports a touch pointer').toBe(true);
+    return page;
+  };
+
+  for (const width of [320, 375]) {
+    test(`top bar controls are finger-sized on a touch screen at ${width}px`, async ({ browser, baseURL }) => {
+      test.setTimeout(60000);
+      const page = await touchPage(browser, baseURL, width);
+      const small = [];
+      for (const p of TOUCH_PAGES) {
+        await page.goto(p);
+        await page.evaluate(() => document.fonts.ready);
+        small.push(...(await page.evaluate((path) => {
+          const out = [];
+          for (const el of document.querySelectorAll('header .brand, header nav a, header .tema, header .lang')) {
+            const r = el.getBoundingClientRect();
+            const cx = r.left + r.width / 2;
+            const cy = r.top + r.height / 2;
+            const reached = [[0, -21], [0, 21], [-21, 0], [21, 0]].every(([dx, dy]) => {
+              const hit = document.elementFromPoint(cx + dx, cy + dy);
+              return hit && el.contains(hit);
+            });
+            if (!reached) out.push(`${path}: ${el.classList[0] || el.textContent.trim()}`);
+          }
+          return out;
+        }, p)));
+      }
+      await page.context().close();
+      expect(small, 'top bar controls with a hit area under 44px').toEqual([]);
+    });
+  }
+
+  test('stand-alone text links are at least 24px tall on a touch screen', async ({ browser, baseURL }) => {
+    test.setTimeout(60000);
+    const page = await touchPage(browser, baseURL, 375);
+    const small = [];
+    let seen = 0;
+    for (const p of TOUCH_PAGES) {
+      await page.goto(p);
+      await page.evaluate(() => document.fonts.ready);
+      const links = await page.evaluate(() => [...document.querySelectorAll('.crumbs a, .section-foot a, a.cta-alt, .cv a, .box a, footer a')]
+        .map((a) => ({ text: a.textContent.trim(), height: a.getBoundingClientRect().height })));
+      seen += links.length;
+      for (const l of links) if (l.height < 24) small.push(`${p}: ${l.text} ${Math.round(l.height)}px`);
+    }
+    await page.context().close();
+    expect(seen, 'the pages carry stand-alone links').toBeGreaterThan(10);
+    expect(small, 'stand-alone links under 24px tall').toEqual([]);
+  });
+});
