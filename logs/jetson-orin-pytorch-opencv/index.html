@@ -150,7 +150,7 @@ cmake -D CMAKE_BUILD_TYPE=RELEASE \
 make -j"$(nproc)"
 sudo make install
 sudo ldconfig</code></pre>
-    <p><code>CUDA_ARCH_BIN=8.7</code> is for Orin only. The original used <code>-D OPENCV_EXTRA_MODULES_PATH=~/opencv_contrib/modules</code>; the shell does not expand <code>~</code> after an equals sign, so use <code>$HOME</code>. On an 8 GB board a full <code>-j$(nproc)</code> build can run out of memory; lower the job count or add swap if it dies.</p>
+    <p><code>CUDA_ARCH_BIN=8.7</code> is for Orin only. The original used <code class="flow">-D OPENCV_EXTRA_MODULES_PATH=~/opencv_contrib/modules</code>; the shell does not expand <code>~</code> after an equals sign, so use <code>$HOME</code>. On an 8 GB board a full <code>-j$(nproc)</code> build can run out of memory; lower the job count or add swap if it dies.</p>
     <pre tabindex="0"><code>python3 -c "import cv2; print(cv2.getBuildInformation())" | grep -i cuda</code></pre>
     <p>You should see <code>NVIDIA CUDA: YES</code> and the CUDA version.</p>
 

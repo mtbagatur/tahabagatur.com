@@ -150,7 +150,7 @@ cmake -D CMAKE_BUILD_TYPE=RELEASE \
 make -j"$(nproc)"
 sudo make install
 sudo ldconfig</code></pre>
-    <p><code>CUDA_ARCH_BIN=8.7</code> yalnız Orin içindir. Orijinalde <code>-D OPENCV_EXTRA_MODULES_PATH=~/opencv_contrib/modules</code> yazıyordu; kabuk eşittir işaretinden sonraki <code>~</code>'yi açmaz, bu yüzden <code>$HOME</code> kullanın. 8 GB'lık bir kartta tam <code>-j$(nproc)</code> derlemesi belleği doldurabilir; ölürse iş sayısını düşürün ya da swap ekleyin.</p>
+    <p><code>CUDA_ARCH_BIN=8.7</code> yalnız Orin içindir. Orijinalde <code class="flow">-D OPENCV_EXTRA_MODULES_PATH=~/opencv_contrib/modules</code> yazıyordu; kabuk eşittir işaretinden sonraki <code>~</code>'yi açmaz, bu yüzden <code>$HOME</code> kullanın. 8 GB'lık bir kartta tam <code>-j$(nproc)</code> derlemesi belleği doldurabilir; ölürse iş sayısını düşürün ya da swap ekleyin.</p>
     <pre tabindex="0"><code>python3 -c "import cv2; print(cv2.getBuildInformation())" | grep -i cuda</code></pre>
     <p><code>NVIDIA CUDA: YES</code> ve CUDA sürümünü görmelisiniz.</p>
 

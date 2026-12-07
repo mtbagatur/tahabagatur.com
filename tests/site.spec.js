@@ -538,3 +538,74 @@ test.describe('9. Home footer separators', () => {
     }
   });
 });
+
+test.describe('10. Inline code keeps short commands whole', () => {
+  // A command split at a hyphen or a space ("-" / "j$(nproc)", "rm" / "-rf") can be misread.
+  // Inline code stays on one line whenever it fits on a line of its paragraph. Code too long
+  // for a phone line (a file path, a commit hash) carries class="flow" and wraps with the sentence,
+  // because as one unbreakable box it would push the words around it onto lines of their own.
+  const CODE_PAGES = [...ALL_PAGES, '/notes/audit-01-claude-code-vs-hermes/', '/404'];
+  const WIDTHS = [320, 375, 768, 1280];
+
+  // One entry per inline <code>: its text, whether it fits on one line of its block,
+  // how many lines it occupies, whether it is marked class="flow", and its computed display.
+  const measureInlineCode = (page) => page.evaluate(() => {
+    const out = [];
+    for (const el of document.querySelectorAll('code')) {
+      if (el.closest('pre')) continue;
+      let block = el.parentElement;
+      while (block && getComputedStyle(block).display.startsWith('inline')) block = block.parentElement;
+      const cs = getComputedStyle(block);
+      const room = block.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const probe = el.cloneNode(true);
+      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;max-width:none';
+      el.parentNode.appendChild(probe);
+      const oneLine = probe.getBoundingClientRect().width;
+      probe.remove();
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const lines = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size;
+      out.push({ text: el.textContent, fits: oneLine <= room, lines, flow: el.classList.contains('flow'), display: getComputedStyle(el).display });
+    }
+    return out;
+  });
+
+  for (const width of WIDTHS) {
+    test(`inline code breaks only when it cannot fit on a line, at ${width}px`, async ({ page }) => {
+      test.setTimeout(60000);
+      await page.setViewportSize({ width, height: 800 });
+      const broken = [];
+      const boxed = [];
+      for (const p of CODE_PAGES) {
+        await page.goto(p);
+        await page.evaluate(() => document.fonts.ready);
+        for (const c of await measureInlineCode(page)) {
+          if (c.fits && c.lines > 1 && !c.flow) broken.push(`${p}: ${c.text}`);
+          if (!c.fits && c.display === 'inline-block') boxed.push(`${p}: ${c.text}`);
+        }
+      }
+      expect(broken, `inline code split across lines although it fits, at ${width}px`).toEqual([]);
+      expect(boxed, `inline code too long for its line needs class="flow", at ${width}px`).toEqual([]);
+    });
+  }
+
+  test('class="flow" marks only code that cannot fit on a line at some width', async ({ page }) => {
+    test.setTimeout(60000);
+    const needed = new Map();
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 800 });
+      for (const p of CODE_PAGES) {
+        if (width !== WIDTHS[0] && ![...needed.keys()].some((k) => k.startsWith(`${p}#`))) continue;
+        await page.goto(p);
+        await page.evaluate(() => document.fonts.ready);
+        (await measureInlineCode(page)).forEach((c, i) => {
+          if (!c.flow) return;
+          const key = `${p}#${i}: ${c.text}`;
+          needed.set(key, needed.get(key) || !c.fits);
+        });
+      }
+    }
+    expect(needed.size, 'pages carry some code marked class="flow"').toBeGreaterThan(0);
+    expect([...needed].filter(([, n]) => !n).map(([k]) => k), 'class="flow" on code that fits at every width').toEqual([]);
+  });
+});
