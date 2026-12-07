@@ -734,3 +734,15 @@ test('every sitemap entry carries a lastmod date', async ({ request }) => {
     .map((u) => (u.match(/<loc>([^<]+)<\/loc>/) || [])[1]);
   expect(undated, 'sitemap entries without lastmod').toEqual([]);
 });
+
+test('Live status pages carry the same OpenGraph basics as the other pages', async ({ page }) => {
+  for (const [p, locale, alternate] of [['/live/', 'en_US', 'tr_TR'], ['/tr/live/', 'tr_TR', 'en_US']]) {
+    await page.goto(p);
+    const og = await page.evaluate(() => Object.fromEntries(
+      [...document.querySelectorAll('meta[property^="og:"]')].map((m) => [m.getAttribute('property'), m.content])));
+    expect(og['og:type'], `og:type on ${p}`).toBe('website');
+    expect(og['og:site_name'], `og:site_name on ${p}`).toBe('Taha Bagatur');
+    expect(og['og:locale'], `og:locale on ${p}`).toBe(locale);
+    expect(og['og:locale:alternate'], `og:locale:alternate on ${p}`).toBe(alternate);
+  }
+});
