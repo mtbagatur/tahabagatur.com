@@ -253,6 +253,42 @@ code{font-family:var(--mono);font-size:14px;background:var(--paper-2);padding:1p
 .ledger b{display:block;white-space:nowrap;font:400 clamp(28px,3vw,38px)/1 var(--serif);letter-spacing:-.01em;font-variation-settings:"opsz" 48;font-variant-numeric:lining-nums tabular-nums}
 .ledger span{display:block;margin-top:10px;color:var(--muted);font-size:14px;line-height:1.45}
 .ledger i{font-style:normal;color:var(--lal)}
+/* ---------- Day ruler (home hero) ----------
+   The chart's scale bar, in time: 24 hours in Bursa, the 05:30 start of my day and the time now
+   (assets/vakit.js). Zer draws the chart and lal marks what is measured, as in the rest of the hero.
+   It stays a block of its own: joined to the ledger it would read as a time axis for the figures. */
+.home-hero{--gun-gap:clamp(64px,5.2vw,76px);--gun-ledger:clamp(36px,3vw,44px)}
+.gun{margin-top:var(--gun-gap);-webkit-user-select:none;user-select:none}
+.gun-rule{position:relative;height:21px;border-bottom:1px solid var(--zer)}
+.gun-ticks{position:absolute;left:.5px;bottom:0;width:calc(100% - 1px);height:20px;overflow:visible;fill:none;stroke:var(--zer);shape-rendering:crispEdges}
+.gun-ticks path{vector-effect:non-scaling-stroke}
+.gun-ticks .q{stroke:var(--line)}
+.gun-mark{position:absolute;left:clamp(1px,calc(var(--t) / 24 * 100%),calc(100% - 1px));bottom:0;height:28px;margin-left:-1px;border-left:2px solid var(--ink)}
+.gun-mark.start{--t:5.5}
+.gun-mark.now{height:34px;border-color:var(--lal)}
+.gun-mark.now::after{content:"";position:absolute;left:-4.5px;bottom:-4px;border:3.5px solid var(--lal);border-radius:50%}
+.gun-mark i{position:absolute;left:-2px;bottom:calc(100% + 7px);transform:translateX(calc(var(--t) / 24 * -100%));font:400 12.5px/1 var(--mono);letter-spacing:.02em;white-space:nowrap;color:var(--lal)}
+.gun-hours{position:relative;height:12px;margin-top:9px;font:400 12px/1 var(--mono);letter-spacing:.02em;color:var(--faint)}
+.gun-hours>span{position:absolute;top:0;left:0;white-space:nowrap}
+.gun-hours>span:nth-child(3),.gun-hours>span:nth-child(4){transform:translateX(-50%)}
+.gun-hours>span:nth-child(3){left:50%}
+.gun-hours>span:nth-child(4){left:75%}
+.gun-hours>span:last-child{left:auto;right:0}
+.gun-hours>.gun-start{left:calc(5.5 / 24 * 100% - 1px);color:var(--ink)}
+.gun-hours em{font-style:normal}
+.gun + .ledger{margin-top:var(--gun-ledger)}
+/* The ruler makes the hero taller. The chart keeps the box it was drawn for (the hero without the
+   ruler: 42px is the ruler's own height, 48-80px the ledger's usual top margin), so the rose and
+   the rhumb net stay where they are and the lines run on below. Phones already use a fixed box. */
+@media (min-width:641px){
+  .home-hero:has(.gun) .rhumb{bottom:auto;height:calc(100% - var(--gun-gap) - 42px - var(--gun-ledger) + clamp(48px,7vw,80px));overflow:visible}
+}
+@media (max-width:560px){.gun-hours em,.gun-ticks .q{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  .gun-mark.now{animation:gun-in 260ms var(--ease-out) both}
+  @keyframes gun-in{from{opacity:0;transform:translateY(-6px)}}
+}
+@media print{.gun{display:none}}
 .sh{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 24px;align-items:baseline;margin-bottom:32px}
 .sh .k{color:var(--faint)}
 .sh h2{font-size:clamp(28px,3.2vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0}
