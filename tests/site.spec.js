@@ -486,23 +486,27 @@ test.describe('7. Touch feedback and wide tables', () => {
 });
 
 test.describe('8. Day / night theme on every page', () => {
-  test('every page loads the theme script and carries one toggle', async ({ request }) => {
+  // The canary pages carry no script at all on purpose (see the canary test), so they follow the system theme.
+  const SCRIPT_FREE = ['/logs/canary/', '/tr/logs/canary/'];
+
+  test('every page loads the theme script and carries one toggle, except the script-free canary', async ({ request }) => {
     const wrong = [];
     for (const p of [...ALL_PAGES, '/notes/audit-01-claude-code-vs-hermes/', '/404']) {
       const html = await (await request.get(p)).text();
       const scripts = (html.match(/<script src="\/assets\/tema\.js"><\/script>/g) || []).length;
       const toggles = (html.match(/<button[^>]*class="tema"/g) || []).length;
-      if (scripts !== 1 || toggles !== 1) wrong.push(`${p} (script ${scripts}, toggle ${toggles})`);
+      const want = SCRIPT_FREE.includes(p) ? 0 : 1;
+      if (scripts !== want || toggles !== want) wrong.push(`${p} (script ${scripts}, toggle ${toggles})`);
     }
-    expect(wrong, 'pages without exactly one theme script and one toggle').toEqual([]);
+    expect(wrong, 'pages with the wrong number of theme scripts or toggles').toEqual([]);
   });
 
   test.describe('with a light system theme', () => {
     test.use({ colorScheme: 'light' });
 
-    test('a stored night choice also applies on the log pages', async ({ page }) => {
+    test('a stored night choice also applies on the build log pages', async ({ page }) => {
       await page.addInitScript(() => { try { localStorage.setItem('tb-tema', 'dark'); } catch (e) {} });
-      for (const p of ['/logs/jetson-orin-pytorch-opencv/', '/tr/logs/canary/', '/notes/gpu-persistence-mode']) {
+      for (const p of ['/logs/jetson-orin-pytorch-opencv/', '/tr/logs/jetson-orin-pytorch-opencv/', '/notes/gpu-persistence-mode']) {
         await page.goto(p);
         await expect(page.locator('html'), `stored night choice on ${p}`).toHaveAttribute('data-theme', 'dark');
         const bg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
