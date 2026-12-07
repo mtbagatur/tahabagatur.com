@@ -99,7 +99,8 @@ h1,h2{
   text-wrap:balance;
 }
 h1 em,h2 em{font-style:italic;color:var(--lal)}
-p{text-wrap:pretty}
+p,li,dd{text-wrap:pretty}
+.item-title{text-wrap:balance}
 time,table,.when-col{font-variant-numeric:tabular-nums}
 a,button{touch-action:manipulation}
 a{

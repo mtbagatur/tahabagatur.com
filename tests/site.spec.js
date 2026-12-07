@@ -746,3 +746,46 @@ test('Live status pages carry the same OpenGraph basics as the other pages', asy
     expect(og['og:locale:alternate'], `og:locale:alternate on ${p}`).toBe(alternate);
   }
 });
+
+test.describe('14. Last lines', () => {
+  const lineWidths = (page, selector) => page.evaluate((sel) => [...document.querySelectorAll(sel)].map((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const rows = new Map();
+    for (const r of range.getClientRects()) {
+      if (!r.width) continue;
+      const key = Math.round(r.top / 4);
+      const row = rows.get(key) || [Infinity, -Infinity];
+      rows.set(key, [Math.min(row[0], r.left), Math.max(row[1], r.right)]);
+    }
+    return { text: el.textContent.trim(), widths: [...rows.entries()].sort((a, b) => a[0] - b[0]).map(([, [l, r]]) => r - l) };
+  }), selector);
+
+  test('note titles that wrap on a phone do not end on a short last line', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const lopsided = [];
+    let wrapped = 0;
+    for (const p of ['/', '/tr/', '/notes/', '/tr/notes/']) {
+      await page.goto(p);
+      await page.evaluate(() => document.fonts.ready);
+      for (const t of await lineWidths(page, '.item-title')) {
+        if (t.widths.length < 2) continue;
+        wrapped += 1;
+        const [above, last] = t.widths.slice(-2);
+        if (last < 0.35 * above) lopsided.push(`${p}: ${t.text}`);
+      }
+    }
+    expect(wrapped, 'some titles wrap at 390px').toBeGreaterThan(0);
+    expect(lopsided, 'titles whose last line is under 35% of the line above').toEqual([]);
+  });
+
+  test('list items and definitions ask the browser to avoid a stray last word', async ({ page }) => {
+    await page.goto('/work/gpu-node-nvme-hang');
+    const wraps = await page.evaluate(() => [...document.querySelectorAll('main li, main dd')].map((el) => {
+      const cs = getComputedStyle(el);
+      return cs.textWrapStyle || cs.textWrap;
+    }));
+    expect(wraps.length, 'the page has list items or definitions').toBeGreaterThan(0);
+    expect(wraps.filter((w) => !String(w).includes('pretty')), 'items without text-wrap: pretty').toEqual([]);
+  });
+});
