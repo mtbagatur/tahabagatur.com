@@ -789,3 +789,156 @@ test.describe('14. Last lines', () => {
     expect(wraps.filter((w) => !String(w).includes('pretty')), 'items without text-wrap: pretty').toEqual([]);
   });
 });
+
+test.describe("15. A visitor's path through the site", () => {
+  // One continuous visit, driven by clicks and taps on what is on screen, the way a reader moves:
+  // every page-level test above loads its page directly and so never proves that the links between them work.
+  for (const device of [
+    { name: 'desktop with a mouse', use: { viewport: { width: 1280, height: 800 } } },
+    { name: 'phone with touch', use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
+  ]) {
+    test.describe(device.name, () => {
+      test.use(device.use);
+
+      test('home, cases, notes, Türkçe, contact, night, the game, a missing page', async ({ page, context }) => {
+        test.setTimeout(60000);
+        const press = (target) => (device.use.hasTouch ? target.tap() : target.click());
+        const noise = [];
+        let missingPage = false;
+        page.on('console', (m) => {
+          if (['error', 'warning'].includes(m.type()) && !missingPage) noise.push(`${m.type()}: ${m.text()}`);
+        });
+        page.on('pageerror', (e) => noise.push(`page error: ${e.message}`));
+        page.on('response', (r) => {
+          if (r.status() >= 400 && !missingPage) noise.push(`HTTP ${r.status()} ${r.url()}`);
+        });
+        const fits = async (step) => {
+          const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+          expect(extra, `${step}: the page scrolls sideways`).toBeLessThanOrEqual(0);
+        };
+        const menu = (label) => page.locator('header nav a', { hasText: label });
+
+        await page.goto('/');
+        await expect(page.locator('h1')).toBeInViewport();
+        await fits('home');
+
+        await press(menu('Cases'));
+        await expect(page).toHaveURL(/\/#work$/);
+        await expect(page.locator('#work h2').first()).toBeInViewport();
+
+        const firstCase = page.locator('#work a.case-card').first();
+        const caseHref = await firstCase.getAttribute('href');
+        await press(firstCase);
+        await expect(page).toHaveURL(new RegExp(`${caseHref}$`));
+        await expect(page.locator('main h1')).toBeVisible();
+        await expect(page.locator('.crumbs a').first()).toBeVisible();
+        await fits('case');
+
+        await press(menu('Notes'));
+        await expect(page).toHaveURL(/\/notes\/$/);
+        const noteCount = await page.locator('.dated-list li').count();
+        expect(noteCount).toBeGreaterThan(0);
+
+        const firstNote = page.locator('.dated-list .item-title a').first();
+        const noteHref = await firstNote.getAttribute('href');
+        await press(firstNote);
+        await expect(page).toHaveURL(new RegExp(`${noteHref}$`));
+        await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+        const englishTitle = await page.locator('main h1').innerText();
+        await fits('note');
+
+        // The language switch stays on the same note instead of dropping the reader on the home page.
+        await press(page.locator('header a.lang'));
+        await expect(page).toHaveURL(new RegExp(`/tr${noteHref}$`));
+        await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+        expect(await page.locator('main h1').innerText()).not.toBe(englishTitle);
+        await fits('Turkish note');
+
+        await press(menu('Notlar'));
+        await expect(page).toHaveURL(/\/tr\/notes\/$/);
+        await expect(page.locator('.dated-list li')).toHaveCount(noteCount);
+
+        await press(page.locator('header a.brand'));
+        await expect(page).toHaveURL(/\/tr\/$/);
+        await press(menu('Danış bana'));
+        await expect(page).toHaveURL(/\/tr\/#ask$/);
+        expect(await page.locator('#ask a[href^="mailto:"]').count()).toBeGreaterThan(0);
+
+        // Contact: the address a reader sees is the address the link opens, in both languages.
+        const address = page.locator('#contact a.mailbig');
+        const addressIsHonest = async (step) => {
+          await address.scrollIntoViewIfNeeded();
+          await expect(address).toBeInViewport({ ratio: 1 });
+          expect(await address.getAttribute('href'), step).toBe(`mailto:${(await address.innerText()).trim()}`);
+          await fits(step);
+        };
+        await addressIsHonest('Turkish contact');
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await press(page.locator('header a.lang'));
+        await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+        await addressIsHonest('contact');
+        const cv = await context.request.get(await page.locator('#contact .cv a').getAttribute('href'));
+        expect(cv.status()).toBe(200);
+        expect(cv.headers()['content-type']).toContain('pdf');
+
+        // Night view: chosen once, kept on the next page, and it can be switched back.
+        await page.evaluate(() => window.scrollTo(0, 0));
+        const paper = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+        const day = await paper();
+        await press(page.locator('header button.tema'));
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+        const night = await paper();
+        expect(night).not.toBe(day);
+        await press(menu('Notes'));
+        await expect(page).toHaveURL(/\/notes\/$/);
+        expect(await paper()).toBe(night);
+        await press(page.locator('header button.tema'));
+        expect(await paper()).toBe(day);
+
+        // The game opens from the home page and the back button returns to it.
+        await press(page.locator('header a.brand'));
+        await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+        const game = page.locator('a[href="/kiris/"]').first();
+        await game.scrollIntoViewIfNeeded();
+        await press(game);
+        await expect(page).toHaveURL(/\/kiris\/$/);
+        await expect(page.locator('#gameCanvas')).toBeVisible();
+        await expect(page.locator('#arrowCountText')).toHaveText('1 / 10');
+        await page.goBack();
+        await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+
+        // A mistyped address still offers a way home.
+        missingPage = true;
+        const missing = await page.goto('/no-such-page');
+        expect(missing.status()).toBe(404);
+        await expect(page.locator('h1')).toContainText(/not found/i);
+        await press(page.locator('main a[href="/"]').first());
+        await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+
+        expect(noise, 'console messages and failed requests during the visit').toEqual([]);
+      });
+    });
+  }
+
+  test('the game starts and takes input under the site security policy', async ({ page }) => {
+    // The game ships as one file with inline code; the site copy splits the script out because the
+    // policy forbids inline scripts. A port that leaves anything inline shows up here as a console error.
+    const noise = [];
+    page.on('console', (m) => {
+      if (['error', 'warning'].includes(m.type())) noise.push(`${m.type()}: ${m.text()}`);
+    });
+    page.on('pageerror', (e) => noise.push(`page error: ${e.message}`));
+    const res = await page.goto('/kiris/');
+    expect(res.headers()['content-security-policy']).toContain("default-src 'self'");
+    await expect(page.locator('#gameCanvas')).toBeVisible();
+    await expect(page.locator('#arrowCountText')).toHaveText('1 / 10');
+    await page.mouse.move(640, 400);
+    await page.mouse.down();
+    await expect(page.locator('#guideMain')).toContainText('Nefes alınıyor');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#guideMain')).not.toContainText('Nefes alınıyor');
+    await page.mouse.up();
+    await expect(page.locator('#arrowCountText')).toHaveText('1 / 10');
+    expect(noise, 'console messages on the game page').toEqual([]);
+  });
+});
