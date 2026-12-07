@@ -609,3 +609,32 @@ test.describe('10. Inline code keeps short commands whole', () => {
     expect([...needed].filter(([, n]) => !n).map(([k]) => k), 'class="flow" on code that fits at every width').toEqual([]);
   });
 });
+
+test.describe('11. Top bar is the same on every page', () => {
+  // The audit-01 pages once kept an older menu (Code, Talks, Contact) and a text-only brand.
+  const MENU = {
+    en: ['Cases→/#work', 'Notes→/notes/', 'Agents→/#agents', 'Ask me→/#ask'],
+    tr: ['Vakalar→/tr/#work', 'Notlar→/tr/notes/', 'Ajanlar→/tr/#agents', 'Danış bana→/tr/#ask'],
+  };
+  const HOME_EXTRA = { en: 'Talks→/#speaking', tr: 'Konuşmalar→/tr/#speaking' };
+
+  test('every page carries the sealed brand and the shared section menu', async ({ page }) => {
+    test.setTimeout(60000);
+    const odd = [];
+    for (const p of [...ALL_PAGES, '/notes/audit-01-claude-code-vs-hermes/', '/404']) {
+      await page.goto(p);
+      const bar = await page.evaluate(() => ({
+        brand: (document.querySelector('header .brand') || { textContent: '' }).textContent.trim(),
+        seal: !!document.querySelector('header .brand svg.seal'),
+        menu: [...document.querySelectorAll('header nav a')].map((a) => `${a.textContent.trim()}→${a.getAttribute('href')}`),
+      }));
+      const lang = p.startsWith('/tr/') ? 'tr' : 'en';
+      const isHome = p === '/' || p === '/tr/';
+      const want = isHome ? [...MENU[lang].slice(0, 3), HOME_EXTRA[lang], MENU[lang][3]] : MENU[lang];
+      if (bar.brand !== 'Taha Bagatur' || !bar.seal || JSON.stringify(bar.menu) !== JSON.stringify(want)) {
+        odd.push(`${p}: ${bar.brand} | ${bar.menu.join(', ')}`);
+      }
+    }
+    expect(odd, 'pages whose top bar differs from the rest').toEqual([]);
+  });
+});
