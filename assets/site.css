@@ -358,6 +358,11 @@ code{font-family:var(--mono);font-size:14px;background:var(--paper-2);padding:1p
   .brand{order:1}
   .lang{order:2;margin-left:auto}
   nav{order:3;flex-basis:100%;margin-left:-8px}
+  /* A menu too long for one row wraps into rows of similar length, not a full row plus one stray
+     item. Links sit inline so the browser can balance them; the 8px font only sizes the space
+     between two links (2px, the gap the flex row had). */
+  nav{display:block;font-size:8px;text-wrap:balance}
+  nav a{display:inline-block}
 }
 @media (max-width:560px){
   .hero{padding-top:36px;padding-bottom:30px}

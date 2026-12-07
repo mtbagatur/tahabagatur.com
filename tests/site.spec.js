@@ -638,3 +638,24 @@ test.describe('11. Top bar is the same on every page', () => {
     expect(odd, 'pages whose top bar differs from the rest').toEqual([]);
   });
 });
+
+test.describe('12. Section menu on phones', () => {
+  // Five Turkish labels do not fit one row at phone width. The wrap must not strand the last one.
+  test('a wrapped menu never leaves one item alone on its last row', async ({ page }) => {
+    test.setTimeout(60000);
+    const stray = [];
+    for (const width of [320, 360, 375, 414]) {
+      await page.setViewportSize({ width, height: 800 });
+      for (const p of ['/', '/tr/', '/notes/', '/tr/notes/', '/tr/logs/canary/', '/404']) {
+        await page.goto(p);
+        await page.evaluate(() => document.fonts.ready);
+        const rows = await page.evaluate(() => {
+          const tops = [...document.querySelectorAll('header nav a')].map((a) => Math.round(a.getBoundingClientRect().top));
+          return [...new Set(tops)].map((t) => tops.filter((x) => x === t).length);
+        });
+        if (rows.length > 1 && rows[rows.length - 1] === 1) stray.push(`${p} at ${width}px: rows ${rows.join('+')}`);
+      }
+    }
+    expect(stray, 'menus whose last row holds a single item').toEqual([]);
+  });
+});
