@@ -69,7 +69,7 @@ test.describe('1. Sitemap, robots.txt & Atom feeds', () => {
     }
 
     const lastmods = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
-    expect(lastmods.length).toBe(SITEMAP_PAGES.length);
+    expect(lastmods.length).toBe(SITEMAP_PAGES.length + 1); // + the game
     for (const lm of lastmods) {
       expect(lm).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
@@ -725,4 +725,12 @@ test('The audit note and its folder copy are the same page', () => {
   const note = fs.readFileSync(path.join(__dirname, '..', 'notes', 'audit-01-claude-code-vs-hermes.html'), 'utf8');
   const copy = fs.readFileSync(path.join(__dirname, '..', 'notes', 'audit-01-claude-code-vs-hermes', 'index.html'), 'utf8');
   expect(copy === note, 'notes/audit-01-claude-code-vs-hermes/index.html differs from the note').toBe(true);
+});
+
+test('every sitemap entry carries a lastmod date', async ({ request }) => {
+  const xml = await (await request.get('/sitemap.xml')).text();
+  const undated = xml.split('<url>').slice(1)
+    .filter((u) => !/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(u))
+    .map((u) => (u.match(/<loc>([^<]+)<\/loc>/) || [])[1]);
+  expect(undated, 'sitemap entries without lastmod').toEqual([]);
 });
