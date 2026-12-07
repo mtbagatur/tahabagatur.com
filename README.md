@@ -7,6 +7,7 @@ Plain static HTML and CSS with no build step, no third-party scripts and no cook
 ## Layout
 
 - `index.html`, `tr/index.html`: home pages (EN / TR)
+- `assets/vakit.js`: the time in Bursa on the home pages' day ruler (first-party, no network, no storage); without it the ruler still shows the 05:30 mark
 - `work/*.html`, `tr/work/*.html`: case studies (`/work/<slug>`)
 - `notes/index.html`, `tr/notes/index.html`: notes index (`/notes/`)
 - `notes/*.html`, `tr/notes/*.html`: write-ups from real work
@@ -16,7 +17,6 @@ Plain static HTML and CSS with no build step, no third-party scripts and no cook
 - `assets/tema.js`: day/night toggle, loaded by every page that has the toggle in its header
 - `logs/`, `tr/logs/`: build logs and the prompt-injection canary page (the canary page loads no script at all)
 - `kiris/`: Kiriş, a small breathing game (Turkish only); its code is in `kiris/kiris.js` because the Content-Security-Policy allows no inline script
-- `assets/vakit.js`: the time in Bursa on the home pages' day ruler (first-party, no network, no storage); without it the ruler still shows the 05:30 mark
 - `/live/` and `/tr/live/`: static public status pages generated from JSON; no live connection by default
 - `scripts/kontrol.sh`: deterministic site check (status codes, broken links, meta/OG tags, sitemap, feeds)
 - `scripts/serve.py`: local server matching Cloudflare Pages clean URLs, headers and redirects
