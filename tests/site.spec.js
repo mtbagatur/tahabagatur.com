@@ -718,3 +718,11 @@ test.describe('13. Touch targets', () => {
     expect(small, 'stand-alone links under 24px tall').toEqual([]);
   });
 });
+
+test('The audit note and its folder copy are the same page', () => {
+  // /notes/audit-01-claude-code-vs-hermes/ (with the slash) is served from the folder's index.html
+  // because the folder also holds the matrix and method pages. A second copy drifts unless it is checked.
+  const note = fs.readFileSync(path.join(__dirname, '..', 'notes', 'audit-01-claude-code-vs-hermes.html'), 'utf8');
+  const copy = fs.readFileSync(path.join(__dirname, '..', 'notes', 'audit-01-claude-code-vs-hermes', 'index.html'), 'utf8');
+  expect(copy === note, 'notes/audit-01-claude-code-vs-hermes/index.html differs from the note').toBe(true);
+});
