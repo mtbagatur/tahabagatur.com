@@ -484,3 +484,33 @@ test.describe('7. Touch feedback and wide tables', () => {
     }
   });
 });
+
+test.describe('8. Day / night theme on every page', () => {
+  test('every page loads the theme script and carries one toggle', async ({ request }) => {
+    const wrong = [];
+    for (const p of [...ALL_PAGES, '/notes/audit-01-claude-code-vs-hermes/', '/404']) {
+      const html = await (await request.get(p)).text();
+      const scripts = (html.match(/<script src="\/assets\/tema\.js"><\/script>/g) || []).length;
+      const toggles = (html.match(/<button[^>]*class="tema"/g) || []).length;
+      if (scripts !== 1 || toggles !== 1) wrong.push(`${p} (script ${scripts}, toggle ${toggles})`);
+    }
+    expect(wrong, 'pages without exactly one theme script and one toggle').toEqual([]);
+  });
+
+  test.describe('with a light system theme', () => {
+    test.use({ colorScheme: 'light' });
+
+    test('a stored night choice also applies on the log pages', async ({ page }) => {
+      await page.addInitScript(() => { try { localStorage.setItem('tb-tema', 'dark'); } catch (e) {} });
+      for (const p of ['/logs/jetson-orin-pytorch-opencv/', '/tr/logs/canary/', '/notes/gpu-persistence-mode']) {
+        await page.goto(p);
+        await expect(page.locator('html'), `stored night choice on ${p}`).toHaveAttribute('data-theme', 'dark');
+        const bg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+        expect(bg, `page background token on ${p}`).toBe('#0f1622');
+        await expect(page.locator('button.tema')).toHaveAttribute('aria-pressed', 'true');
+      }
+      await page.locator('button.tema').click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    });
+  });
+});
