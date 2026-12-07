@@ -209,6 +209,8 @@ footer .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 footer .seal{width:18px;height:18px}
 footer .runes{height:13px;width:auto;fill:var(--lal);flex:none;opacity:.9}
 footer a{color:var(--faint)}
+footer .sep{margin-left:12px}
+@media (max-width:560px){footer .wrap>span{flex-basis:100%}footer .sep{display:none}}
 
 /* Article pages (notes, case studies, live status) */
 .article{max-width:var(--artw);padding-top:8px;padding-bottom:64px}

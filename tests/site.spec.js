@@ -514,3 +514,23 @@ test.describe('8. Day / night theme on every page', () => {
     });
   });
 });
+
+test.describe('9. Home footer separators', () => {
+  test('no separator dot starts a footer line or stands alone on one', async ({ page }) => {
+    for (const [width, shown] of [[320, 0], [375, 0], [700, 2], [1280, 2]]) {
+      await page.setViewportSize({ width, height: 740 });
+      for (const p of ['/', '/tr/']) {
+        await page.goto(p);
+        const { bare, visible, atLineStart } = await page.locator('footer .wrap').evaluate((wrap) => {
+          const bare = [...wrap.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue.trim() === '·').length;
+          const left = wrap.getBoundingClientRect().left + parseFloat(getComputedStyle(wrap).paddingLeft);
+          const seps = [...wrap.querySelectorAll('.sep')].filter((s) => s.getClientRects().length);
+          return { bare, visible: seps.length, atLineStart: seps.filter((s) => s.getBoundingClientRect().left - left < 2).length };
+        });
+        expect(bare, `separators that are their own flex item on ${p}`).toBe(0);
+        expect(visible, `visible separators on ${p} at ${width}px`).toBe(shown);
+        expect(atLineStart, `separators that start a line on ${p} at ${width}px`).toBe(0);
+      }
+    }
+  });
+});
