@@ -16,7 +16,7 @@ Plain static HTML and CSS with no build step and no cookies. Three small first-p
 - `assets/site.css`: shared stylesheet (light & dark mode)
 - `assets/tema.js`: day/night toggle, loaded by every page that has the toggle in its header
 - `logs/`, `tr/logs/`: build logs and the prompt-injection canary page (the canary page loads no script at all)
-- `kiris/`: Kiriş, a small breathing game (Turkish only); its code is in `kiris/kiris.js` because the Content-Security-Policy allows no inline script
+- `kiris/`: Kiriş, a small breathing game in Turkish and English, with a saved language preference; its code is in `kiris/kiris.js` because the Content-Security-Policy allows no inline script
 - `/live/` and `/tr/live/`: static public status pages generated from JSON; no live connection by default
 - `scripts/kontrol.sh`: deterministic site check (status codes, broken links, meta/OG tags, sitemap, feeds)
 - `scripts/serve.py`: local server matching Cloudflare Pages clean URLs, headers and redirects

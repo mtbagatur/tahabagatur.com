@@ -242,8 +242,9 @@ test.describe('3. SEO, JSON-LD, OpenGraph & email_off across all pages', () => {
   }
 });
 
-// The game is a Turkish-only page outside /tr/ with its own markup, so it is not in ALL_PAGES.
+// The bilingual game has its own markup outside /tr/, so it is not in ALL_PAGES.
 test('Game page /kiris/ has the same sharing metadata as the other pages', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('kiris_dil_v1', 'tr'));
   const res = await page.goto('/kiris/');
   expect(res && res.status()).toBe(200);
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
@@ -929,6 +930,7 @@ test.describe("15. A visitor's path through the site", () => {
       if (['error', 'warning'].includes(m.type())) noise.push(`${m.type()}: ${m.text()}`);
     });
     page.on('pageerror', (e) => noise.push(`page error: ${e.message}`));
+    await page.addInitScript(() => localStorage.setItem('kiris_dil_v1', 'tr'));
     const res = await page.goto('/kiris/');
     expect(res.headers()['content-security-policy']).toContain("default-src 'self'");
     await expect(page.locator('#gameCanvas')).toBeVisible();
