@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#060a14">
-<title>Kiriş — Uludağ’da Sabah Okçuluğu</title>
+<title data-i18n="Kiriş — Uludağ’da Sabah Okçuluğu">Kiriş — Uludağ’da Sabah Okçuluğu</title>
 <link rel="canonical" href="https://tahabagatur.com/kiris/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -868,58 +868,85 @@
       margin-bottom: 8px;
     }
   }
+  .icon-btn { min-width: 44px; min-height: 44px; justify-content: center; }
+  #endLanguageToggleBtn { flex-shrink: 0; }
+  .tradition-note { pointer-events: auto; color: var(--text-tinted); font-size: 0.72rem; text-align: left; }
+  .tradition-note summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; justify-content: center; gap: 8px; letter-spacing: 0.08em; touch-action: manipulation; }
+  .tradition-note summary::after { content: '+'; color: var(--tile-turquoise); font-size: 1rem; }
+  .tradition-note[open] summary::after { content: '−'; }
+  .tradition-note summary:focus-visible { outline: 2px solid var(--dawn-gold); outline-offset: 2px; border-radius: 4px; }
+  .tradition-body { max-height: min(40dvh, 260px); overflow-y: auto; touch-action: pan-y; line-height: 1.6; padding: 4px 4px 14px; }
+  .tradition-body p + p { margin-top: 8px; }
+  .tradition-body dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin-top: 10px; }
+  .tradition-body dt { color: var(--text-warm); }
+  @media (max-width: 760px) { .hud-right { gap: 4px; } .status-pill { padding-inline: 6px; } }
+  @media (max-height: 520px) { .tradition-note summary { min-height: 24px; } }
 </style>
 </head>
 <body>
 
 <header class="hud-top">
   <div class="brand-pill">
-    <span class="brand-title" role="heading" aria-level="1">Kiriş</span>
+    <span class="brand-title" lang="tr" role="heading" aria-level="1">Kiriş</span>
     <span class="divider"></span>
     <div class="quiver-dots" id="quiverDots" aria-hidden="true"></div>
-    <span class="sr-only">Ok </span><span id="arrowCountText">1 / 10</span>
+    <span class="sr-only" data-i18n="Ok ">Ok </span><span id="arrowCountText">1 / 10</span>
   </div>
 
-  <div class="target-pill" id="targetPill" title="Sıradaki nişan taşı ve isabet payı">
+  <div class="target-pill" id="targetPill" title="Sıradaki nişan taşı ve isabet payı" data-i18n-title="Sıradaki nişan taşı ve isabet payı">
     <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--dawn-gold);">
       <path d="M12 3l3 6v12H9V9l3-6z"/>
       <circle cx="12" cy="3" r="1.5"/>
     </svg>
-    <span class="target-stone-label" id="targetStoneText">Hedef: Siftah Taşı (360 gez)</span>
+    <span class="target-stone-label" id="targetStoneText" data-i18n="Hedef: Siftah Taşı (360 gez)">Hedef: Siftah Taşı (360 gez)</span>
     <span class="target-tier-tag" id="targetTierTag">±38 gez</span>
-    <span class="target-progress-badge" id="conqueredBadge">0 / 5 Taş</span>
-    <span class="streak-badge" id="streakBadge">Ahenk x2</span>
+    <span class="target-progress-badge" id="conqueredBadge" data-i18n="0 / 5 Taş">0 / 5 Taş</span>
+    <span class="streak-badge" id="streakBadge" data-i18n="Ahenk x2">Ahenk x2</span>
   </div>
 
   <div class="hud-right">
-    <div class="status-pill" id="windIndicator" title="Vadi rüzgâr yönü ve şiddeti">
+    <div class="status-pill" id="windIndicator" title="Vadi rüzgâr yönü ve şiddeti" data-i18n-title="Vadi rüzgâr yönü ve şiddeti">
       <svg class="svg-icon wind-svg" id="windSvg" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M5 12h14M13 6l6 6-6 6"/>
       </svg>
-      <span id="windText">Sakin</span><span class="wind-drift" id="windDrift"></span>
+      <span id="windText" data-i18n="Sakin">Sakin</span><span class="wind-drift" id="windDrift"></span>
     </div>
-    <button class="icon-btn" id="seasonToggleBtn" type="button" aria-label="Seher: sabah atmosferini değiştir" title="Sabah atmosferini değiştir (Seher / Sis / Kar / Bahar)">
+    <button class="icon-btn" id="seasonToggleBtn" type="button" aria-label="Seher: sabah atmosferini değiştir" title="Sabah atmosferini değiştir (Seher / Sis / Kar / Bahar)" data-i18n-aria-label="Seher: sabah atmosferini değiştir" data-i18n-title="Sabah atmosferini değiştir (Seher / Sis / Kar / Bahar)">
       <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--dawn-gold);">
         <path id="seasonSvgPath" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
       </svg>
-      <span id="seasonLabel">Seher</span>
+      <span id="seasonLabel" data-i18n="Seher">Seher</span>
     </button>
-    <button class="icon-btn" id="soundToggleBtn" type="button" aria-label="Ses Açık: sesi ve titreşimi kapat" title="Ses ve dokunsal titreşim (M)">
+    <button class="icon-btn" id="soundToggleBtn" type="button" aria-label="Ses Açık: sesi ve titreşimi kapat" title="Ses ve dokunsal titreşim (M)" data-i18n-aria-label="Ses Açık: sesi ve titreşimi kapat" data-i18n-title="Ses ve dokunsal titreşim (M)">
       <svg class="svg-icon" id="soundSvg" viewBox="0 0 24 24" aria-hidden="true">
         <path id="soundSvgPath" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
       </svg>
-      <span id="soundLabel">Ses Açık</span>
+      <span id="soundLabel" data-i18n="Ses Açık">Ses Açık</span>
     </button>
+    <button class="icon-btn" id="languageToggleBtn" type="button" aria-label="Dil: Türkçe. Switch to English" title="Switch to English">EN</button>
   </div>
 </header>
 
 <main>
-<canvas id="gameCanvas" role="img" aria-label="Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi"></canvas>
+<canvas id="gameCanvas" role="img" aria-label="Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi" data-i18n-aria-label="Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi"></canvas>
 
 <div class="hud-bottom">
   <div class="guide-card" id="guideCard">
-    <div class="guide-main" id="guideMain">Basılı tut: Nefes al ve Siftah Taşı'na nişan al</div>
-    <div class="guide-sub" id="guideSub">4 sn'de bırak • Açı: sürükle ya da ↑/↓</div>
+    <details class="tradition-note" id="traditionNote">
+      <summary data-i18n="Bursa · Ok meydanı">Bursa · Ok meydanı</summary>
+      <div class="tradition-body">
+        <p data-i18n="Bursa, ilk Osmanlı başkenti. Uludağ'ın eteğinde ipek, çini ve çınarın şehri.">Bursa, ilk Osmanlı başkenti. Uludağ'ın eteğinde ipek, çini ve çınarın şehri.</p>
+        <p data-i18n="Ok meydanında önce edep, sonra nişan. Taşlar mesafeyi; her çekiş sabrı ölçer.">Ok meydanında önce edep, sonra nişan. Taşlar mesafeyi; her çekiş sabrı ölçer.</p>
+        <dl>
+          <dt data-i18n="Kemankeş">Kemankeş</dt><dd data-i18n="Geleneksel okçu.">Geleneksel okçu.</dd>
+          <dt data-i18n="Zihgir">Zihgir</dt><dd data-i18n="Başparmak çekişini koruyan okçu yüzüğü.">Başparmak çekişini koruyan okçu yüzüğü.</dd>
+          <dt data-i18n="Çalışma yayı">Çalışma yayı</dt><dd data-i18n="Hafif yayla, ok atmadan tutuş ve çekiş disiplini.">Hafif yayla, ok atmadan tutuş ve çekiş disiplini.</dd>
+          <dt data-i18n="Gez">Gez</dt><dd data-i18n="Tarihî okçulukta mesafe birimi.">Tarihî okçulukta mesafe birimi.</dd>
+        </dl>
+      </div>
+    </details>
+    <div class="guide-main" id="guideMain" data-i18n="Basılı tut: Nefes al ve Siftah Taşı'na nişan al">Basılı tut: Nefes al ve Siftah Taşı'na nişan al</div>
+    <div class="guide-sub" id="guideSub" data-i18n="4 sn'de bırak • Açı: sürükle ya da ↑/↓">4 sn'de bırak • Açı: sürükle ya da ↑/↓</div>
   </div>
 </div>
 
@@ -930,48 +957,49 @@
 <div class="modal-overlay" id="endModal" role="dialog" aria-labelledby="endTitle" aria-modal="true">
   <div class="modal-card">
     <div class="modal-header-row">
-      <h1 class="modal-title" id="endTitle">Gün tamam</h1>
-      <span class="modal-rank" id="endRankBadge">Okçu</span>
+      <h1 class="modal-title" id="endTitle" data-i18n="Gün tamam">Gün tamam</h1>
+      <span class="modal-rank" id="endRankBadge" data-i18n="Okçu">Okçu</span>
     </div>
-    <p class="modal-desc" id="endDesc">Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.</p>
+    <p class="modal-desc" id="endDesc" data-i18n="Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.">Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.</p>
 
     <div class="valley-map-wrap">
-      <canvas id="valleyMapCanvas" role="img" aria-label="10 okun vadideki dağılımı ve 5 nişan taşı haritası"></canvas>
+      <canvas id="valleyMapCanvas" role="img" aria-label="10 okun vadideki dağılımı ve 5 nişan taşı haritası" data-i18n-aria-label="10 okun vadideki dağılımı ve 5 nişan taşı haritası"></canvas>
     </div>
 
     <div class="ledger-list">
       <div class="ledger-row">
-        <span class="ledger-key">Vurulan Taş &amp; Tam İsabet</span>
-        <span class="ledger-val highlight" id="statStones">0 / 5 taş</span>
+        <span class="ledger-key" data-i18n="Vurulan Taş &amp; Tam İsabet">Vurulan Taş &amp; Tam İsabet</span>
+        <span class="ledger-val highlight" id="statStones" data-i18n="0 / 5 taş">0 / 5 taş</span>
       </div>
       <div class="ledger-row">
-        <span class="ledger-key">En Uzak Atış</span>
+        <span class="ledger-key" data-i18n="En Uzak Atış">En Uzak Atış</span>
         <span class="ledger-val" id="statMaxDist">0 gez</span>
       </div>
       <div class="ledger-row">
-        <span class="ledger-key">Nefes &amp; Ritim Uyumu</span>
+        <span class="ledger-key" data-i18n="Nefes &amp; Ritim Uyumu">Nefes &amp; Ritim Uyumu</span>
         <span class="ledger-val" id="statBreathSync">%0</span>
       </div>
       <div class="ledger-row">
-        <span class="ledger-key">Ortalama Nefes &amp; En Uzun Ahenk</span>
-        <span class="ledger-val" id="statCalmRhythm">4.0 sn • x1</span>
+        <span class="ledger-key" data-i18n="Ortalama Nefes &amp; En Uzun Ahenk">Ortalama Nefes &amp; En Uzun Ahenk</span>
+        <span class="ledger-val" id="statCalmRhythm" data-i18n="4.0 sn • x1">4.0 sn • x1</span>
       </div>
     </div>
 
     <div class="defter-summary" id="defterSummary">
-      <span id="defterLeft">Okçu Defteri: 1. Gün • 10 Ok</span>
-      <span id="defterRight">En İyi Atış: 0 gez</span>
+      <span id="defterLeft" data-i18n="Okçu Defteri: 1. Gün • 10 Ok">Okçu Defteri: 1. Gün • 10 Ok</span>
+      <span id="defterRight" data-i18n="En İyi Atış: 0 gez">En İyi Atış: 0 gez</span>
     </div>
 
-    <div class="stone-seals-row" id="stoneSealsRow" aria-label="Vurulan nişan taşları"></div>
+    <div class="stone-seals-row" id="stoneSealsRow" aria-label="Vurulan nişan taşları" data-i18n-aria-label="Vurulan nişan taşları"></div>
 
     <div class="modal-footer-row">
-      <p class="modal-note" id="endReflection">“Okçunun ilk hedefi, taştan önce kendi nefesidir.”</p>
-      <button class="btn-primary" id="restartBtn" type="button">Yeni Gün</button>
+      <p class="modal-note" id="endReflection" data-i18n="“Okçunun ilk hedefi, taştan önce kendi nefesidir.”">“Okçunun ilk hedefi, taştan önce kendi nefesidir.”</p>
+      <button class="icon-btn" id="endLanguageToggleBtn" type="button" aria-label="Dil: Türkçe. Switch to English" title="Switch to English">EN</button>
+      <button class="btn-primary" id="restartBtn" type="button" data-i18n="Yeni Gün">Yeni Gün</button>
     </div>
   </div>
 </div>
 
-<script src="/kiris/kiris.js?v=20261208a" defer></script>
+<script src="/kiris/kiris.js?v=20261208ruh" defer></script>
 </body>
 </html>

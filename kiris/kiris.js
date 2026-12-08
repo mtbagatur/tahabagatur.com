@@ -1,6 +1,370 @@
 (function() {
   'use strict';
 
+  // Bütün kullanıcı metinleri: HTML, tuval, rehber ve erişilebilir adlar.
+  const I18N = {
+  "tr": {
+    "%{0}": "%{0}",
+    "Seher": "Seher",
+    "Uludağ Seheri": "Uludağ Seheri",
+    "Gökdere Sisi": "Gökdere Sisi",
+    "Uludağ Karı": "Uludağ Karı",
+    "Bursa Baharı": "Bursa Baharı",
+    "Yeşil Bursa Baharı": "Yeşil Bursa Baharı",
+    "Siftah Taşı": "Siftah Taşı",
+    "1. Kademe • Isınma": "1. Kademe • Isınma",
+    "İlk taş; nefesi ve tutuşu ölçer": "İlk taş; nefesi ve tutuşu ölçer",
+    "Sabır Taşı": "Sabır Taşı",
+    "2. Kademe • Denge": "2. Kademe • Denge",
+    "Tutuş çalışması; rüzgârla inatlaşmadan yayı tutmak": "Tutuş çalışması; rüzgârla inatlaşmadan yayı tutmak",
+    "Sükûnet Taşı": "Sükûnet Taşı",
+    "3. Kademe • Gökdere Rüzgârı": "3. Kademe • Gökdere Rüzgârı",
+    "Gökdere esintisinde kalp, göz ve kiriş sükûneti": "Gökdere esintisinde kalp, göz ve kiriş sükûneti",
+    "Odak Taşı": "Odak Taşı",
+    "4. Kademe • Dar Hedef": "4. Kademe • Dar Hedef",
+    "Dar hedefte acelesiz ve tereddütsüz nişan": "Dar hedefte acelesiz ve tereddütsüz nişan",
+    "Zirve Taşı": "Zirve Taşı",
+    "5. Kademe • Zirve": "5. Kademe • Zirve",
+    "En uzak taş; sabahı ve rüzgârı tek nefeste okumak": "En uzak taş; sabahı ve rüzgârı tek nefeste okumak",
+    "“Okçunun ilk hedefi, taştan önce kendi nefesinin sakinliğidir.”": "“Okçunun ilk hedefi, taştan önce kendi nefesinin sakinliğidir.”",
+    "“Yay elde, nefes sakinleşince ok kendi yolunu bilir.”": "“Yay elde, nefes sakinleşince ok kendi yolunu bilir.”",
+    "“Acele ok hedefe varmaz; sakin gerilen yay yolunu bulur.”": "“Acele ok hedefe varmaz; sakin gerilen yay yolunu bulur.”",
+    "“Rüzgâra karşı durulmaz, rüzgârı okuyup nefesle ahenk kurulur.”": "“Rüzgâra karşı durulmaz, rüzgârı okuyup nefesle ahenk kurulur.”",
+    "Ses Açık": "Ses Açık",
+    "Sessiz": "Sessiz",
+    "Ses Açık: sesi ve titreşimi kapat": "Ses Açık: sesi ve titreşimi kapat",
+    "Sessiz: sesi ve titreşimi aç": "Sessiz: sesi ve titreşimi aç",
+    ": sabah atmosferini değiştir": ": sabah atmosferini değiştir",
+    "5/5 taş tamam!": "5/5 taş tamam!",
+    "Tam isabet için at": "Tam isabet için at",
+    "Hedef: {0} ({1} gez)": "Hedef: {0} ({1} gez)",
+    "±{0} gez{1}": "±{0} gez{1}",
+    " • ipucusuz": " • ipucusuz",
+    "{0} / {1} Taş": "{0} / {1} Taş",
+    "Ahenk x{0}": "Ahenk x{0}",
+    "Sakin": "Sakin",
+    "Sert Poyraz": "Sert Poyraz",
+    "Sert Lodos": "Sert Lodos",
+    "Poyraz": "Poyraz",
+    "Lodos": "Lodos",
+    "Doğu Hafif": "Doğu Hafif",
+    "Batı Hafif": "Batı Hafif",
+    "Nefes alınıyor... (0.0 / 4.0 sn) • {0}° açı": "Nefes alınıyor... (0.0 / 4.0 sn) • {0}° açı",
+    "{0} (±{1} gez) • Terazi rüzgârsız mesafeyi verir, rüzgâr payını ekle!": "{0} (±{1} gez) • Terazi rüzgârsız mesafeyi verir, rüzgâr payını ekle!",
+    "{0} (±{1} gez) • Hedef: {2} ({3} gez)": "{0} (±{1} gez) • Hedef: {2} ({3} gez)",
+    "Yay indirildi • Hedef: {0} ({1} gez • ±{2} gez)": "Yay indirildi • Hedef: {0} ({1} gez • ±{2} gez)",
+    "Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger": "Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger",
+    "Nefes veriliyor... (4.0 sn)": "Nefes veriliyor... (4.0 sn)",
+    "Ok {0}° açıyla Uludağ vadisinde süzülüyor": "Ok {0}° açıyla Uludağ vadisinde süzülüyor",
+    "★ TAM İSABET • {0}!": "★ TAM İSABET • {0}!",
+    "{0} vuruldu!": "{0} vuruldu!",
+    "{0} gez (±{1} gez fark){2}": "{0} gez (±{1} gez fark){2}",
+    " • Ahenk x{0}": " • Ahenk x{0}",
+    "Yeni en iyi atışın! • {0} gez": "Yeni en iyi atışın! • {0} gez",
+    "Okçu Defteri güncellendi": "Okçu Defteri güncellendi",
+    "★ Tam isabet! ": "★ Tam isabet! ",
+    "{0}{1} vuruldu ({2} gez • %{3} uyum)": "{0}{1} vuruldu ({2} gez • %{3} uyum)",
+    "Yeni Hedef: {0} ({1} gez • ±{2} gez){3}": "Yeni Hedef: {0} ({1} gez • ±{2} gez){3}",
+    " • Rüzgâr telafisine dikkat!": " • Rüzgâr telafisine dikkat!",
+    "Beş nişan taşının tamamı vuruldu!": "Beş nişan taşının tamamı vuruldu!",
+    "Yayı 4.3 sn'den fazla tutunca kol titredi; tam 4.0 sn'de bırak": "Yayı 4.3 sn'den fazla tutunca kol titredi; tam 4.0 sn'de bırak",
+    "Erken bıraktın; 4.0 sn tam nefes mesafeyi dengeler": "Erken bıraktın; 4.0 sn tam nefes mesafeyi dengeler",
+    "+{0} gez ileri itti": "+{0} gez ileri itti",
+    "{0} gez kısalttı": "{0} gez kısalttı",
+    "Rüzgâr oku {0}; açıyı buna göre {1}": "Rüzgâr oku {0}; açıyı buna göre {1}",
+    "yükselt": "yükselt",
+    "düşür": "düşür",
+    "{0} (±{1} gez) için açıyı yükselt": "{0} (±{1} gez) için açıyı yükselt",
+    "{0} (±{1} gez) için açıyı düşür": "{0} (±{1} gez) için açıyı düşür",
+    "Taş sınırına çok yaklaştın (±{0} gez gerekiyor)": "Taş sınırına çok yaklaştın (±{0} gez gerekiyor)",
+    "{0}g {1}{2}g rüzgâr • ": "{0}g {1}{2}g rüzgâr • ",
+    "{0} gez • Hedefe {1} gez {2} (Kabul: ±{3} gez)": "{0} gez • Hedefe {1} gez {2} (Kabul: ±{3} gez)",
+    "kısa": "kısa",
+    "uzun": "uzun",
+    "★ Tam": "★ Tam",
+    "Seçili: {0}. Ok ({1}g) · Temizle ×": "Seçili: {0}. Ok ({1}g) · Temizle ×",
+    "Seçili: {0} · Temizle ×": "Seçili: {0} · Temizle ×",
+    "Taş veya ok seç · ←/→ · 1–0": "Taş veya ok seç · ←/→ · 1–0",
+    " • Rüzgâr {0}{1}g": " • Rüzgâr {0}{1}g",
+    "“{0}. Ok: {1}° açı • {2} sn nefes (%{3} uyum) • {4} gez{5}{6}.”": "“{0}. Ok: {1}° açı • {2} sn nefes (%{3} uyum) • {4} gez{5}{6}.”",
+    " — En yakın okun: {0} gez (±{1}g)": " — En yakın okun: {0} gez (±{1}g)",
+    "“{0} ({1} gez): {2}{3}.”": "“{0} ({1} gez): {2}{3}.”",
+    "Talip": "Talip",
+    "Zirve Okçusu": "Zirve Okçusu",
+    "Usta Okçu": "Usta Okçu",
+    "Keskin Okçu": "Keskin Okçu",
+    "Okçu": "Okçu",
+    "Yolun Başında": "Yolun Başında",
+    " • ★{0} tam isabet": " • ★{0} tam isabet",
+    "{0} / {1} taş{2}": "{0} / {1} taş{2}",
+    "{0} gez": "{0} gez",
+    "{0} sn • Ahenk x{1}": "{0} sn • Ahenk x{1}",
+    "{0} • {1}. Gün • {2}/{3} Dengeli Nefes": "{0} • {1}. Gün • {2}/{3} Dengeli Nefes",
+    "En İyi Atış: {0} gez • Toplam {1} Taş": "En İyi Atış: {0} gez • Toplam {1} Taş",
+    "10 okun dağılımı: en uzak {0} gez, {1} taş vuruldu": "10 okun dağılımı: en uzak {0} gez, {1} taş vuruldu",
+    "“Nefesin yayla bir oldu; Uludağ vadisinde gün aydınlandı.”": "“Nefesin yayla bir oldu; Uludağ vadisinde gün aydınlandı.”",
+    "“Her ok bir nefes; her nefes Bursa sabahında zihni berraklaştırır.”": "“Her ok bir nefes; her nefes Bursa sabahında zihni berraklaştırır.”",
+    " Taşı": " Taşı",
+    "{0} ({1} gez)": "{0} ({1} gez)",
+    "Önceki günlerde vuruldu": "Önceki günlerde vuruldu",
+    "{0} • Siftah Taşı'na nişan al": "{0} • Siftah Taşı'na nişan al",
+    "Basılı tut: 4 sn nefes al • Açı: sürükle ya da ↑/↓": "Basılı tut: 4 sn nefes al • Açı: sürükle ya da ↑/↓",
+    "Oturum duraklatıldı • Yay sakinlikle indirildi": "Oturum duraklatıldı • Yay sakinlikle indirildi",
+    "Yay sakinlikle indirildi • Devam etmek için basılı tut": "Yay sakinlikle indirildi • Devam etmek için basılı tut",
+    "Açı: {0}° • Hedef: {1} ({2} gez)": "Açı: {0}° • Hedef: {1} ({2} gez)",
+    "4.0 sn Doldu • Bırak!": "4.0 sn Doldu • Bırak!",
+    "Basılı Tut ({0} / 4.0 sn)": "Basılı Tut ({0} / 4.0 sn)",
+    "Önceki: {0}° ({1}g{2})": "Önceki: {0}° ({1}g{2})",
+    "Saf ~": "Saf ~",
+    " • →→ Poyraz": " • →→ Poyraz",
+    " • ←← Lodos": " • ←← Lodos",
+    " • → Poyraz": " • → Poyraz",
+    " • ← Lodos": " • ← Lodos",
+    " • Sakin": " • Sakin",
+    "{0}{1} sn • %{2} uyum": "{0}{1} sn • %{2} uyum",
+    "En iyi atışın ({0}g)": "En iyi atışın ({0}g)",
+    "Kol dinlendirildi • Yay ok harcanmadan gevşetildi": "Kol dinlendirildi • Yay ok harcanmadan gevşetildi",
+    "Kol yoruluyor, yay titriyor! ({0} sn) • Hemen bırak": "Kol yoruluyor, yay titriyor! ({0} sn) • Hemen bırak",
+    "4.0 sn'lik altın pencere aşıldı • İptal için Esc veya sağ tık": "4.0 sn'lik altın pencere aşıldı • İptal için Esc veya sağ tık",
+    "★ Tam kıvamında! ({0} / 4.0 sn) • {1}° açı": "★ Tam kıvamında! ({0} / 4.0 sn) • {1}° açı",
+    "Rüzgârsız mesafe ~{0} gez • Rüzgâr etkisini ({1}{2}g) hesaba kattıysan bırak!": "Rüzgârsız mesafe ~{0} gez • Rüzgâr etkisini ({1}{2}g) hesaba kattıysan bırak!",
+    "◎ {0} ({1} gez • ±{2} gez) hizasında! Şimdi bırak": "◎ {0} ({1} gez • ±{2} gez) hizasında! Şimdi bırak",
+    "Nefes alınıyor... ({0} / 4.0 sn) • {1}° açı": "Nefes alınıyor... ({0} / 4.0 sn) • {1}° açı",
+    "{0} (±{1} gez) • Rüzgârsız ~{2} gez (Rüzgârı sağ üstten oku)": "{0} (±{1} gez) • Rüzgârsız ~{2} gez (Rüzgârı sağ üstten oku)",
+    "Hedef: {0} ({1} gez • ±{2} gez) • Dikey sürükle veya ↑/↓ ile açı ver": "Hedef: {0} ({1} gez • ±{2} gez) • Dikey sürükle veya ↑/↓ ile açı ver",
+    "Nefes veriliyor... ({0} sn) • {1} gez": "Nefes veriliyor... ({0} sn) • {1} gez",
+    "Kiriş — Uludağ’da Sabah Okçuluğu": "Kiriş — Uludağ’da Sabah Okçuluğu",
+    "Ok ": "Ok ",
+    "Hedef: Siftah Taşı (360 gez)": "Hedef: Siftah Taşı (360 gez)",
+    "0 / 5 Taş": "0 / 5 Taş",
+    "Ahenk x2": "Ahenk x2",
+    "Bursa · Ok meydanı": "Bursa · Ok meydanı",
+    "Bursa, ilk Osmanlı başkenti. Uludağ'ın eteğinde ipek, çini ve çınarın şehri.": "Bursa, ilk Osmanlı başkenti. Uludağ'ın eteğinde ipek, çini ve çınarın şehri.",
+    "Ok meydanında önce edep, sonra nişan. Taşlar mesafeyi; her çekiş sabrı ölçer.": "Ok meydanında önce edep, sonra nişan. Taşlar mesafeyi; her çekiş sabrı ölçer.",
+    "Kemankeş": "Kemankeş",
+    "Geleneksel okçu.": "Geleneksel okçu.",
+    "Zihgir": "Zihgir",
+    "Başparmak çekişini koruyan okçu yüzüğü.": "Başparmak çekişini koruyan okçu yüzüğü.",
+    "Çalışma yayı": "Çalışma yayı",
+    "Hafif yayla, ok atmadan tutuş ve çekiş disiplini.": "Hafif yayla, ok atmadan tutuş ve çekiş disiplini.",
+    "Gez": "Gez",
+    "Tarihî okçulukta mesafe birimi.": "Tarihî okçulukta mesafe birimi.",
+    "Basılı tut: Nefes al ve Siftah Taşı'na nişan al": "Basılı tut: Nefes al ve Siftah Taşı'na nişan al",
+    "4 sn'de bırak • Açı: sürükle ya da ↑/↓": "4 sn'de bırak • Açı: sürükle ya da ↑/↓",
+    "Gün tamam": "Gün tamam",
+    "Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.": "Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.",
+    "Vurulan Taş & Tam İsabet": "Vurulan Taş & Tam İsabet",
+    "0 / 5 taş": "0 / 5 taş",
+    "En Uzak Atış": "En Uzak Atış",
+    "Nefes & Ritim Uyumu": "Nefes & Ritim Uyumu",
+    "Ortalama Nefes & En Uzun Ahenk": "Ortalama Nefes & En Uzun Ahenk",
+    "4.0 sn • x1": "4.0 sn • x1",
+    "Okçu Defteri: 1. Gün • 10 Ok": "Okçu Defteri: 1. Gün • 10 Ok",
+    "En İyi Atış: 0 gez": "En İyi Atış: 0 gez",
+    "“Okçunun ilk hedefi, taştan önce kendi nefesidir.”": "“Okçunun ilk hedefi, taştan önce kendi nefesidir.”",
+    "Yeni Gün": "Yeni Gün",
+    "Sıradaki nişan taşı ve isabet payı": "Sıradaki nişan taşı ve isabet payı",
+    "Vadi rüzgâr yönü ve şiddeti": "Vadi rüzgâr yönü ve şiddeti",
+    "Seher: sabah atmosferini değiştir": "Seher: sabah atmosferini değiştir",
+    "Sabah atmosferini değiştir (Seher / Sis / Kar / Bahar)": "Sabah atmosferini değiştir (Seher / Sis / Kar / Bahar)",
+    "Ses ve dokunsal titreşim (M)": "Ses ve dokunsal titreşim (M)",
+    "Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi": "Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi",
+    "10 okun vadideki dağılımı ve 5 nişan taşı haritası": "10 okun vadideki dağılımı ve 5 nişan taşı haritası",
+    "Vurulan nişan taşları": "Vurulan nişan taşları"
+  },
+  "en": {
+    "%{0}": "{0}%",
+    "Seher": "Dawn",
+    "Uludağ Seheri": "Uludağ Dawn",
+    "Gökdere Sisi": "Gökdere Mist",
+    "Uludağ Karı": "Uludağ Snow",
+    "Bursa Baharı": "Bursa Spring",
+    "Yeşil Bursa Baharı": "Green Bursa Spring",
+    "Siftah Taşı": "First Stone",
+    "1. Kademe • Isınma": "Stage 1 • Warm-up",
+    "İlk taş; nefesi ve tutuşu ölçer": "The first stone: find your breath and your grip",
+    "Sabır Taşı": "Patience Stone",
+    "2. Kademe • Denge": "Stage 2 • Balance",
+    "Tutuş çalışması; rüzgârla inatlaşmadan yayı tutmak": "Hold the bow steadily; work with the wind",
+    "Sükûnet Taşı": "Stillness Stone",
+    "3. Kademe • Gökdere Rüzgârı": "Stage 3 • Gökdere Wind",
+    "Gökdere esintisinde kalp, göz ve kiriş sükûneti": "Let heart, eye and bowstring settle in the Gökdere breeze",
+    "Odak Taşı": "Focus Stone",
+    "4. Kademe • Dar Hedef": "Stage 4 • Narrow Target",
+    "Dar hedefte acelesiz ve tereddütsüz nişan": "Aim at the narrow target without haste or hesitation",
+    "Zirve Taşı": "Summit Stone",
+    "5. Kademe • Zirve": "Stage 5 • Summit",
+    "En uzak taş; sabahı ve rüzgârı tek nefeste okumak": "The farthest stone: read the morning and the wind in one breath",
+    "“Okçunun ilk hedefi, taştan önce kendi nefesinin sakinliğidir.”": "“Before the stone, the archer aims for a quiet breath.”",
+    "“Yay elde, nefes sakinleşince ok kendi yolunu bilir.”": "“With the bow in hand and the breath at ease, let the arrow find its way.”",
+    "“Acele ok hedefe varmaz; sakin gerilen yay yolunu bulur.”": "“A hurried arrow loses its way; a steady draw finds the target.”",
+    "“Rüzgâra karşı durulmaz, rüzgârı okuyup nefesle ahenk kurulur.”": "“Read the wind, then let your breath find its rhythm.”",
+    "Ses Açık": "Sound On",
+    "Sessiz": "Muted",
+    "Ses Açık: sesi ve titreşimi kapat": "Sound On: mute sound and vibration",
+    "Sessiz: sesi ve titreşimi aç": "Muted: enable sound and vibration",
+    ": sabah atmosferini değiştir": ": change the morning atmosphere",
+    "5/5 taş tamam!": "5/5 stones reached!",
+    "Tam isabet için at": "Aim for the centre",
+    "Hedef: {0} ({1} gez)": "Target: {0} ({1} gez)",
+    "±{0} gez{1}": "±{0} gez{1}",
+    " • ipucusuz": " • unaided",
+    "{0} / {1} Taş": "{0} / {1} Stones",
+    "Ahenk x{0}": "Rhythm x{0}",
+    "Sakin": "Calm",
+    "Sert Poyraz": "Strong NE",
+    "Sert Lodos": "Strong SW",
+    "Poyraz": "NE Wind",
+    "Lodos": "SW Wind",
+    "Doğu Hafif": "Light East",
+    "Batı Hafif": "Light West",
+    "Nefes alınıyor... (0.0 / 4.0 sn) • {0}° açı": "Breathe in... (0.0 / 4.0 s) • {0}° aim",
+    "{0} (±{1} gez) • Terazi rüzgârsız mesafeyi verir, rüzgâr payını ekle!": "{0} (±{1} gez) • The estimate excludes wind; allow for drift!",
+    "{0} (±{1} gez) • Hedef: {2} ({3} gez)": "{0} (±{1} gez) • Target: {2} ({3} gez)",
+    "Yay indirildi • Hedef: {0} ({1} gez • ±{2} gez)": "Bow lowered • Target: {0} ({1} gez • ±{2} gez)",
+    "Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger": "When ready, hold and draw with a quiet 4.0 s breath",
+    "Nefes veriliyor... (4.0 sn)": "Breathe out... (4.0 s)",
+    "Ok {0}° açıyla Uludağ vadisinde süzülüyor": "The arrow glides through the Uludağ valley at {0}°",
+    "★ TAM İSABET • {0}!": "★ BULLSEYE • {0}!",
+    "{0} vuruldu!": "{0} reached!",
+    "{0} gez (±{1} gez fark){2}": "{0} gez (±{1} gez from centre){2}",
+    " • Ahenk x{0}": " • Rhythm x{0}",
+    "Yeni en iyi atışın! • {0} gez": "A new personal best! • {0} gez",
+    "Okçu Defteri güncellendi": "Archer’s journal updated",
+    "★ Tam isabet! ": "★ Bullseye! ",
+    "{0}{1} vuruldu ({2} gez • %{3} uyum)": "{0}{1} reached ({2} gez • {3}% harmony)",
+    "Yeni Hedef: {0} ({1} gez • ±{2} gez){3}": "Next: {0} ({1} gez • ±{2} gez){3}",
+    " • Rüzgâr telafisine dikkat!": " • Allow for the wind!",
+    "Beş nişan taşının tamamı vuruldu!": "All five target stones reached!",
+    "Yayı 4.3 sn'den fazla tutunca kol titredi; tam 4.0 sn'de bırak": "Holding beyond 4.3 s strained your arm; release at 4.0 s",
+    "Erken bıraktın; 4.0 sn tam nefes mesafeyi dengeler": "An early release; a full 4.0 s breath steadies the range",
+    "+{0} gez ileri itti": "pushed it {0} gez farther",
+    "{0} gez kısalttı": "shortened it by {0} gez",
+    "Rüzgâr oku {0}; açıyı buna göre {1}": "The wind {0}; {1} your aim to compensate",
+    "yükselt": "raise",
+    "düşür": "lower",
+    "{0} (±{1} gez) için açıyı yükselt": "Raise your aim for {0} (±{1} gez)",
+    "{0} (±{1} gez) için açıyı düşür": "Lower your aim for {0} (±{1} gez)",
+    "Taş sınırına çok yaklaştın (±{0} gez gerekiyor)": "Very close to the stone (within ±{0} gez needed)",
+    "{0}g {1}{2}g rüzgâr • ": "{0}g {1}{2}g wind • ",
+    "{0} gez • Hedefe {1} gez {2} (Kabul: ±{3} gez)": "{0} gez • {1} gez {2} of target (within ±{3} gez needed)",
+    "kısa": "short",
+    "uzun": "beyond",
+    "★ Tam": "★ Centre",
+    "Seçili: {0}. Ok ({1}g) · Temizle ×": "Selected: Arrow {0} ({1}g) · Clear ×",
+    "Seçili: {0} · Temizle ×": "Selected: {0} · Clear ×",
+    "Taş veya ok seç · ←/→ · 1–0": "Select stone or arrow · ←/→ · 1–0",
+    " • Rüzgâr {0}{1}g": " • Wind {0}{1}g",
+    "“{0}. Ok: {1}° açı • {2} sn nefes (%{3} uyum) • {4} gez{5}{6}.”": "“Arrow {0}: {1}° aim • {2} s breath ({3}% harmony) • {4} gez{5}{6}.”",
+    " — En yakın okun: {0} gez (±{1}g)": " — Your closest arrow: {0} gez (±{1}g)",
+    "“{0} ({1} gez): {2}{3}.”": "“{0} ({1} gez): {2}{3}.”",
+    "Talip": "Learner",
+    "Zirve Okçusu": "Summit Archer",
+    "Usta Okçu": "Master Archer",
+    "Keskin Okçu": "Keen Archer",
+    "Okçu": "Archer",
+    "Yolun Başında": "First Steps",
+    " • ★{0} tam isabet": " • ★ Centre hits: {0}",
+    "{0} / {1} taş{2}": "{0} / {1} stones{2}",
+    "{0} gez": "{0} gez",
+    "{0} sn • Ahenk x{1}": "{0} s • Rhythm x{1}",
+    "{0} • {1}. Gün • {2}/{3} Dengeli Nefes": "{0} • Day {1} • {2}/{3} Steady Breaths",
+    "En İyi Atış: {0} gez • Toplam {1} Taş": "Best: {0} gez • Total stones: {1}",
+    "10 okun dağılımı: en uzak {0} gez, {1} taş vuruldu": "10-arrow map: farthest {0} gez, {1} stones reached",
+    "“Nefesin yayla bir oldu; Uludağ vadisinde gün aydınlandı.”": "“Breath and bow moved as one; morning filled the Uludağ valley.”",
+    "“Her ok bir nefes; her nefes Bursa sabahında zihni berraklaştırır.”": "“Each arrow, a breath; each breath, a clearer Bursa morning.”",
+    " Taşı": " Stone",
+    "{0} ({1} gez)": "{0} ({1} gez)",
+    "Önceki günlerde vuruldu": "Reached on a previous day",
+    "{0} • Siftah Taşı'na nişan al": "{0} • Aim at the First Stone",
+    "Basılı tut: 4 sn nefes al • Açı: sürükle ya da ↑/↓": "Hold: breathe in for 4 s • Aim: drag or ↑/↓",
+    "Oturum duraklatıldı • Yay sakinlikle indirildi": "Session paused • Bow gently lowered",
+    "Yay sakinlikle indirildi • Devam etmek için basılı tut": "Bow gently lowered • Hold to continue",
+    "Açı: {0}° • Hedef: {1} ({2} gez)": "Aim: {0}° • Target: {1} ({2} gez)",
+    "4.0 sn Doldu • Bırak!": "4.0 s • Release!",
+    "Basılı Tut ({0} / 4.0 sn)": "Hold ({0} / 4.0 s)",
+    "Önceki: {0}° ({1}g{2})": "Previous: {0}° ({1}g{2})",
+    "Saf ~": "Still-air ~",
+    " • →→ Poyraz": " • →→ NE wind",
+    " • ←← Lodos": " • ←← SW wind",
+    " • → Poyraz": " • → NE wind",
+    " • ← Lodos": " • ← SW wind",
+    " • Sakin": " • Calm",
+    "{0}{1} sn • %{2} uyum": "{0}{1} s • {2}% harmony",
+    "En iyi atışın ({0}g)": "Your best ({0}g)",
+    "Kol dinlendirildi • Yay ok harcanmadan gevşetildi": "Arm rested • Bow lowered without using an arrow",
+    "Kol yoruluyor, yay titriyor! ({0} sn) • Hemen bırak": "Arm tiring, bow shaking! ({0} s) • Release now",
+    "4.0 sn'lik altın pencere aşıldı • İptal için Esc veya sağ tık": "Past the 4.0 s golden window • Esc or right-click to cancel",
+    "★ Tam kıvamında! ({0} / 4.0 sn) • {1}° açı": "★ Just right! ({0} / 4.0 s) • {1}° aim",
+    "Rüzgârsız mesafe ~{0} gez • Rüzgâr etkisini ({1}{2}g) hesaba kattıysan bırak!": "Still-air range ~{0} gez • Allow for drift ({1}{2}g), then release!",
+    "◎ {0} ({1} gez • ±{2} gez) hizasında! Şimdi bırak": "◎ On course for {0} ({1} gez • ±{2} gez)! Release now",
+    "Nefes alınıyor... ({0} / 4.0 sn) • {1}° açı": "Breathe in... ({0} / 4.0 s) • {1}° aim",
+    "{0} (±{1} gez) • Rüzgârsız ~{2} gez (Rüzgârı sağ üstten oku)": "{0} (±{1} gez) • Still-air ~{2} gez (read wind at top right)",
+    "Hedef: {0} ({1} gez • ±{2} gez) • Dikey sürükle veya ↑/↓ ile açı ver": "Target: {0} ({1} gez • ±{2} gez) • Drag vertically or use ↑/↓ to aim",
+    "Nefes veriliyor... ({0} sn) • {1} gez": "Breathe out... ({0} s) • {1} gez",
+    "Kiriş — Uludağ’da Sabah Okçuluğu": "Kiriş — Morning Archery at Uludağ",
+    "Ok ": "Arrow ",
+    "Hedef: Siftah Taşı (360 gez)": "Target: First Stone (360 gez)",
+    "0 / 5 Taş": "0 / 5 Stones",
+    "Ahenk x2": "Rhythm x2",
+    "Bursa · Ok meydanı": "Bursa · Archery ground",
+    "Bursa, ilk Osmanlı başkenti. Uludağ'ın eteğinde ipek, çini ve çınarın şehri.": "Bursa, the first Ottoman capital. A city of silk, tilework and plane trees beneath Uludağ.",
+    "Ok meydanında önce edep, sonra nişan. Taşlar mesafeyi; her çekiş sabrı ölçer.": "At the archery ground, respect comes before aim. The stones mark distance; each draw practises patience.",
+    "Kemankeş": "Kemankeş · traditional archer",
+    "Geleneksel okçu.": "An archer in the Turkish bow tradition.",
+    "Zihgir": "Zihgir · thumb ring",
+    "Başparmak çekişini koruyan okçu yüzüğü.": "A ring that protects the thumb during the draw.",
+    "Çalışma yayı": "Practice bow",
+    "Hafif yayla, ok atmadan tutuş ve çekiş disiplini.": "A light bow for practising grip and draw without shooting.",
+    "Gez": "Gez · range unit",
+    "Tarihî okçulukta mesafe birimi.": "A historical archery unit of distance; used for range here.",
+    "Basılı tut: Nefes al ve Siftah Taşı'na nişan al": "Hold: breathe in and aim at the First Stone",
+    "4 sn'de bırak • Açı: sürükle ya da ↑/↓": "Release at 4 s • Aim: drag or ↑/↓",
+    "Gün tamam": "Day complete",
+    "Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.": "All ten arrows have reached the valley. When your mind feels settled, close this window and return to your day.",
+    "Vurulan Taş & Tam İsabet": "Stones Reached & Bullseyes",
+    "0 / 5 taş": "0 / 5 stones",
+    "En Uzak Atış": "Farthest Shot",
+    "Nefes & Ritim Uyumu": "Breath & Rhythm Harmony",
+    "Ortalama Nefes & En Uzun Ahenk": "Average Breath & Longest Rhythm",
+    "4.0 sn • x1": "4.0 s • x1",
+    "Okçu Defteri: 1. Gün • 10 Ok": "Archer’s Journal: Day 1 • 10 Arrows",
+    "En İyi Atış: 0 gez": "Best Shot: 0 gez",
+    "“Okçunun ilk hedefi, taştan önce kendi nefesidir.”": "“Before the stone, the archer’s first target is the breath.”",
+    "Yeni Gün": "New Day",
+    "Sıradaki nişan taşı ve isabet payı": "Next target stone and hit tolerance",
+    "Vadi rüzgâr yönü ve şiddeti": "Valley wind direction and strength",
+    "Seher: sabah atmosferini değiştir": "Dawn: change the morning atmosphere",
+    "Sabah atmosferini değiştir (Seher / Sis / Kar / Bahar)": "Change the morning (Dawn / Mist / Snow / Spring)",
+    "Ses ve dokunsal titreşim (M)": "Sound and vibration (M)",
+    "Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi": "Kiriş: traditional archery at dawn beneath Uludağ",
+    "10 okun vadideki dağılımı ve 5 nişan taşı haritası": "Map of ten arrows in the valley and five target stones",
+    "Vurulan nişan taşları": "Target stones reached"
+  }
+};
+  const LANGUAGE_KEY = 'kiris_dil_v1';
+  let language = (() => {
+    try { const saved = localStorage.getItem(LANGUAGE_KEY); if (saved === 'tr' || saved === 'en') return saved; } catch (e) {}
+    return (navigator.languages?.[0] || navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+  })();
+  function translate(key, values = []) {
+    return I18N[language][key].replace(/\{(\d+)\}/g, (_, i) => String(values[Number(i)]));
+  }
+  function localizeDocument() {
+    document.documentElement.lang = language;
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = translate(el.dataset.i18n); });
+    for (const attr of ['title', 'aria-label']) {
+      document.querySelectorAll('[data-i18n-' + attr + ']').forEach(el => { el.setAttribute(attr, translate(el.getAttribute('data-i18n-' + attr))); });
+    }
+    for (const id of ['languageToggleBtn', 'endLanguageToggleBtn']) {
+      const btn = document.getElementById(id);
+      btn.textContent = language === 'tr' ? 'EN' : 'TR';
+      btn.setAttribute('aria-label', language === 'tr' ? 'Dil: Türkçe. Switch to English' : 'Language: English. Türkçeye geç');
+      btn.title = language === 'tr' ? 'Switch to English' : 'Türkçeye geç';
+    }
+  }
+
+
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
   const valleyMapCanvas = document.getElementById('valleyMapCanvas');
@@ -37,7 +401,9 @@
   const endReflectionEl = document.getElementById('endReflection');
   const restartBtn = document.getElementById('restartBtn');
 
-  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let prefersReducedMotion = motionPreference.matches;
+  motionPreference.addEventListener('change', (e) => { prefersReducedMotion = e.matches; });
 
   const TOTAL_ARROWS = 10;
   const IDEAL_INHALE = 4.0;
@@ -50,8 +416,8 @@
   const MORNING_MODES = [
     {
       id: 'seher',
-      name: 'Seher',
-      fullName: 'Uludağ Seheri',
+      get name() { return translate("Seher"); },
+      get fullName() { return translate("Uludağ Seheri"); },
       sky0: ['#050812', '#0f2048'],
       sky1: ['#0b152c', '#1c3b82'],
       sky2: ['#15274e', '#2d5ec7'],
@@ -67,8 +433,8 @@
     },
     {
       id: 'sis',
-      name: 'Gökdere Sisi',
-      fullName: 'Gökdere Sisi',
+      get name() { return translate("Gökdere Sisi"); },
+      get fullName() { return translate("Gökdere Sisi"); },
       sky0: ['#070d18', '#182c4d'],
       sky1: ['#111e34', '#2a4a78'],
       sky2: ['#1e3354', '#4b73a8'],
@@ -84,8 +450,8 @@
     },
     {
       id: 'kar',
-      name: 'Uludağ Karı',
-      fullName: 'Uludağ Karı',
+      get name() { return translate("Uludağ Karı"); },
+      get fullName() { return translate("Uludağ Karı"); },
       sky0: ['#060b17', '#132852'],
       sky1: ['#0f1d38', '#224687'],
       sky2: ['#1c3461', '#3d70c4'],
@@ -101,8 +467,8 @@
     },
     {
       id: 'bahar',
-      name: 'Bursa Baharı',
-      fullName: 'Yeşil Bursa Baharı',
+      get name() { return translate("Bursa Baharı"); },
+      get fullName() { return translate("Yeşil Bursa Baharı"); },
       sky0: ['#050c14', '#0f2b48'],
       sky1: ['#0a1c2e', '#194a75'],
       sky2: ['#13334f', '#29739e'],
@@ -118,13 +484,16 @@
     }
   ];
 
+  // Çınarın sabit taç geometrisi; kare başına yeni dizi ayrılmaz.
+  const PLANE_CROWN = [[-22,-32,18,11],[-8,-39,19,12],[10,-40,20,12],[26,-31,17,10],[0,-28,26,12]];
+
   // 5 Kademeli Nişan Taşı
   const STONES = [
     {
       gez: 360,
-      name: 'Siftah Taşı',
-      tier: '1. Kademe • Isınma',
-      lore: 'İlk taş; nefesi ve tutuşu ölçer',
+      get name() { return translate("Siftah Taşı"); },
+      get tier() { return translate("1. Kademe • Isınma"); },
+      get lore() { return translate("İlk taş; nefesi ve tutuşu ölçer"); },
       height: 42,
       cap: 'sivri',
       freq: 293.66,
@@ -138,9 +507,9 @@
     },
     {
       gez: 500,
-      name: 'Sabır Taşı',
-      tier: '2. Kademe • Denge',
-      lore: 'Tutuş çalışması; rüzgârla inatlaşmadan yayı tutmak',
+      get name() { return translate("Sabır Taşı"); },
+      get tier() { return translate("2. Kademe • Denge"); },
+      get lore() { return translate("Tutuş çalışması; rüzgârla inatlaşmadan yayı tutmak"); },
       height: 48,
       cap: 'yuvarlak',
       freq: 329.63,
@@ -154,9 +523,9 @@
     },
     {
       gez: 620,
-      name: 'Sükûnet Taşı',
-      tier: '3. Kademe • Gökdere Rüzgârı',
-      lore: 'Gökdere esintisinde kalp, göz ve kiriş sükûneti',
+      get name() { return translate("Sükûnet Taşı"); },
+      get tier() { return translate("3. Kademe • Gökdere Rüzgârı"); },
+      get lore() { return translate("Gökdere esintisinde kalp, göz ve kiriş sükûneti"); },
       height: 55,
       cap: 'lale',
       freq: 392.00,
@@ -170,9 +539,9 @@
     },
     {
       gez: 740,
-      name: 'Odak Taşı',
-      tier: '4. Kademe • Dar Hedef',
-      lore: 'Dar hedefte acelesiz ve tereddütsüz nişan',
+      get name() { return translate("Odak Taşı"); },
+      get tier() { return translate("4. Kademe • Dar Hedef"); },
+      get lore() { return translate("Dar hedefte acelesiz ve tereddütsüz nişan"); },
       height: 60,
       cap: 'kubbe',
       freq: 440.00,
@@ -186,9 +555,9 @@
     },
     {
       gez: 850,
-      name: 'Zirve Taşı',
-      tier: '5. Kademe • Zirve',
-      lore: 'En uzak taş; sabahı ve rüzgârı tek nefeste okumak',
+      get name() { return translate("Zirve Taşı"); },
+      get tier() { return translate("5. Kademe • Zirve"); },
+      get lore() { return translate("En uzak taş; sabahı ve rüzgârı tek nefeste okumak"); },
       height: 68,
       cap: 'zirve',
       freq: 523.25,
@@ -203,11 +572,11 @@
   ];
 
   // Gün sonu notları
-  const REFLECTIONS = [
-    '“Okçunun ilk hedefi, taştan önce kendi nefesinin sakinliğidir.”',
-    '“Yay elde, nefes sakinleşince ok kendi yolunu bilir.”',
-    '“Acele ok hedefe varmaz; sakin gerilen yay yolunu bulur.”',
-    '“Rüzgâra karşı durulmaz, rüzgârı okuyup nefesle ahenk kurulur.”'
+  const REFLECTIONS = () => [
+    translate("“Okçunun ilk hedefi, taştan önce kendi nefesinin sakinliğidir.”"),
+    translate("“Yay elde, nefes sakinleşince ok kendi yolunu bilir.”"),
+    translate("“Acele ok hedefe varmaz; sakin gerilen yay yolunu bulur.”"),
+    translate("“Rüzgâra karşı durulmaz, rüzgârı okuyup nefesle ahenk kurulur.”")
   ];
 
   const state = {
@@ -225,6 +594,9 @@
     targetWind: 0.18,
     dawnProgress: 0,
     targetDawn: 0,
+    frameInterval: 1 / 60,
+    cameraZoom: 1,
+    cameraZoomVel: 0,
     cameraX: 0,
     cameraVel: 0,
     targetCameraX: 0,
@@ -601,18 +973,24 @@
         this.stopBowDraw();
         this.stopExhale();
       }
-      soundLabelEl.textContent = this.enabled ? 'Ses Açık' : 'Sessiz';
+      this.updateUI();
+      if (this.masterGain && this.ctx) {
+        this.masterGain.gain.setTargetAtTime(this.enabled ? 1.0 : 0.0, this.ctx.currentTime, 0.04);
+      }
+      if (this.enabled && this.initialized) this.resume();
+    },
+
+    updateUI() {
+      soundToggleBtn.setAttribute('aria-pressed', String(this.enabled));
+      soundLabelEl.textContent = this.enabled ? translate("Ses Açık") : translate("Sessiz");
       // Erişilebilir ad görünen etiketle başlar (sesle komut verenler düğmeyi ekrandaki adıyla çağırır)
-      soundToggleBtn.setAttribute('aria-label', this.enabled ? 'Ses Açık: sesi ve titreşimi kapat' : 'Sessiz: sesi ve titreşimi aç');
+      soundToggleBtn.setAttribute('aria-label', this.enabled ? translate("Ses Açık: sesi ve titreşimi kapat") : translate("Sessiz: sesi ve titreşimi aç"));
       soundSvgPathEl.setAttribute(
         'd',
         this.enabled
           ? 'M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14'
           : 'M11 5L6 9H2v6h4l5 4V5zM22 9l-6 6M16 9l6 6'
       );
-      if (this.masterGain && this.ctx) {
-        this.masterGain.gain.setTargetAtTime(this.enabled ? 1.0 : 0.0, this.ctx.currentTime, 0.12);
-      }
     },
 
     updateAmbience(wind, dawn, time) {
@@ -698,8 +1076,9 @@
 
         const breathGain = this.ctx.createGain();
         breathGain.gain.setValueAtTime(0.0001, now);
-        breathGain.gain.linearRampToValueAtTime(0.022, now + 0.65);
-        breathGain.gain.linearRampToValueAtTime(0.011, now + 4.1);
+        breathGain.gain.linearRampToValueAtTime(0.018, now + 0.65);
+        breathGain.gain.linearRampToValueAtTime(0.012, now + 2.8);
+        breathGain.gain.linearRampToValueAtTime(0, now + 3.45);
 
         breathSrc.connect(breathFilter);
         breathFilter.connect(breathGain);
@@ -720,9 +1099,10 @@
       if (inhaleSec > 4.35) {
         const strainWobble = 152 + Math.sin(inhaleSec * 28) * 14;
         this.drawNodes.stringOsc.frequency.setTargetAtTime(strainWobble, now, 0.03);
+        this.drawNodes.stringGain.gain.cancelScheduledValues(now);
         this.drawNodes.stringGain.gain.setTargetAtTime(0.022, now, 0.05);
         if (this.drawNodes.breathGain) {
-          this.drawNodes.breathGain.gain.setTargetAtTime(0.003, now, 0.05);
+          this.drawNodes.breathGain.gain.setTargetAtTime(0, now, 0.05);
         }
       }
     },
@@ -747,9 +1127,11 @@
       if (!this.drawNodes || !this.ctx) return;
       try {
         const now = this.ctx.currentTime;
+        this.drawNodes.stringGain.gain.cancelScheduledValues(now);
         this.drawNodes.stringGain.gain.setTargetAtTime(0.0001, now, 0.04);
         this.drawNodes.harmGain.gain.setTargetAtTime(0.0001, now, 0.05);
         if (this.drawNodes.breathGain && this.drawNodes.breathSrc) {
+          this.drawNodes.breathGain.gain.cancelScheduledValues(now);
           this.drawNodes.breathGain.gain.setTargetAtTime(0.0001, now, 0.04);
           this.drawNodes.breathSrc.stop(now + 0.12);
         }
@@ -776,7 +1158,7 @@
 
         const exGain = this.ctx.createGain();
         exGain.gain.setValueAtTime(0.0001, now);
-        exGain.gain.linearRampToValueAtTime(0.024, now + 0.25);
+        exGain.gain.linearRampToValueAtTime(0.018, now + 0.25);
         exGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
 
         exSrc.connect(exFilter);
@@ -1041,7 +1423,7 @@
   function updateMorningModeUI() {
     const mode = getActiveMorning();
     seasonLabelEl.textContent = mode.name;
-    seasonToggleBtn.setAttribute('aria-label', mode.name + ': sabah atmosferini değiştir');
+    seasonToggleBtn.setAttribute('aria-label', mode.name + translate(": sabah atmosferini değiştir"));
     if (seasonSvgPathEl) {
       if (mode.id === 'sis') {
         seasonSvgPathEl.setAttribute('d', 'M3 10h14M5 14h16M7 18h10');
@@ -1178,6 +1560,7 @@
     canvas.width = Math.round(state.width * dpr);
     canvas.height = Math.round(state.height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    canvas.style.transformOrigin = `${getArcherWorldX()}px ${getGroundY(getArcherWorldX()) - 44}px`;
     if (endModalEl.classList.contains('visible')) {
       drawValleySummaryMap();
     }
@@ -1203,16 +1586,16 @@
 
     const targetStone = getActiveTargetStone();
     if (state.conqueredCount >= STONES.length) {
-      targetStoneTextEl.textContent = '5/5 taş tamam!';
-      targetTierTagEl.textContent = 'Tam isabet için at';
+      targetStoneTextEl.textContent = translate("5/5 taş tamam!");
+      targetTierTagEl.textContent = translate("Tam isabet için at");
     } else {
-      targetStoneTextEl.textContent = `Hedef: ${targetStone.name} (${targetStone.gez} gez)`;
-      targetTierTagEl.textContent = `±${targetStone.tolerance} gez${targetStone.blindWind ? ' • ipucusuz' : ''}`;
+      targetStoneTextEl.textContent = translate("Hedef: {0} ({1} gez)", [targetStone.name, targetStone.gez]);
+      targetTierTagEl.textContent = translate("±{0} gez{1}", [targetStone.tolerance, targetStone.blindWind ? translate(" • ipucusuz") : '']);
     }
-    conqueredBadgeEl.textContent = `${state.conqueredCount} / ${STONES.length} Taş`;
+    conqueredBadgeEl.textContent = translate("{0} / {1} Taş", [state.conqueredCount, STONES.length]);
 
     if (state.harmonyStreak >= 2) {
-      streakBadgeEl.textContent = `Ahenk x${state.harmonyStreak}`;
+      streakBadgeEl.textContent = translate("Ahenk x{0}", [state.harmonyStreak]);
       streakBadgeEl.classList.add('visible');
     } else {
       streakBadgeEl.classList.remove('visible');
@@ -1233,11 +1616,11 @@
     const estDrift = Math.round(state.wind * (tStone.windMult || 1.0) * 28);
     const driftStr = Math.abs(estDrift) >= 4 ? ` (${estDrift > 0 ? '+' : ''}${estDrift}g)` : '';
 
-    let name = 'Sakin';
-    if (absW > 0.52) name = isEast ? 'Sert Poyraz' : 'Sert Lodos';
-    else if (absW > 0.24) name = isEast ? 'Poyraz' : 'Lodos';
-    else if (absW > 0.10) name = isEast ? 'Doğu Hafif' : 'Batı Hafif';
-    const drift = name === 'Sakin' ? '' : driftStr;
+    let name = translate("Sakin");
+    if (absW > 0.52) name = isEast ? translate("Sert Poyraz") : translate("Sert Lodos");
+    else if (absW > 0.24) name = isEast ? translate("Poyraz") : translate("Lodos");
+    else if (absW > 0.10) name = isEast ? translate("Doğu Hafif") : translate("Batı Hafif");
+    const drift = name === translate("Sakin") ? '' : driftStr;
     const label = name + drift;
 
     if (state.lastWindLabelCache !== label) {
@@ -1300,10 +1683,10 @@
 
     const tStone = getActiveTargetStone();
     sound.startBowDraw();
-    setGuideMain(`Nefes alınıyor... (0.0 / 4.0 sn) • ${Math.round(state.aimAngleDeg)}° açı`);
+    setGuideMain(translate("Nefes alınıyor... (0.0 / 4.0 sn) • {0}° açı", [Math.round(state.aimAngleDeg)]));
     setGuideSub(tStone.blindWind
-      ? `${tStone.tier} (±${tStone.tolerance} gez) • Terazi rüzgârsız mesafeyi verir, rüzgâr payını ekle!`
-      : `${tStone.tier} (±${tStone.tolerance} gez) • Hedef: ${tStone.name} (${tStone.gez} gez)`);
+      ? translate("{0} (±{1} gez) • Terazi rüzgârsız mesafeyi verir, rüzgâr payını ekle!", [tStone.tier, tStone.tolerance])
+      : translate("{0} (±{1} gez) • Hedef: {2} ({3} gez)", [tStone.tier, tStone.tolerance, tStone.name, tStone.gez]));
   }
 
   function cancelInhale(reasonText = null) {
@@ -1317,8 +1700,8 @@
     state.activePointerId = null;
     state.grabStartY = null;
     const tStone = getActiveTargetStone();
-    setGuideMain(reasonText || `Yay indirildi • Hedef: ${tStone.name} (${tStone.gez} gez • ±${tStone.tolerance} gez)`);
-    setGuideSub('Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger');
+    setGuideMain(reasonText || translate("Yay indirildi • Hedef: {0} ({1} gez • ±{2} gez)", [tStone.name, tStone.gez, tStone.tolerance]));
+    setGuideSub(translate("Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger"));
     announce(guideMainCache);
   }
 
@@ -1391,8 +1774,8 @@
     state.strainAmount = 0;
     state.phase = 'FLIGHT';
     renderQuiverUI();
-    setGuideMain('Nefes veriliyor... (4.0 sn)');
-    setGuideSub(`Ok ${Math.round(effectiveAimDeg)}° açıyla Uludağ vadisinde süzülüyor`);
+    setGuideMain(translate("Nefes veriliyor... (4.0 sn)"));
+    setGuideSub(translate("Ok {0}° açıyla Uludağ vadisinde süzülüyor", [Math.round(effectiveAimDeg)]));
   }
 
   function completeShot(arrow) {
@@ -1447,8 +1830,8 @@
       state.floatingBanners.push({
         x: gezToWorldX(newlyConqueredStone.gez),
         y: getGroundY(gezToWorldX(newlyConqueredStone.gez)) - newlyConqueredStone.height - 26,
-        text: isBullHit ? `★ TAM İSABET • ${newlyConqueredStone.name}!` : `${newlyConqueredStone.name} vuruldu!`,
-        sub: `${arrow.gez} gez (±${Math.abs(newlyConqueredStone.gez - arrow.gez)} gez fark)${state.harmonyStreak >= 2 ? ` • Ahenk x${state.harmonyStreak}` : ''}`,
+        get text() { return isBullHit ? translate("★ TAM İSABET • {0}!", [newlyConqueredStone.name]) : translate("{0} vuruldu!", [newlyConqueredStone.name]); },
+        get sub() { return translate("{0} gez (±{1} gez fark){2}", [arrow.gez, Math.abs(newlyConqueredStone.gez - arrow.gez), state.harmonyStreak >= 2 ? translate(" • Ahenk x{0}", [state.harmonyStreak]) : '']); },
         isBull: isBullHit,
         elapsed: 0,
         duration: 2.5
@@ -1462,8 +1845,8 @@
       state.floatingBanners.push({
         x: arrow.endX,
         y: arrow.endY - bannerOffsetY,
-        text: `Yeni en iyi atışın! • ${arrow.gez} gez`,
-        sub: 'Okçu Defteri güncellendi',
+        get text() { return translate("Yeni en iyi atışın! • {0} gez", [arrow.gez]); },
+        get sub() { return translate("Okçu Defteri güncellendi"); },
         isBull: true,
         elapsed: 0,
         duration: 2.4
@@ -1525,41 +1908,41 @@
       pullSec: arrow.pullSec,
       aimDeg: arrow.aimDeg,
       windDriftGez: arrow.windDriftGez || 0,
-      nearStone: nearHit ? nearestStone.name : null,
-      conquered: newlyConqueredStone ? newlyConqueredStone.name : null,
+      get nearStone() { return nearHit ? nearestStone.name : null; },
+      get conquered() { return newlyConqueredStone ? newlyConqueredStone.name : null; },
       bull: isBullHit
     });
 
     const harmonyPct = Math.round(arrow.harmony * 100);
     if (newlyConqueredStone) {
       const nextStone = getActiveTargetStone();
-      const prefix = isBullHit ? '★ Tam isabet! ' : '';
-      setGuideMain(`${prefix}${newlyConqueredStone.name} vuruldu (${arrow.gez} gez • %${harmonyPct} uyum)`);
+      const prefix = isBullHit ? translate("★ Tam isabet! ") : '';
+      setGuideMain(translate("{0}{1} vuruldu ({2} gez • %{3} uyum)", [prefix, newlyConqueredStone.name, arrow.gez, harmonyPct]));
       setGuideSub(state.conqueredCount < STONES.length
-        ? `Yeni Hedef: ${nextStone.name} (${nextStone.gez} gez • ±${nextStone.tolerance} gez)${nextStone.blindWind ? ' • Rüzgâr telafisine dikkat!' : ''}`
-        : 'Beş nişan taşının tamamı vuruldu!');
+        ? translate("Yeni Hedef: {0} ({1} gez • ±{2} gez){3}", [nextStone.name, nextStone.gez, nextStone.tolerance, nextStone.blindWind ? translate(" • Rüzgâr telafisine dikkat!") : ''])
+        : translate("Beş nişan taşının tamamı vuruldu!"));
     } else {
       const delta = arrow.gez - targetStone.gez;
       const absDelta = Math.abs(delta);
       let advice = '';
       if (arrow.overdrawn) {
-        advice = 'Yayı 4.3 sn\'den fazla tutunca kol titredi; tam 4.0 sn\'de bırak';
+        advice = translate("Yayı 4.3 sn'den fazla tutunca kol titredi; tam 4.0 sn'de bırak");
       } else if (arrow.pullSec < 3.3) {
-        advice = 'Erken bıraktın; 4.0 sn tam nefes mesafeyi dengeler';
+        advice = translate("Erken bıraktın; 4.0 sn tam nefes mesafeyi dengeler");
       } else if (targetStone.blindWind && Math.abs(arrow.windDriftGez) >= 12) {
-        const wDir = arrow.windDriftGez > 0 ? `+${arrow.windDriftGez} gez ileri itti` : `${arrow.windDriftGez} gez kısalttı`;
-        advice = `Rüzgâr oku ${wDir}; açıyı buna göre ${delta < 0 ? 'yükselt' : 'düşür'}`;
+        const wDir = arrow.windDriftGez > 0 ? translate("+{0} gez ileri itti", [arrow.windDriftGez]) : translate("{0} gez kısalttı", [arrow.windDriftGez]);
+        advice = translate("Rüzgâr oku {0}; açıyı buna göre {1}", [wDir, delta < 0 ? translate("yükselt") : translate("düşür")]);
       } else if (delta < -12) {
-        advice = `${targetStone.name} (±${targetStone.tolerance} gez) için açıyı yükselt`;
+        advice = translate("{0} (±{1} gez) için açıyı yükselt", [targetStone.name, targetStone.tolerance]);
       } else if (delta > 12) {
-        advice = `${targetStone.name} (±${targetStone.tolerance} gez) için açıyı düşür`;
+        advice = translate("{0} (±{1} gez) için açıyı düşür", [targetStone.name, targetStone.tolerance]);
       } else {
-        advice = `Taş sınırına çok yaklaştın (±${targetStone.tolerance} gez gerekiyor)`;
+        advice = translate("Taş sınırına çok yaklaştın (±{0} gez gerekiyor)", [targetStone.tolerance]);
       }
       const driftInfo = (targetStone.blindWind || Math.abs(arrow.windDriftGez || 0) >= 8)
-        ? `${state.lastShot.pureGez}g ${arrow.windDriftGez >= 0 ? '+' : ''}${arrow.windDriftGez}g rüzgâr • `
+        ? translate("{0}g {1}{2}g rüzgâr • ", [state.lastShot.pureGez, arrow.windDriftGez >= 0 ? '+' : '', arrow.windDriftGez])
         : '';
-      setGuideMain(`${arrow.gez} gez • Hedefe ${absDelta} gez ${delta < 0 ? 'kısa' : 'uzun'} (Kabul: ±${targetStone.tolerance} gez)`);
+      setGuideMain(translate("{0} gez • Hedefe {1} gez {2} (Kabul: ±{3} gez)", [arrow.gez, absDelta, delta < 0 ? translate("kısa") : translate("uzun"), targetStone.tolerance]));
       setGuideSub(`${driftInfo}${advice}`);
     }
 
@@ -1863,7 +2246,7 @@
         mapCtx.stroke();
         mapCtx.setLineDash([]);
       }
-      const dLbl = absD === 0 ? '★ Tam' : `${delta > 0 ? '+' : ''}${delta}g`;
+      const dLbl = absD === 0 ? translate("★ Tam") : `${delta > 0 ? '+' : ''}${delta}g`;
       mapCtx.font = '700 8.5px -apple-system, BlinkMacSystemFont, sans-serif';
       const midX = clamp((tx + sx) * 0.5, padL + 18, w - padR - 18);
       const dW = Math.ceil(mapCtx.measureText(dLbl).width) + 6;
@@ -1882,10 +2265,10 @@
     const hasActiveSel = activeShotIdx !== null || state.selectedModalStoneIdx !== null;
     mapCtx.fillStyle = hasActiveSel ? '#ffd49e' : 'rgba(182, 196, 228, 0.58)';
     const hintText = activeShotIdx !== null
-      ? `Seçili: ${activeShotIdx + 1}. Ok (${state.shots[activeShotIdx].gez}g) · Temizle ×`
+      ? translate("Seçili: {0}. Ok ({1}g) · Temizle ×", [activeShotIdx + 1, state.shots[activeShotIdx].gez])
       : (state.selectedModalStoneIdx !== null
-        ? `Seçili: ${STONES[state.selectedModalStoneIdx].name} · Temizle ×`
-        : 'Taş veya ok seç · ←/→ · 1–0');
+        ? translate("Seçili: {0} · Temizle ×", [STONES[state.selectedModalStoneIdx].name])
+        : translate("Taş veya ok seç · ←/→ · 1–0"));
     mapCtx.fillText(hintText, w - 8, 11);
     mapCtx.restore();
   }
@@ -1895,9 +2278,9 @@
     if (!s) return state.defaultModalReflection;
     const hPct = Math.round(s.harmony * 100);
     const wDrift = s.windDriftGez || 0;
-    const wStr = Math.abs(wDrift) >= 4 ? ` • Rüzgâr ${wDrift > 0 ? '+' : ''}${wDrift}g` : '';
+    const wStr = Math.abs(wDrift) >= 4 ? translate(" • Rüzgâr {0}{1}g", [wDrift > 0 ? '+' : '', wDrift]) : '';
     const hitStr = s.bull ? ` • ★ ${s.conquered || s.nearStone}` : (s.conquered ? ` • ✓ ${s.conquered}` : '');
-    return `“${idx + 1}. Ok: ${Math.round(s.aimDeg)}° açı • ${s.pullSec.toFixed(1)} sn nefes (%${hPct} uyum) • ${s.gez} gez${wStr}${hitStr}.”`;
+    return translate("“{0}. Ok: {1}° açı • {2} sn nefes (%{3} uyum) • {4} gez{5}{6}.”", [idx + 1, Math.round(s.aimDeg), s.pullSec.toFixed(1), hPct, s.gez, wStr, hitStr]);
   }
 
   function updateModalReflectionText() {
@@ -1917,8 +2300,8 @@
           closestGez = s.gez;
         }
       });
-      const closestInfo = state.shots.length > 0 ? ` — En yakın okun: ${closestGez} gez (±${minDiff}g)` : '';
-      endReflectionEl.textContent = `“${st.name} (${st.gez} gez): ${st.lore}${closestInfo}.”`;
+      const closestInfo = state.shots.length > 0 ? translate(" — En yakın okun: {0} gez (±{1}g)", [closestGez, minDiff]) : '';
+      endReflectionEl.textContent = translate("“{0} ({1} gez): {2}{3}.”", [st.name, st.gez, st.lore, closestInfo]);
       return;
     }
     endReflectionEl.textContent = state.defaultModalReflection;
@@ -1977,9 +2360,9 @@
     drawValleySummaryMap();
   }
 
-  function showEndOfDayModal() {
+  function showEndOfDayModal(renderOnly = false) {
     endModalTimer = null;
-    if (state.phase !== 'DONE' || endModalEl.classList.contains('visible')) return;
+    if (state.phase !== 'DONE' || (!renderOnly && endModalEl.classList.contains('visible'))) return;
     const maxGez = state.shots.reduce((m, s) => Math.max(m, s.gez), 0);
     const avgHarmony = Math.round(
       (state.shots.reduce((acc, s) => acc + s.harmony, 0) / Math.max(1, state.shots.length)) * 100
@@ -1989,36 +2372,36 @@
     ).toFixed(1);
 
     // Okçu Defterine Kaydet
-    defter.recordSession(maxGez, state.conqueredCount, state.bullCount);
+    if (!renderOnly) defter.recordSession(maxGez, state.conqueredCount, state.bullCount);
 
-    let rank = 'Talip';
-    if (state.conqueredCount >= 5 && state.bullCount >= 1) rank = 'Zirve Okçusu';
-    else if (state.conqueredCount >= 5) rank = 'Usta Okçu';
-    else if (state.conqueredCount >= 4 || (state.conqueredCount >= 3 && avgHarmony >= 78)) rank = 'Keskin Okçu';
-    else if (state.conqueredCount >= 2 || avgHarmony >= 68) rank = 'Okçu';
-    else if (state.conqueredCount >= 1) rank = 'Yolun Başında';
+    let rank = translate("Talip");
+    if (state.conqueredCount >= 5 && state.bullCount >= 1) rank = translate("Zirve Okçusu");
+    else if (state.conqueredCount >= 5) rank = translate("Usta Okçu");
+    else if (state.conqueredCount >= 4 || (state.conqueredCount >= 3 && avgHarmony >= 78)) rank = translate("Keskin Okçu");
+    else if (state.conqueredCount >= 2 || avgHarmony >= 68) rank = translate("Okçu");
+    else if (state.conqueredCount >= 1) rank = translate("Yolun Başında");
 
     endRankBadgeEl.textContent = rank;
-    const bullStr = state.bullCount > 0 ? ` • ★${state.bullCount} tam isabet` : '';
-    statStonesEl.textContent = `${state.conqueredCount} / ${STONES.length} taş${bullStr}`;
-    statMaxDistEl.textContent = `${maxGez} gez`;
-    statBreathSyncEl.textContent = `%${avgHarmony}`;
-    statCalmRhythmEl.textContent = `${avgPull} sn • Ahenk x${state.maxStreak}`;
+    const bullStr = state.bullCount > 0 ? translate(" • ★{0} tam isabet", [state.bullCount]) : '';
+    statStonesEl.textContent = translate("{0} / {1} taş{2}", [state.conqueredCount, STONES.length, bullStr]);
+    statMaxDistEl.textContent = translate("{0} gez", [maxGez]);
+    statBreathSyncEl.textContent = translate("%{0}", [avgHarmony]);
+    statCalmRhythmEl.textContent = translate("{0} sn • Ahenk x{1}", [avgPull, state.maxStreak]);
 
     const balancedCount = state.shots.filter(s => s.harmony >= 0.72).length;
-    defterLeftEl.textContent = `${getActiveMorning().fullName} • ${defter.data.sessions}. Gün • ${balancedCount}/${TOTAL_ARROWS} Dengeli Nefes`;
-    defterRightEl.textContent = `En İyi Atış: ${defter.data.bestGez} gez • Toplam ${defter.data.totalStones} Taş`;
+    defterLeftEl.textContent = translate("{0} • {1}. Gün • {2}/{3} Dengeli Nefes", [getActiveMorning().fullName, defter.data.sessions, balancedCount, TOTAL_ARROWS]);
+    defterRightEl.textContent = translate("En İyi Atış: {0} gez • Toplam {1} Taş", [defter.data.bestGez, defter.data.totalStones]);
     valleyMapCanvas.setAttribute(
       'aria-label',
-      `10 okun dağılımı: en uzak ${maxGez} gez, ${state.conqueredCount} taş vuruldu`
+      translate("10 okun dağılımı: en uzak {0} gez, {1} taş vuruldu", [maxGez, state.conqueredCount])
     );
 
     if (state.conqueredCount >= 4) {
-      state.defaultModalReflection = '“Nefesin yayla bir oldu; Uludağ vadisinde gün aydınlandı.”';
+      state.defaultModalReflection = translate("“Nefesin yayla bir oldu; Uludağ vadisinde gün aydınlandı.”");
     } else if (avgHarmony >= 70) {
-      state.defaultModalReflection = '“Her ok bir nefes; her nefes Bursa sabahında zihni berraklaştırır.”';
+      state.defaultModalReflection = translate("“Her ok bir nefes; her nefes Bursa sabahında zihni berraklaştırır.”");
     } else {
-      state.defaultModalReflection = REFLECTIONS[defter.data.sessions % REFLECTIONS.length];
+      state.defaultModalReflection = REFLECTIONS()[defter.data.sessions % REFLECTIONS().length];
     }
     state.selectedModalStoneIdx = null;
     state.selectedModalShotIdx = null;
@@ -2040,13 +2423,13 @@
       else if (pastConq) cls += ' past-conquered';
 
       chip.className = cls;
-      const shortName = st.name.replace(' Taşı', '');
+      const shortName = st.name.replace(translate(" Taşı"), '');
       const icon = st.bull ? '★ ' : (st.conquered ? '✓ ' : ((pastBull || pastConq) ? '· ' : ''));
       chip.textContent = `${icon}${shortName}`;
-      chip.setAttribute('aria-label', `${st.name} (${st.gez} gez)`);
+      chip.setAttribute('aria-label', translate("{0} ({1} gez)", [st.name, st.gez]));
       chip.setAttribute('aria-pressed', 'false');
       if (pastBull || pastConq) {
-        chip.title = 'Önceki günlerde vuruldu';
+        chip.title = translate("Önceki günlerde vuruldu");
       }
 
       chip.addEventListener('click', () => {
@@ -2092,6 +2475,8 @@
     state.phase = 'IDLE';
     state.dawnProgress = 0;
     state.targetDawn = 0;
+    state.cameraZoom = 1;
+    state.cameraZoomVel = 0;
     state.cameraX = 0;
     state.cameraVel = 0;
     state.targetCameraX = 0;
@@ -2114,8 +2499,8 @@
     pickNextWind();
     renderQuiverUI();
     const mName = getActiveMorning().fullName;
-    setGuideMain(`${mName} • Siftah Taşı'na nişan al`);
-    setGuideSub('Basılı tut: 4 sn nefes al • Açı: sürükle ya da ↑/↓');
+    setGuideMain(translate("{0} • Siftah Taşı'na nişan al", [mName]));
+    setGuideSub(translate("Basılı tut: 4 sn nefes al • Açı: sürükle ya da ↑/↓"));
   }
 
   restartBtn.addEventListener('click', resetSession);
@@ -2230,7 +2615,7 @@
   // --- GİRİŞ KONTROLLERİ VE SAĞLAMLIK (break-ui & visibilitychange) ---
   function onPointerDown(e) {
     lastInputWasKeyboard = false;
-    if (e.target.closest('button') || e.target.closest('.modal-card')) return;
+    if (e.target.closest('button, details') || e.target.closest('.modal-card')) return;
     if (e.button !== undefined && e.button !== 0) return; // Yalnızca sol tık veya dokunma
     if (state.phase === 'DONE' || state.phase === 'FLIGHT') return;
     // Nefes sürerken (ikinci parmak ya da klavyeyle başlamış çekiş) yeni basış çekişi baştan başlatmaz
@@ -2282,7 +2667,7 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       if (state.phase === 'INHALE') {
-        cancelInhale('Oturum duraklatıldı • Yay sakinlikle indirildi');
+        cancelInhale(translate("Oturum duraklatıldı • Yay sakinlikle indirildi"));
       }
       sound.suspend();
     } else {
@@ -2295,7 +2680,7 @@
 
   window.addEventListener('blur', () => {
     if (state.phase === 'INHALE') {
-      cancelInhale('Yay sakinlikle indirildi • Devam etmek için basılı tut');
+      cancelInhale(translate("Yay sakinlikle indirildi • Devam etmek için basılı tut"));
     }
   });
 
@@ -2323,8 +2708,7 @@
       }
       if ((e.code === 'Enter' || e.code === 'Space') && !e.repeat) {
         const activeEl = document.activeElement;
-        const isStoneChip = activeEl && activeEl.classList && activeEl.classList.contains('stone-seal-chip');
-        if (!isStoneChip && activeEl !== restartBtn) {
+        if (!(activeEl instanceof HTMLButtonElement)) {
           e.preventDefault();
           resetSession();
           return;
@@ -2391,7 +2775,7 @@
     if (e.code === 'Space' && !e.repeat) {
       if (state.phase === 'DONE') return;
       // Klavyeyle odaklanmış düğmede Boşluk düğmenin kendisini çalıştırır
-      if (e.target instanceof Element && e.target.closest('button')) return;
+      if (e.target instanceof Element && e.target.closest('button, details')) return;
       e.preventDefault();
       if (state.phase === 'IDLE' || state.phase === 'SETTLE') {
         startInhale(null);
@@ -2403,7 +2787,7 @@
       sound.playAimTick(state.targetAimDeg);
       if (state.phase !== 'INHALE') {
         const tStone = getActiveTargetStone();
-        setGuideMain(`Açı: ${Math.round(state.targetAimDeg)}° • Hedef: ${tStone.name} (${tStone.gez} gez)`);
+        setGuideMain(translate("Açı: {0}° • Hedef: {1} ({2} gez)", [Math.round(state.targetAimDeg), tStone.name, tStone.gez]));
       }
     } else if (e.code === 'ArrowDown' && (state.phase === 'INHALE' || state.phase === 'IDLE' || state.phase === 'SETTLE')) {
       e.preventDefault();
@@ -2412,7 +2796,7 @@
       sound.playAimTick(state.targetAimDeg);
       if (state.phase !== 'INHALE') {
         const tStone = getActiveTargetStone();
-        setGuideMain(`Açı: ${Math.round(state.targetAimDeg)}° • Hedef: ${tStone.name} (${tStone.gez} gez)`);
+        setGuideMain(translate("Açı: {0}° • Hedef: {1} ({2} gez)", [Math.round(state.targetAimDeg), tStone.name, tStone.gez]));
       }
     }
   });
@@ -2438,7 +2822,7 @@
       sound.playAimTick(state.targetAimDeg);
       if (state.phase !== 'INHALE') {
         const tStone = getActiveTargetStone();
-        setGuideMain(`Açı: ${Math.round(state.targetAimDeg)}° • Hedef: ${tStone.name} (${tStone.gez} gez)`);
+        setGuideMain(translate("Açı: {0}° • Hedef: {1} ({2} gez)", [Math.round(state.targetAimDeg), tStone.name, tStone.gez]));
       }
     }
   }, { passive: false });
@@ -2521,7 +2905,7 @@
   function drawGodRays(w, h, dawn) {
     const sunX = w * 0.75 - state.cameraX * 0.035;
     const sunY = lerp(h * 0.56, h * 0.255, dawn);
-    const rayAlpha = 0.055 + dawn * 0.085;
+    const rayAlpha = 0.025 + dawn * 0.045;
 
     ctx.save();
     for (let i = 0; i < 6; i++) {
@@ -2880,6 +3264,25 @@
       }
     }
 
+    // Bursa çınarı: alçak, geniş taç; sessiz bir şehir ipucu.
+    const planeX = w * 0.48 + p2;
+    const planeY = getBursaRidgeY(planeX) + 10;
+    ctx.save();
+    ctx.translate(planeX, planeY);
+    ctx.strokeStyle = mtn2;
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, 0); ctx.lineTo(-1, -23);
+    ctx.moveTo(-1, -14); ctx.lineTo(-16, -29);
+    ctx.moveTo(-1, -17); ctx.lineTo(18, -31);
+    ctx.stroke();
+    ctx.fillStyle = lerpColor('#102a30', '#24544c', dawn);
+    for (const [x, y, rx, ry] of PLANE_CROWN) {
+      ctx.beginPath(); ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+
     drawMistLayer(w, h * 0.625, 48, 0.17 + dawn * 0.08, 0.15, dawn);
 
     // 3. Katman: Yakın Çam/Servi Sırtı
@@ -3042,7 +3445,15 @@
     ctx.fillStyle = isTarget ? '#ffbe6b' : (st.conquered ? '#7ef0e6' : 'rgba(243, 245, 251, 0.80)');
     ctx.font = `${isTarget || st.conquered ? '700' : '600'} 11px -apple-system, BlinkMacSystemFont, sans-serif`;
     ctx.textAlign = 'center';
-    ctx.fillText(`${st.gez} gez`, sx, sy + 18);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(42,161,152,0.64)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy - sh + 12); ctx.lineTo(sx + 3, sy - sh + 16);
+    ctx.lineTo(sx, sy - sh + 20); ctx.lineTo(sx - 3, sy - sh + 16);
+    ctx.closePath(); ctx.stroke();
+    ctx.restore();
+    ctx.fillText(translate("{0} gez", [st.gez]), sx, sy + 18);
 
     ctx.fillStyle = isTarget ? '#ffd49e' : (st.conquered ? '#7ef0e6' : 'rgba(255, 190, 107, 0.72)');
     ctx.font = '10px -apple-system, BlinkMacSystemFont, sans-serif';
@@ -3058,7 +3469,7 @@
     const cy = ay - 47;
     const idealR = clamp(Math.min(state.width, state.height) * 0.115, 40, 60);
     // 5.2 saniyelik döngü: 0..4.0 sn basılı tutma (halka büyür), 4.0..4.5 sn altın parlama (bırak!), 4.5..5.2 sn dinlenme
-    const cycle = state.time % 5.2;
+    const cycle = prefersReducedMotion ? 4.0 : state.time % 5.2;
     const isReleaseMoment = cycle >= 3.85 && cycle <= 4.55;
     const prog = clamp(cycle / 4.0, 0, 1);
     const ghostR = 12 + prog * (idealR - 12);
@@ -3127,8 +3538,8 @@
     ctx.font = '600 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.textAlign = 'center';
     const coachTxt = isReleaseMoment
-      ? '4.0 sn Doldu • Bırak!'
-      : `Basılı Tut (${(prog * 4.0).toFixed(1)} / 4.0 sn)`;
+      ? translate("4.0 sn Doldu • Bırak!")
+      : translate("Basılı Tut ({0} / 4.0 sn)", [(prog * 4.0).toFixed(1)]);
     ctx.fillText(coachTxt, pillX + 6, pillY + 3.5);
     ctx.restore();
   }
@@ -3182,8 +3593,8 @@
         ctx.font = '600 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
         ctx.textAlign = 'left';
         const prevWind = state.lastShot.windDriftGez || 0;
-        const prevWindStr = Math.abs(prevWind) >= 4 ? ` • Rüzgâr ${prevWind > 0 ? '+' : ''}${prevWind}g` : '';
-        ctx.fillText(`Önceki: ${Math.round(state.lastShot.aimDeg)}° (${state.lastShot.gez}g${prevWindStr})`, nx2 + 5, ny2 + 3);
+        const prevWindStr = Math.abs(prevWind) >= 4 ? translate(" • Rüzgâr {0}{1}g", [prevWind > 0 ? '+' : '', prevWind]) : '';
+        ctx.fillText(translate("Önceki: {0}° ({1}g{2})", [Math.round(state.lastShot.aimDeg), state.lastShot.gez, prevWindStr]), nx2 + 5, ny2 + 3);
         ctx.restore();
       }
 
@@ -3291,13 +3702,13 @@
         const onTarget = !targetStone.blindWind && estDiff <= targetStone.tolerance;
 
         ctx.font = '600 12px -apple-system, BlinkMacSystemFont, sans-serif';
-        const prefix = targetStone.blindWind ? 'Saf ~' : '~';
+        const prefix = targetStone.blindWind ? translate("Saf ~") : '~';
         let blindWindTag = '';
         if (targetStone.blindWind) {
           const absW = Math.abs(state.wind);
-          if (absW > 0.52) blindWindTag = state.wind >= 0 ? ' • →→ Poyraz' : ' • ←← Lodos';
-          else if (absW > 0.14) blindWindTag = state.wind >= 0 ? ' • → Poyraz' : ' • ← Lodos';
-          else blindWindTag = ' • Sakin';
+          if (absW > 0.52) blindWindTag = state.wind >= 0 ? translate(" • →→ Poyraz") : translate(" • ←← Lodos");
+          else if (absW > 0.14) blindWindTag = state.wind >= 0 ? translate(" • → Poyraz") : translate(" • ← Lodos");
+          else blindWindTag = translate(" • Sakin");
         }
         const labelStr = `${Math.round(effectiveAim)}° • ${prefix}${shownGez}/${targetStone.gez}g${blindWindTag}${onTarget ? ' ◎' : ''}`;
         const pillW = Math.max(156, Math.ceil(ctx.measureText(labelStr).width) + 24);
@@ -3337,7 +3748,7 @@
         const noteAlpha = clamp(1 - Math.max(0, flightProg - 0.45) * 1.8, 0, 0.92);
         if (noteAlpha > 0.04) {
           const hPct = Math.round(arr.harmony * 100);
-          const noteStr = `${arr.isAhenk ? '★ ' : ''}${arr.pullSec.toFixed(1)} sn • %${hPct} uyum`;
+          const noteStr = translate("{0}{1} sn • %{2} uyum", [arr.isAhenk ? '★ ' : '', arr.pullSec.toFixed(1), hPct]);
           ctx.save();
           ctx.globalAlpha = noteAlpha;
           ctx.font = '600 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
@@ -3393,8 +3804,8 @@
     ctx.moveTo(ax - 6, ay - 50 - breathLift);
     ctx.lineTo(ax + 6, ay - 50 - breathLift);
     ctx.lineTo(ax + 8, ay - 24);
-    ctx.quadraticCurveTo(ax + 9 + coatSway * 0.4, ay - 14, ax + 10 + coatSway, ay - 8);
-    ctx.lineTo(ax - 9 + coatSway * 0.7, ay - 8);
+    ctx.quadraticCurveTo(ax + 9 + coatSway * 0.4, ay - 14, ax + 8 + coatSway * 0.2, ay - 20);
+    ctx.lineTo(ax - 7 + coatSway * 0.2, ay - 20);
     ctx.quadraticCurveTo(ax - 8, ay - 20, ax - 6, ay - 50 - breathLift);
     ctx.closePath();
     ctx.fill();
@@ -3446,13 +3857,6 @@
     ctx.beginPath();
     ctx.arc(0, -2, 6.2, 0, Math.PI * 2);
     ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(-6.2, -3);
-    ctx.quadraticCurveTo(-5, -11, -1, -12);
-    ctx.quadraticCurveTo(5, -10, 6, -3);
-    ctx.closePath();
-    ctx.fill();
-
     ctx.restore();
 
     ctx.strokeStyle = 'rgba(244, 123, 62, 0.72)';
@@ -3779,7 +4183,7 @@
       ctx.fillStyle = 'rgba(255, 212, 158, 0.72)';
       ctx.font = '600 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(`En iyi atışın (shownBestGez}g)`, bx, nearAnyStone ? (by - 38) : (by + 16));
+      ctx.fillText(translate("En iyi atışın ({0}g)", [shownBestGez]), bx, nearAnyStone ? (by - 38) : (by + 16));
       ctx.restore();
     }
 
@@ -3894,6 +4298,12 @@
     );
     ctx.closePath();
     ctx.fill();
+
+    ctx.strokeStyle = 'rgba(255,212,158,0.45)';
+    ctx.lineWidth = 0.7;
+    ctx.beginPath(); ctx.moveTo(flagX,flagY-44);
+    ctx.quadraticCurveTo(flagX+flagDir*flagLen*0.5,flagY-43+wave1,flagX+flagDir*(flagLen-3),flagY-40+droop);
+    ctx.stroke();
 
     // Bayrak Direği Altında Diegetic Rüzgâr Sapma Etiketi (Adım 27)
     const activeTarget = getActiveTargetStone();
@@ -4088,7 +4498,9 @@
   let lastFrameTime = performance.now();
 
   function tick(now) {
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+    const frameInterval = Math.min(0.2, Math.max(0.001, (now - lastFrameTime) / 1000));
+    const dt = Math.min(0.05, frameInterval);
+    state.frameInterval = lerp(state.frameInterval, frameInterval, Math.min(1, dt * 3));
     lastFrameTime = now;
     state.time += dt;
     state.stringVibTime += dt;
@@ -4146,7 +4558,7 @@
 
       // Uzun basılı tutma unutulursa (>10 sn) ok harcamadan yayı sakinlikle indir (Sağlamlık / Madde 7)
       if (state.inhaleDuration >= MAX_HOLD_AUTO_CANCEL_SEC) {
-        cancelInhale('Kol dinlendirildi • Yay ok harcanmadan gevşetildi');
+        cancelInhale(translate("Kol dinlendirildi • Yay ok harcanmadan gevşetildi"));
       } else {
         sound.updateBowDraw(state.inhaleDuration, bWin);
 
@@ -4187,18 +4599,18 @@
 
         const s = state.inhaleDuration.toFixed(1);
         if (state.inhaleDuration > 4.35) {
-          setGuideMain(`Kol yoruluyor, yay titriyor! (${s} sn) • Hemen bırak`);
-          setGuideSub(`4.0 sn'lik altın pencere aşıldı • İptal için Esc veya sağ tık`);
+          setGuideMain(translate("Kol yoruluyor, yay titriyor! ({0} sn) • Hemen bırak", [s]));
+          setGuideSub(translate("4.0 sn'lik altın pencere aşıldı • İptal için Esc veya sağ tık"));
         } else if (diff <= bWin) {
-          setGuideMain(`★ Tam kıvamında! (${s} / 4.0 sn) • ${Math.round(effectiveAim)}° açı`);
+          setGuideMain(translate("★ Tam kıvamında! ({0} / 4.0 sn) • {1}° açı", [s, Math.round(effectiveAim)]));
           setGuideSub(tStone.blindWind
-            ? `Rüzgârsız mesafe ~${state.pureGez} gez • Rüzgâr etkisini (${state.liveWindDriftGez >= 0 ? '+' : ''}${state.liveWindDriftGez}g) hesaba kattıysan bırak!`
-            : `◎ ${tStone.name} (${tStone.gez} gez • ±${tStone.tolerance} gez) hizasında! Şimdi bırak`);
+            ? translate("Rüzgârsız mesafe ~{0} gez • Rüzgâr etkisini ({1}{2}g) hesaba kattıysan bırak!", [state.pureGez, state.liveWindDriftGez >= 0 ? '+' : '', state.liveWindDriftGez])
+            : translate("◎ {0} ({1} gez • ±{2} gez) hizasında! Şimdi bırak", [tStone.name, tStone.gez, tStone.tolerance]));
         } else {
-          setGuideMain(`Nefes alınıyor... (${s} / 4.0 sn) • ${Math.round(effectiveAim)}° açı`);
+          setGuideMain(translate("Nefes alınıyor... ({0} / 4.0 sn) • {1}° açı", [s, Math.round(effectiveAim)]));
           setGuideSub(tStone.blindWind
-            ? `${tStone.tier} (±${tStone.tolerance} gez) • Rüzgârsız ~${state.pureGez} gez (Rüzgârı sağ üstten oku)`
-            : `Hedef: ${tStone.name} (${tStone.gez} gez • ±${tStone.tolerance} gez) • Dikey sürükle veya ↑/↓ ile açı ver`);
+            ? translate("{0} (±{1} gez) • Rüzgârsız ~{2} gez (Rüzgârı sağ üstten oku)", [tStone.tier, tStone.tolerance, state.pureGez])
+            : translate("Hedef: {0} ({1} gez • ±{2} gez) • Dikey sürükle veya ↑/↓ ile açı ver", [tStone.name, tStone.gez, tStone.tolerance]));
         }
       }
     } else if (state.phase === 'FLIGHT' && state.activeArrow) {
@@ -4249,7 +4661,7 @@
       state.targetCameraX = Math.max(0, arr.x - state.width * 0.38);
 
       const rem = Math.max(0, arr.flightDuration - arr.elapsed).toFixed(1);
-      setGuideMain(`Nefes veriliyor... (${rem} sn) • ${worldXToGez(arr.x)} gez`);
+      setGuideMain(translate("Nefes veriliyor... ({0} sn) • {1} gez", [rem, worldXToGez(arr.x)]));
 
       if (t >= 1) {
         const finishedArrow = state.activeArrow;
@@ -4264,11 +4676,28 @@
       }
     }
 
+    // Çekişte mekânsal geri bildirim: okçu etrafında en çok %6 yaklaş.
+    // Aynı fizik döngüsü; ayrı rAF, DOM ölçümü ve filtre yok.
+    const zoomTarget = state.phase === 'INHALE' && state.frameInterval <= 1 / 40 ? 1 + 0.06 * clamp(state.inhaleDuration / IDEAL_INHALE, 0, 1) : 1;
+    if (prefersReducedMotion) {
+      state.cameraX = state.targetCameraX = state.cameraVel = 0;
+      state.cameraZoom = 1;
+      state.cameraZoomVel = 0;
+    } else {
+      [state.cameraZoom, state.cameraZoomVel] = stepSpring(state.cameraZoom, state.cameraZoomVel, zoomTarget, 38, 11, dt);
+    }
     const isReturning = state.targetCameraX === 0 && state.phase !== 'FLIGHT';
     const camStiff = isReturning ? 15.0 : 25.0;
     const camDamp = isReturning ? 7.6 : 9.8;
     [state.cameraX, state.cameraVel] = stepSpring(state.cameraX, state.cameraVel, state.targetCameraX, camStiff, camDamp, dt);
 
+    // Yakınlaşma compositing katmanında: tuvaldeki gradyan/geometri ölçeklenerek yeniden çizilmez.
+    if (zoomTarget === 1 && Math.abs(state.cameraZoom - 1) < 0.0001 && Math.abs(state.cameraZoomVel) < 0.0001) {
+      state.cameraZoom = 1;
+      state.cameraZoomVel = 0;
+    }
+    const sceneTransform = state.cameraZoom === 1 ? 'none' : `scale(${state.cameraZoom.toFixed(5)})`;
+    if (canvas.style.transform !== sceneTransform) canvas.style.transform = sceneTransform;
     drawSky(state.width, state.height, state.dawnProgress);
     drawUludagAndBursa(state.width, state.height, state.dawnProgress);
     drawValleyAndForeground(state.width, state.height, state.dawnProgress);
@@ -4276,6 +4705,40 @@
     requestAnimationFrame(tick);
   }
 
+  document.querySelector('#traditionNote summary').addEventListener('click', (e) => {
+    if (e.detail > 0) e.currentTarget.blur();
+  });
+
+  function changeLanguage(e) {
+    e.stopPropagation();
+    if (e.detail > 0) e.currentTarget.blur();
+    language = language === 'tr' ? 'en' : 'tr';
+    try { localStorage.setItem(LANGUAGE_KEY, language); } catch (e) {}
+    localizeDocument();
+    sound.updateUI();
+    renderQuiverUI();
+    state.lastWindLabelCache = '';
+    updateWindUI();
+    if (endModalEl.classList.contains('visible')) showEndOfDayModal(true);
+    else if (state.phase === 'FLIGHT' && state.activeArrow) setGuideSub(translate('Ok {0}° açıyla Uludağ vadisinde süzülüyor', [Math.round(state.activeArrow.aimDeg)]));
+    else if (state.phase !== 'INHALE') {
+      const st = getActiveTargetStone();
+      setGuideMain(translate('Hedef: {0} ({1} gez)', [st.name, st.gez]));
+      setGuideSub(translate('4 sn\'de bırak • Açı: sürükle ya da ↑/↓'));
+    }
+    // localizeDocument metni güncelledi; değişiklik önbelleği de aynı dilde başlar.
+    guideMainCache = guideMainEl.textContent;
+    guideSubCache = guideSubEl.textContent;
+    srStatusEl.textContent = '';
+  }
+  for (const id of ['languageToggleBtn', 'endLanguageToggleBtn']) {
+    document.getElementById(id).addEventListener('click', changeLanguage);
+  }
+
+  localizeDocument();
+  sound.updateUI();
+  guideMainCache = guideMainEl.textContent;
+  guideSubCache = guideSubEl.textContent;
   defter.load();
   state.morningIdx = defter.data.lastMorningIdx % MORNING_MODES.length;
   state.sessionStartBestGez = defter.data.bestGez;

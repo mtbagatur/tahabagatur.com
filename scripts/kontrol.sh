@@ -15,7 +15,7 @@ for p in $pages; do
     [ "$code" = "404" ] || echo "YUKSEK | $p | bilinmeyen yol $code dönüyor (404 olmalı)"; continue
   fi
   [ "$code" = "200" ] || { echo "YUKSEK | $p | HTTP $code"; continue; }
-  for tag in '<title>' 'name="description"' 'property="og:title"' 'property="og:image"' 'rel="canonical"' 'name="viewport"' '<html lang='; do
+  for tag in '<title' 'name="description"' 'property="og:title"' 'property="og:image"' 'rel="canonical"' 'name="viewport"' '<html lang='; do
     grep -qi -- "$tag" "$f" || echo "ORTA | $p | eksik: $tag"
   done
   size=$(wc -c < "$f"); [ "$size" -gt 300000 ] && echo "ORTA | $p | sayfa ${size} bayt"
