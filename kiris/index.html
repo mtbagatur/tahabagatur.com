@@ -235,6 +235,15 @@
   .streak-badge.visible {
     display: inline-block;
   }
+  /* Ahenk rozeti: nadir bir an, 160 ms girişle belirir; hareket azaltılınca yalnız opaklık. */
+  @media (prefers-reduced-motion: no-preference) {
+    .streak-badge.visible { animation: ahenk-giris 160ms var(--ease-out) both; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .streak-badge.visible { animation: ahenk-belir 160ms linear both; }
+  }
+  @keyframes ahenk-giris { from { opacity: 0; transform: translateY(3px) scale(0.96); } }
+  @keyframes ahenk-belir { from { opacity: 0; } }
 
   .svg-icon {
     width: 15px;
@@ -909,8 +918,8 @@
 
 <div class="hud-bottom">
   <div class="guide-card" id="guideCard">
-    <div class="guide-main" id="guideMain">Basılı tut: Nefes al ve Siftah Taşı'na (360 gez • ±38 gez) nişan al</div>
-    <div class="guide-sub" id="guideSub">Dikey sürükle veya ↑/↓: kepaze açısı • 4.0 sn'de bırak (fazla tutarsan kol titrer)</div>
+    <div class="guide-main" id="guideMain">Basılı tut: Nefes al ve Siftah Taşı'na nişan al</div>
+    <div class="guide-sub" id="guideSub">4 sn'de bırak • Açı: sürükle ya da ↑/↓</div>
   </div>
 </div>
 
@@ -963,6 +972,6 @@
   </div>
 </div>
 
-<script src="/kiris/kiris.js?v=20261207b" defer></script>
+<script src="/kiris/kiris.js?v=20261208a" defer></script>
 </body>
 </html>

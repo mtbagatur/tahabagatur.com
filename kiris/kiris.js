@@ -1207,7 +1207,7 @@
       targetTierTagEl.textContent = 'Tam isabet için at';
     } else {
       targetStoneTextEl.textContent = `Hedef: ${targetStone.name} (${targetStone.gez} gez)`;
-      targetTierTagEl.textContent = `±${targetStone.tolerance} gez${targetStone.blindWind ? ' • Saf Terazi' : ''}`;
+      targetTierTagEl.textContent = `±${targetStone.tolerance} gez${targetStone.blindWind ? ' • ipucusuz' : ''}`;
     }
     conqueredBadgeEl.textContent = `${state.conqueredCount} / ${STONES.length} Taş`;
 
@@ -1392,7 +1392,7 @@
     state.phase = 'FLIGHT';
     renderQuiverUI();
     setGuideMain('Nefes veriliyor... (4.0 sn)');
-    setGuideSub(`Ok ${Math.round(effectiveAimDeg)}° kepaze açısıyla Uludağ vadisinde süzülüyor`);
+    setGuideSub(`Ok ${Math.round(effectiveAimDeg)}° açıyla Uludağ vadisinde süzülüyor`);
   }
 
   function completeShot(arrow) {
@@ -1550,14 +1550,14 @@
         const wDir = arrow.windDriftGez > 0 ? `+${arrow.windDriftGez} gez ileri itti` : `${arrow.windDriftGez} gez kısalttı`;
         advice = `Rüzgâr oku ${wDir}; açıyı buna göre ${delta < 0 ? 'yükselt' : 'düşür'}`;
       } else if (delta < -12) {
-        advice = `${targetStone.name} (±${targetStone.tolerance} gez) için kepaze açısını yükselt`;
+        advice = `${targetStone.name} (±${targetStone.tolerance} gez) için açıyı yükselt`;
       } else if (delta > 12) {
-        advice = `${targetStone.name} (±${targetStone.tolerance} gez) için kepaze açısını düşür`;
+        advice = `${targetStone.name} (±${targetStone.tolerance} gez) için açıyı düşür`;
       } else {
         advice = `Taş sınırına çok yaklaştın (±${targetStone.tolerance} gez gerekiyor)`;
       }
       const driftInfo = (targetStone.blindWind || Math.abs(arrow.windDriftGez || 0) >= 8)
-        ? `Saf ${state.lastShot.pureGez}g ${arrow.windDriftGez >= 0 ? '+' : ''}${arrow.windDriftGez}g rüzgâr • `
+        ? `${state.lastShot.pureGez}g ${arrow.windDriftGez >= 0 ? '+' : ''}${arrow.windDriftGez}g rüzgâr • `
         : '';
       setGuideMain(`${arrow.gez} gez • Hedefe ${absDelta} gez ${delta < 0 ? 'kısa' : 'uzun'} (Kabul: ±${targetStone.tolerance} gez)`);
       setGuideSub(`${driftInfo}${advice}`);
@@ -1897,7 +1897,7 @@
     const wDrift = s.windDriftGez || 0;
     const wStr = Math.abs(wDrift) >= 4 ? ` • Rüzgâr ${wDrift > 0 ? '+' : ''}${wDrift}g` : '';
     const hitStr = s.bull ? ` • ★ ${s.conquered || s.nearStone}` : (s.conquered ? ` • ✓ ${s.conquered}` : '');
-    return `“${idx + 1}. Ok: ${Math.round(s.aimDeg)}° kepaze • ${s.pullSec.toFixed(1)} sn nefes (%${hPct} uyum) • ${s.gez} gez${wStr}${hitStr}.”`;
+    return `“${idx + 1}. Ok: ${Math.round(s.aimDeg)}° açı • ${s.pullSec.toFixed(1)} sn nefes (%${hPct} uyum) • ${s.gez} gez${wStr}${hitStr}.”`;
   }
 
   function updateModalReflectionText() {
@@ -2114,8 +2114,8 @@
     pickNextWind();
     renderQuiverUI();
     const mName = getActiveMorning().fullName;
-    setGuideMain(`${mName} • Siftah Taşı'na (360 gez • ±38 gez) nişan al`);
-    setGuideSub('Basılı tut: 4.0 sn sakin nefes al • Dikey sürükle veya ↑/↓: kepaze açısı');
+    setGuideMain(`${mName} • Siftah Taşı'na nişan al`);
+    setGuideSub('Basılı tut: 4 sn nefes al • Açı: sürükle ya da ↑/↓');
   }
 
   restartBtn.addEventListener('click', resetSession);
@@ -2403,7 +2403,7 @@
       sound.playAimTick(state.targetAimDeg);
       if (state.phase !== 'INHALE') {
         const tStone = getActiveTargetStone();
-        setGuideMain(`Kepaze açısı: ${Math.round(state.targetAimDeg)}° • Hedef: ${tStone.name} (${tStone.gez} gez)`);
+        setGuideMain(`Açı: ${Math.round(state.targetAimDeg)}° • Hedef: ${tStone.name} (${tStone.gez} gez)`);
       }
     } else if (e.code === 'ArrowDown' && (state.phase === 'INHALE' || state.phase === 'IDLE' || state.phase === 'SETTLE')) {
       e.preventDefault();
@@ -2412,7 +2412,7 @@
       sound.playAimTick(state.targetAimDeg);
       if (state.phase !== 'INHALE') {
         const tStone = getActiveTargetStone();
-        setGuideMain(`Kepaze açısı: ${Math.round(state.targetAimDeg)}° • Hedef: ${tStone.name} (${tStone.gez} gez)`);
+        setGuideMain(`Açı: ${Math.round(state.targetAimDeg)}° • Hedef: ${tStone.name} (${tStone.gez} gez)`);
       }
     }
   });
@@ -2438,7 +2438,7 @@
       sound.playAimTick(state.targetAimDeg);
       if (state.phase !== 'INHALE') {
         const tStone = getActiveTargetStone();
-        setGuideMain(`Kepaze açısı: ${Math.round(state.targetAimDeg)}° • Hedef: ${tStone.name} (${tStone.gez} gez)`);
+        setGuideMain(`Açı: ${Math.round(state.targetAimDeg)}° • Hedef: ${tStone.name} (${tStone.gez} gez)`);
       }
     }
   }, { passive: false });
@@ -4197,7 +4197,7 @@
         } else {
           setGuideMain(`Nefes alınıyor... (${s} / 4.0 sn) • ${Math.round(effectiveAim)}° açı`);
           setGuideSub(tStone.blindWind
-            ? `${tStone.tier} (±${tStone.tolerance} gez) • Saf ~${state.pureGez} gez (Rüzgârı sağ üstten oku)`
+            ? `${tStone.tier} (±${tStone.tolerance} gez) • Rüzgârsız ~${state.pureGez} gez (Rüzgârı sağ üstten oku)`
             : `Hedef: ${tStone.name} (${tStone.gez} gez • ±${tStone.tolerance} gez) • Dikey sürükle veya ↑/↓ ile açı ver`);
         }
       }

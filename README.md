@@ -7,6 +7,7 @@ Plain static HTML and CSS with no build step, no third-party scripts and no cook
 ## Layout
 
 - `index.html`, `tr/index.html`: home pages (EN / TR)
+- `assets/vakit.js`: the time in Bursa on the home pages' day ruler (first-party, no network, no storage); without it the ruler still shows the 05:30 mark
 - `work/*.html`, `tr/work/*.html`: case studies (`/work/<slug>`)
 - `notes/index.html`, `tr/notes/index.html`: notes index (`/notes/`)
 - `notes/*.html`, `tr/notes/*.html`: write-ups from real work
