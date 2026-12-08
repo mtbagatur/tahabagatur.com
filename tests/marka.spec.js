@@ -131,17 +131,27 @@ for (const look of ['light', 'dark']) {
   });
 }
 
-test('the notes end with the 12px B stamp', async ({ page }) => {
+test('the B stamp sits in the note meta line, not at the note end', async ({ page }) => {
   const odd = [];
   for (const p of STAMPED) {
     await page.goto(p);
-    const stamp = page.locator('.damga-son svg.damga');
-    if (await stamp.count() !== 1) { odd.push(`${p}: no stamp`); continue; }
+    if (await page.locator('.damga-son').count() !== 0) odd.push(`${p}: note-end stamp still there`);
+    const stamp = page.locator('p.meta > svg.damga-meta');
+    if (await stamp.count() !== 1) { odd.push(`${p}: no stamp in the meta line`); continue; }
     const box = await stamp.boundingBox();
-    if (Math.round(box.width) !== 12 || Math.round(box.height) !== 12) odd.push(`${p}: ${box.width}x${box.height}`);
+    if (Math.round(box.width) !== 11 || Math.round(box.height) !== 11) odd.push(`${p}: ${box.width}x${box.height}`);
     if (await stamp.getAttribute('aria-hidden') !== 'true') odd.push(`${p}: not hidden from assistive technology`);
   }
   expect(odd).toEqual([]);
+});
+
+test('the 404 page carries the large B stamp', async ({ page }) => {
+  await page.goto('/404');
+  const stamp = page.locator('main.not-found > svg.damga-404');
+  await expect(stamp).toHaveCount(1);
+  const box = await stamp.boundingBox();
+  expect(Math.round(box.width)).toBe(56);
+  expect(await stamp.getAttribute('aria-hidden')).toBe('true');
 });
 
 test('the share cards of the inner pages are drawn on the W3 night ground', async ({ page, request }) => {
