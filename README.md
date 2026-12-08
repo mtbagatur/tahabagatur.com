@@ -2,7 +2,7 @@
 
 Source of [tahabagatur.com](https://tahabagatur.com), the personal site of Taha Bagatur (DevOps & MLOps engineer).
 
-Plain static HTML and CSS with no build step, no third-party scripts and no cookies. Two small first-party scripts ship: `assets/tema.js` (the day/night toggle; it keeps the choice in `localStorage`) and `kiris/kiris.js` (the Kiriş game). Every other page works with JavaScript turned off and then follows the system colour scheme. Default language is English (`/`), with a full Turkish mirror under `/tr/`. Served by Cloudflare Pages.
+Plain static HTML and CSS with no build step and no cookies. Three small first-party scripts ship: `assets/tema.js` (the day/night toggle; it keeps the choice in `localStorage`), `assets/vakit.js` (the Bursa time on the home pages' day ruler) and `kiris/kiris.js` (the Kiriş game). The only third-party script is Cloudflare Web Analytics' cookieless beacon, which Cloudflare adds when it serves the pages (see below). Every other page works with JavaScript turned off and then follows the system colour scheme. Default language is English (`/`), with a full Turkish mirror under `/tr/`. Served by Cloudflare Pages.
 
 ## Layout
 
@@ -41,6 +41,6 @@ Each `kontrol.sh` finding is one line: `SEVERITY | page | issue`.
 
 The real connection is a separate step: open-ops-lab should export only explicitly public, aggregated fields to this JSON schema, with timestamps and alarm text reviewed for sensitive identifiers before publication. The generator must run after export and before deployment. No endpoint, credential, or live data connection is configured in this repository.
 
-Cloudflare Web Analytics has a commented insertion marker in each public HTML page. Add Cloudflare's provided snippet to all public HTML pages only after its token is supplied; no token or active analytics script is present now. CSP allowances follow [Cloudflare’s Web Analytics instructions](https://developers.cloudflare.com/web-analytics/faq/).
+Cloudflare Web Analytics has a commented insertion marker in each public HTML page. Analytics is on at the edge instead: Cloudflare adds its cookieless beacon (`static.cloudflareinsights.com`) to the pages it serves, so the repository holds no snippet and no token. The marker stays for a manual setup. CSP allowances follow [Cloudflare’s Web Analytics instructions](https://developers.cloudflare.com/web-analytics/faq/).
 
 Talks: the ICAIS'24 abstract-book publisher page is linked. A safe public ICOLES proceedings link has not been verified: `[TEYİT]` remains on those two cards, and the downloadable PDF was intentionally not linked because it contains third-party contact details.
