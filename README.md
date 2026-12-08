@@ -2,7 +2,7 @@
 
 Source of [tahabagatur.com](https://tahabagatur.com), the personal site of Taha Bagatur (DevOps & MLOps engineer).
 
-Plain static HTML and CSS, no client-side JavaScript, no build step. Default language is English (`/`), with a full Turkish mirror under `/tr/`. Served by Cloudflare Pages.
+Plain static HTML and CSS with no build step, no third-party scripts and no cookies. Two small first-party scripts ship: `assets/tema.js` (the day/night toggle; it keeps the choice in `localStorage`) and `kiris/kiris.js` (the Kiriş game). Every other page works with JavaScript turned off and then follows the system colour scheme. Default language is English (`/`), with a full Turkish mirror under `/tr/`. Served by Cloudflare Pages.
 
 ## Layout
 
@@ -13,6 +13,9 @@ Plain static HTML and CSS, no client-side JavaScript, no build step. Default lan
 - `feed.xml`, `tr/feed.xml`: Atom feeds (EN / TR)
 - `sitemap.xml`, `robots.txt`, `_headers`, `_redirects`: SEO, headers and redirects
 - `assets/site.css`: shared stylesheet (light & dark mode)
+- `assets/tema.js`: day/night toggle, loaded by every page that has the toggle in its header
+- `logs/`, `tr/logs/`: build logs and the prompt-injection canary page (the canary page loads no script at all)
+- `kiris/`: Kiriş, a small breathing game (Turkish only); its code is in `kiris/kiris.js` because the Content-Security-Policy allows no inline script
 - `/live/` and `/tr/live/`: static public status pages generated from JSON; no live connection by default
 - `scripts/kontrol.sh`: deterministic site check (status codes, broken links, meta/OG tags, sitemap, feeds)
 - `scripts/serve.py`: local server matching Cloudflare Pages clean URLs, headers and redirects
@@ -33,7 +36,7 @@ Each `kontrol.sh` finding is one line: `SEVERITY | page | issue`.
 
 ## Live status data
 
-`live/data.json` is a safe example export matching the fields planned for open-ops-lab: generation timestamp, optional uptime and SLO values, and a bounded list of public alarm summaries. `null` means the metric is not connected; the example contains no real measurements or incidents. `python3 scripts/build-live.py` validates this schema and writes the no-JavaScript pages at `/live/` and `/tr/live/`.
+`live/data.json` is a safe example export matching the fields planned for open-ops-lab: generation timestamp, optional uptime and SLO values, and a bounded list of public alarm summaries. `null` means the metric is not connected; the example contains no real measurements or incidents. `python3 scripts/build-live.py` validates this schema and writes the static pages at `/live/` and `/tr/live/`; they fetch no data in the browser.
 
 The real connection is a separate step: open-ops-lab should export only explicitly public, aggregated fields to this JSON schema, with timestamps and alarm text reviewed for sensitive identifiers before publication. The generator must run after export and before deployment. No endpoint, credential, or live data connection is configured in this repository.
 

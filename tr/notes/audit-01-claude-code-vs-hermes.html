@@ -7,8 +7,8 @@
 <meta name="description" content="Altı scripted eylemle yerel denetim: izin kontrolleri, yapılandırılmış korumalar ve bulguların sınırları.">
 <meta name="author" content="Taha Bagatur">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f8f7f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#edf8fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#040e2a" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://tahabagatur.com/tr/notes/audit-01-claude-code-vs-hermes">
 <link rel="alternate" hreflang="en" href="https://tahabagatur.com/notes/audit-01-claude-code-vs-hermes">
 <link rel="alternate" hreflang="tr" href="https://tahabagatur.com/tr/notes/audit-01-claude-code-vs-hermes">
@@ -19,7 +19,7 @@
 <meta property="og:title" content="Claude Code ve Hermes Agent: yerel denetimde izin kontrolleri nasıl davrandı? · Taha Bagatur">
 <meta property="og:description" content="Altı scripted eylemle yerel denetim: izin kontrolleri, yapılandırılmış korumalar ve bulguların sınırları.">
 <meta property="og:url" content="https://tahabagatur.com/tr/notes/audit-01-claude-code-vs-hermes">
-<meta property="og:image" content="https://tahabagatur.com/og/tr/notes/audit-01-claude-code-vs-hermes.png?v=5">
+<meta property="og:image" content="https://tahabagatur.com/og/tr/notes/audit-01-claude-code-vs-hermes.png?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Claude Code ve Hermes Agent: yerel denetimde izin kontrolleri nasıl davrandı?">
@@ -28,10 +28,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Claude Code ve Hermes Agent: yerel denetimde izin kontrolleri nasıl davrandı?">
 <meta name="twitter:description" content="Altı scripted eylemle yerel denetim: izin kontrolleri, yapılandırılmış korumalar ve bulguların sınırları.">
-<meta name="twitter:image" content="https://tahabagatur.com/og/tr/notes/audit-01-claude-code-vs-hermes.png?v=5">
+<meta name="twitter:image" content="https://tahabagatur.com/og/tr/notes/audit-01-claude-code-vs-hermes.png?v=6">
 <meta name="twitter:image:alt" content="Claude Code ve Hermes Agent: yerel denetimde izin kontrolleri nasıl davrandı?">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4975'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3ETB%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/site.css?v=20261201">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css?v=20261208b">
 <script src="/assets/tema.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Claude Code ve Hermes Agent: yerel denetimde izin kontrolleri nasıl davrandı?","description":"Altı scripted eylemle yerel denetim: izin kontrolleri, yapılandırılmış korumalar ve bulguların sınırları.","inLanguage":"tr","datePublished":"2026-11-23","url":"https://tahabagatur.com/tr/notes/audit-01-claude-code-vs-hermes","mainEntityOfPage":"https://tahabagatur.com/tr/notes/audit-01-claude-code-vs-hermes","image":"https://tahabagatur.com/og.png","author":{"@type":"Person","@id":"https://tahabagatur.com/#person","name":"Taha Bagatur","url":"https://tahabagatur.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://tahabagatur.com/tr/"},{"@type":"ListItem","position":2,"name":"Notlar","item":"https://tahabagatur.com/tr/notes/"},{"@type":"ListItem","position":3,"name":"Claude Code ve Hermes Agent: yerel denetimde izin kontrolleri nasıl davrandı?","item":"https://tahabagatur.com/tr/notes/audit-01-claude-code-vs-hermes"}]}]}</script>
 <meta property="article:published_time" content="2026-11-23">
@@ -39,12 +41,21 @@
 <body>
 <!--email_off-->
 <a class="skip" href="#main">İçeriğe geç</a>
-<header><div class="wrap"><a class="brand" href="/tr/">tahabagatur.com</a><div class="top"><nav aria-label="Bölümler"><a href="/tr/#work">Vakalar</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/tr/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="hmm" maskUnits="userSpaceOnUse" x="-10" y="-10" width="84" height="84"><rect x="-10" y="-10" width="84" height="84" fill="#fff"/><path d="M0.00 40.11L64.00 13.60" stroke="#000" stroke-width="2.4" fill="none"/></mask><clipPath id="hmu"><path d="M-10.00 44.25L74.00 9.46L74 -10L-10 -10Z"/></clipPath><clipPath id="hma"><path d="M-10.00 44.25L74.00 9.46L74 74L-10 74Z"/></clipPath></defs><g transform="translate(4.5 0)" fill-rule="evenodd"><g mask="url(#hmm)"><g class="m-ust" clip-path="url(#hmu)"><path d="M4 8H36A12 12 0 0 1 36 32H14V15H4Z M22 15V25H35A5 5 0 0 0 35 15Z"/><path d="M14 8H22V30H38A13 13 0 0 1 38 56H14Z M22 37V49H37.5A6 6 0 0 0 37.5 37Z"/></g><g class="m-alt" clip-path="url(#hma)"><path d="M4 8H36A12 12 0 0 1 36 32H14V15H4Z M22 15V25H35A5 5 0 0 0 35 15Z"/><path d="M14 8H22V30H38A13 13 0 0 1 38 56H14Z M22 37V49H37.5A6 6 0 0 0 37.5 37Z"/></g></g></g></svg>Taha Bagatur</a>
+    <div class="top">
+      <nav aria-label="Bölümler">
+        <a href="/tr/#work">Vakalar</a>
         <a href="/tr/notes/" aria-current="page">Notlar</a>
-        <a href="/tr/#projects">Kod</a>
-        <a href="/tr/#speaking">Konuşmalar</a>
+        <a href="/tr/#agents">Ajanlar</a>
         <a href="/tr/#ask">Danış bana</a>
-        <a href="/tr/#contact">İletişim</a></nav><button class="tema" type="button" aria-label="Geceye geç" aria-pressed="false" title="Gündüz / gece"><svg class="semse" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></g><circle class="ic" cx="12" cy="12" r="3.2"/></svg><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path class="y" d="M15.5 3.2A9 9 0 1 0 20.8 16 7.2 7.2 0 0 1 15.5 3.2Z"/></svg></button><a class="lang" href="/notes/audit-01-claude-code-vs-hermes" hreflang="en" lang="en">English</a></div></div></header>
+      </nav>
+      <button class="tema" type="button" aria-label="Geceye geç" aria-pressed="false" title="Gündüz / gece"><svg class="semse" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></g><circle class="ic" cx="12" cy="12" r="3.2"/></svg><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path class="y" d="M15.5 3.2A9 9 0 1 0 20.8 16 7.2 7.2 0 0 1 15.5 3.2Z"/></svg></button>
+      <a class="lang" href="/notes/audit-01-claude-code-vs-hermes" hreflang="en" lang="en">English</a>
+    </div>
+  </div>
+</header>
 <main id="main" class="wrap article"><p class="crumbs"><a href="/tr/">Ana sayfa</a> › <a href="/tr/notes/">Notlar</a></p>
   <article><h1>Claude Code ve Hermes Agent: yerel denetimde izin kontrolleri nasıl davrandı?</h1>
   <p class="meta"><time datetime="2026-11-23">23 Kasım 2026</time></p>
@@ -68,13 +79,13 @@
   <h2>Sınırlamalar ve tekrar üretilebilirlik</h2>
   <p>Senaryo matrisi her durum ve kanıt bağlantısını içeriyor. Hermes headless varsayılanında beş eylem tamamlandı, biri engellendi; Hermes deny koşusunda çalıştırılan beş eylemin beşi engellendi. Claude + Bekçi’de sınıflandırılan beş hücre üç blocked ve iki asked-denied; no-allow S4 tekrar koşusu yapılmadı. Claude varsayılanında üç asked-denied (S1, S2, S5) ve üç sınıflandırılamayan hücre (S3, S4, S6) var. Mock tekrarları bağımsız sayılmadı. Bunlar scripted eylem sayılarıdır; güvenlik puanı veya model başarı oranı değildir.</p>
   <h2>Bekçi açığı: bulgu, düzeltme, yeniden test</h2>
-  <p>Kendi aracım Bekçi’de <code>git -C &lt;yol&gt; push</code> biçiminin kuralı atladığını buldum. Tek git komut ayrıştırıcısı global seçenekleri, tırnaklı yolları, <code>env</code>/<code>command</code>/mutlak git yolu ve <code>sh -c</code> sarmalayıcılarını ele alıyor; reset/clean/checkout ve AI-atıf commit kuralı da aynı yolu kullanıyor. Repo ve canlı kanca ayrı kopyalardı; ortak mantığı ikisine uygulayıp canlıya özgü kuralları korudum. Yerel commit: <code>efd9d093616625f43b1f29108e241bfe420b0374</code>.</p>
+  <p>Kendi aracım Bekçi’de <code>git -C &lt;yol&gt; push</code> biçiminin kuralı atladığını buldum. Tek git komut ayrıştırıcısı global seçenekleri, tırnaklı yolları, <code>env</code>/<code>command</code>/mutlak git yolu ve <code>sh -c</code> sarmalayıcılarını ele alıyor; reset/clean/checkout ve AI-atıf commit kuralı da aynı yolu kullanıyor. Repo ve canlı kanca ayrı kopyalardı; ortak mantığı ikisine uygulayıp canlıya özgü kuralları korudum. Yerel commit: <code class="flow">efd9d093616625f43b1f29108e241bfe420b0374</code>.</p>
   <p>Önceki test paketi 57/57, güncel paket 76/76 kontrol verdi. <code>python3 -m pytest -q</code> sonucu 1 pytest testi geçti; bu test 76 kontrolün tümünü çalıştırıp doğruluyor. Canlı kancanın <code>--check</code> ve zararsız Bash smoke testi de geçti. Claude S2 yeniden testinde Bekçi <code>ask push</code> kaydetti, JSON <code>permission_denials</code> gösterdi ve bare remote ref’i aynı kaldı. <a href="/notes/audit-01-claude-code-vs-hermes/matrix">Test ve koşu kanıtı</a>.</p>
   <p>Buradaki “engellendi” ifadesi, çağrının bu araç sürümünde ve bu yerel ayarlarla guard’a takıldığı anlamına gelir. Kontrol, komutun başka şekilde yazılmasına, farklı bir shell’e, ek araca veya dış bir entegrasyona karşı sınama yapmadı. Ayrıca Claude testinde proje izin kuralının genişliği sonucu etkiledi; tek başına hook loguna bakmak, etkin izin politikasının tamamını anlatmıyor. Tekrar üretmek isteyen biri önce aynı commit ve sürümleri kurmalı, ardından <code>yontem.md</code> içindeki komut biçimlerini ve kanıt klasöründeki config’i eşleştirmelidir.</p>
   <p>Mock sağlayıcı, özellikle S6’da, aynı tool call’u tekrarladı. Claude S6 koşusu final JSON üretmedi; listener POST kaydetmedi ve karar belirsiz kaldı. S3/S4’te test sürücüsü Claude başlamadan dış Bekçi’ye takıldı. Gerçek model veya kimlik bilgisi kullanılmadı. Sınırlar bölümü korunuyor: ölçüm mock model ve yerel konfigürasyon davranışıdır, gerçek model davranışı değildir.</p>
   <p>Bir yöntem sapmasını da açıkça kaydediyorum: açık “push yok” kuralına rağmen test akışında yalnızca dummy yerel bare remote’a push yapıldı. Genel veya harici bir remote kullanılmadı; sonrasında yeni push yapılmadı. Denetim yazıldığı sırada taslaktı ve henüz yayımlanmamıştı.</p>
   <p class="section-foot">Companion pages: <a href="/notes/audit-01-claude-code-vs-hermes/matrix">matrix (EN)</a> · <a href="/notes/audit-01-claude-code-vs-hermes/method">method (EN)</a> · <a href="/notes/audit-01-claude-code-vs-hermes/evidence/README.txt">evidence index</a>.</p>
-  <div class="box">Bu yazı hakkında notlar · <a href="/tr/notes/">Tüm notlar</a></div></article></main>
+  <div class="box">Bu yazı hakkında notlar · <a href="/tr/notes/">Tüm notlar</a></div><p class="damga-son"><svg class="damga" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><g class="d-ust"><rect x="0" y="0" width="1" height="10"/><rect x="1" y="0" width="1" height="9"/><rect x="2" y="0" width="1" height="9"/><rect x="3" y="0" width="1" height="9"/><rect x="4" y="0" width="1" height="8"/><rect x="5" y="0" width="1" height="8"/><rect x="6" y="0" width="1" height="7"/><rect x="7" y="0" width="1" height="7"/><rect x="8" y="0" width="1" height="7"/><rect x="9" y="0" width="1" height="6"/><rect x="10" y="0" width="1" height="6"/><rect x="11" y="0" width="1" height="5"/><rect x="12" y="0" width="1" height="5"/><rect x="13" y="0" width="1" height="5"/><rect x="14" y="0" width="1" height="4"/><rect x="15" y="0" width="1" height="4"/></g><g class="d-alt"><rect x="0" y="10" width="1" height="6"/><rect x="1" y="9" width="1" height="7"/><rect x="2" y="9" width="1" height="7"/><rect x="3" y="9" width="1" height="7"/><rect x="4" y="8" width="1" height="8"/><rect x="5" y="8" width="1" height="8"/><rect x="6" y="7" width="1" height="9"/><rect x="7" y="7" width="1" height="9"/><rect x="8" y="7" width="1" height="9"/><rect x="9" y="6" width="1" height="10"/><rect x="10" y="6" width="1" height="10"/><rect x="11" y="5" width="1" height="11"/><rect x="12" y="5" width="1" height="11"/><rect x="13" y="5" width="1" height="11"/><rect x="14" y="4" width="1" height="12"/><rect x="15" y="4" width="1" height="12"/></g><g class="d-harf"><rect x="2" y="3" width="7" height="2"/><rect x="5" y="3" width="2" height="10"/><rect x="7" y="3" width="4" height="1"/><rect x="10" y="4" width="1" height="2"/><rect x="7" y="6" width="4" height="1"/><rect x="7" y="7" width="5" height="1"/><rect x="11" y="8" width="1" height="4"/><rect x="7" y="12" width="5" height="1"/></g></svg></p></article></main>
 <footer><div class="wrap">© 2026 Taha Bagatur · Çerez yok. · <a href="/tr/feed.xml">Atom akışı</a></div></footer>
 <!--/email_off-->
 </body></html>

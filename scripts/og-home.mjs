@@ -1,3 +1,4 @@
+// og.png now comes from the W3 brand set (08.12); running this script would put the old look back.
 // Renders scripts/og-home.html to /og.png (1200x630). Needs the dev server: python3 scripts/serve.py 8793
 import { chromium } from 'playwright';
 const base = process.argv[2] || 'http://127.0.0.1:8793';

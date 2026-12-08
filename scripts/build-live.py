@@ -18,7 +18,6 @@ if DATA.get("uptime_percent") is not None and not 0 <= float(DATA["uptime_percen
 if not isinstance(DATA.get("slo", []), list) or not isinstance(DATA.get("alarms", []), list):
     raise SystemExit("slo and alarms must be arrays")
 
-FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Crect width='11' height='11' fill='%2316233f'/%3E%3Cpath fill='%23f5f0e6' d='M6 2h1v3H6zM1 5h3v1H1zM5 5h5v1H5zM1 6h1v2H1zM3 6h1v2H3zM5 6h1v2H5zM9 6h1v2H9zM1 8h9v1H1z'/%3E%3C/svg%3E"
 
 def card(title, value, detail=""):
     heading = f'<h3>{escape(title)}</h3>' if title else ""
@@ -27,6 +26,7 @@ def card(title, value, detail=""):
 
 def build(tr=False):
     lang = "tr" if tr else "en"
+    og_locale, og_locale_alt = ("tr_TR", "en_US") if tr else ("en_US", "tr_TR")
     path = "/tr/live/" if tr else "/live/"
     og_image = "/og/tr/live.png" if tr else "/og/live.png"
     title = "Üretim durumu · örnek veri" if tr else "Production status · sample data"
@@ -53,11 +53,13 @@ def build(tr=False):
     if tr:
         nav = '<nav aria-label="Bölümler"><a href="/tr/#work">Vakalar</a><a href="/tr/notes/">Notlar</a><a href="/tr/#agents">Ajanlar</a><a href="/tr/#ask">Danış bana</a></nav>'
         crumb = '<a href="/tr/">Ana sayfa</a> › Canlı durum'
+        tema = '<button class="tema" type="button" aria-label="Geceye geç" aria-pressed="false" title="Gündüz / gece"><svg class="semse" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></g><circle class="ic" cx="12" cy="12" r="3.2"/></svg><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path class="y" d="M15.5 3.2A9 9 0 1 0 20.8 16 7.2 7.2 0 0 1 15.5 3.2Z"/></svg></button>'
         feed_link = '<a href="/tr/feed.xml">Atom akışı</a>'
         footer_text = f'© 2026 Taha Bagatur · Çerez yok. · {feed_link}'
     else:
         nav = '<nav aria-label="Sections"><a href="/#work">Cases</a><a href="/notes/">Notes</a><a href="/#agents">Agents</a><a href="/#ask">Ask me</a></nav>'
         crumb = '<a href="/">Home</a> › Live'
+        tema = '<button class="tema" type="button" aria-label="Switch to night" aria-pressed="false" title="Day / night"><svg class="semse" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></g><circle class="ic" cx="12" cy="12" r="3.2"/></svg><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path class="y" d="M15.5 3.2A9 9 0 1 0 20.8 16 7.2 7.2 0 0 1 15.5 3.2Z"/></svg></button>'
         feed_link = '<a href="/feed.xml">Atom feed</a>'
         footer_text = f'© 2026 Taha Bagatur · No cookies. · {feed_link}'
     html = f'''<!doctype html>
@@ -69,15 +71,20 @@ def build(tr=False):
 <meta name="description" content="{escape(intro)}">
 <meta name="author" content="Taha Bagatur">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f5f0e6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1622" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#edf8fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#040e2a" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://tahabagatur.com{path}">
 <link rel="alternate" hreflang="en" href="https://tahabagatur.com/live/">
 <link rel="alternate" hreflang="tr" href="https://tahabagatur.com/tr/live/">
 <link rel="alternate" hreflang="x-default" href="https://tahabagatur.com/live/">
-<link rel="icon" href="{FAVICON}">
-<link rel="stylesheet" href="/assets/site.css?v=20261201">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css?v=20261208b">
+<script src="/assets/tema.js"></script>
 <script type="application/ld+json">{structured}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Taha Bagatur">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(intro)}">
 <meta property="og:url" content="https://tahabagatur.com{path}">
@@ -85,6 +92,8 @@ def build(tr=False):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{escape(title)}">
+<meta property="og:locale" content="{og_locale}">
+<meta property="og:locale:alternate" content="{og_locale_alt}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{escape(title)}">
 <meta name="twitter:description" content="{escape(intro)}">
@@ -96,9 +105,10 @@ def build(tr=False):
 <a class="skip" href="#main">{'İçeriğe geç' if tr else 'Skip to content'}</a>
 <header>
   <div class="wrap">
-    <a class="brand" href="{'/tr/' if tr else '/'}"><svg class="seal" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><rect class="s-bg" width="11" height="11"/><path class="s-fg" d="M6 2h1v3H6zM1 5h3v1H1zM5 5h5v1H5zM1 6h1v2H1zM3 6h1v2H3zM5 6h1v2H5zM9 6h1v2H9zM1 8h9v1H1z"/></svg>Taha Bagatur</a>
+    <a class="brand" href="{'/tr/' if tr else '/'}"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="hmm" maskUnits="userSpaceOnUse" x="-10" y="-10" width="84" height="84"><rect x="-10" y="-10" width="84" height="84" fill="#fff"/><path d="M0.00 40.11L64.00 13.60" stroke="#000" stroke-width="2.4" fill="none"/></mask><clipPath id="hmu"><path d="M-10.00 44.25L74.00 9.46L74 -10L-10 -10Z"/></clipPath><clipPath id="hma"><path d="M-10.00 44.25L74.00 9.46L74 74L-10 74Z"/></clipPath></defs><g transform="translate(4.5 0)" fill-rule="evenodd"><g mask="url(#hmm)"><g class="m-ust" clip-path="url(#hmu)"><path d="M4 8H36A12 12 0 0 1 36 32H14V15H4Z M22 15V25H35A5 5 0 0 0 35 15Z"/><path d="M14 8H22V30H38A13 13 0 0 1 38 56H14Z M22 37V49H37.5A6 6 0 0 0 37.5 37Z"/></g><g class="m-alt" clip-path="url(#hma)"><path d="M4 8H36A12 12 0 0 1 36 32H14V15H4Z M22 15V25H35A5 5 0 0 0 35 15Z"/><path d="M14 8H22V30H38A13 13 0 0 1 38 56H14Z M22 37V49H37.5A6 6 0 0 0 37.5 37Z"/></g></g></g></svg>Taha Bagatur</a>
     <div class="top">
       {nav}
+      {tema}
       <a class="lang" href="{'/live/' if tr else '/tr/live/'}" hreflang="{'en' if tr else 'tr'}" lang="{'en' if tr else 'tr'}">{'English' if tr else 'Türkçe'}</a>
     </div>
   </div>

@@ -6,7 +6,25 @@
 <meta name="theme-color" content="#060a14">
 <title>Kiriş — Uludağ’da Sabah Okçuluğu</title>
 <link rel="canonical" href="https://tahabagatur.com/kiris/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Kiriş: Uludağ eteğinde sabah vakti nefesle okçuluk. 5-10 dakikalık sakin bir oyun.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Taha Bagatur">
+<meta property="og:title" content="Kiriş — Uludağ’da Sabah Okçuluğu">
+<meta property="og:description" content="Kiriş: Uludağ eteğinde sabah vakti nefesle okçuluk. 5-10 dakikalık sakin bir oyun.">
+<meta property="og:url" content="https://tahabagatur.com/kiris/">
+<meta property="og:image" content="https://tahabagatur.com/og/kiris.png?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kiriş — Uludağ’da Sabah Okçuluğu">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kiriş — Uludağ’da Sabah Okçuluğu">
+<meta name="twitter:description" content="Kiriş: Uludağ eteğinde sabah vakti nefesle okçuluk. 5-10 dakikalık sakin bir oyun.">
+<meta name="twitter:image" content="https://tahabagatur.com/og/kiris.png?v=6">
+<meta name="twitter:image:alt" content="Kiriş — Uludağ’da Sabah Okçuluğu">
 <style>
   :root {
     --charcoal: #060a14;
@@ -365,7 +383,8 @@
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transition-duration: 260ms;
+    /* Açılışta görünürlük beklemez: pencere ilk anda odak alabilir. Kapanışta 180 ms'lik solma bitince gizlenir. */
+    transition: opacity 260ms var(--ease-out), visibility 0s;
   }
 
   .modal-card {
@@ -373,6 +392,8 @@
     border: 1px solid rgba(92, 135, 255, 0.36);
     border-radius: 24px;
     padding: 28px 26px 24px;
+    --card-pad-x: 26px;
+    --card-pad-b: 24px;
     max-width: 480px;
     max-height: 92dvh;
     overflow-y: auto;
@@ -694,6 +715,8 @@
     }
     .modal-card {
       padding: 22px 18px;
+      --card-pad-x: 18px;
+      --card-pad-b: 22px;
     }
     .modal-title {
       font-size: 1.5rem;
@@ -720,6 +743,10 @@
 
   /* Dar telefon (≤400px): rüzgâr payı bayrağın altında zaten yazıyor; hedef hapı gerekirse iki satıra kırılır */
   @media (max-width: 400px) {
+    /* En dar telefonda özet satırı kutuya sığmaz; taşmak yerine alt satıra iner */
+    .defter-summary span {
+      white-space: normal;
+    }
     .wind-drift {
       display: none;
     }
@@ -738,6 +765,37 @@
     }
     #arrowCountText {
       min-width: 0;
+    }
+  }
+
+  /* Kısa ekran (max-height: 700px): pencere ekrana sığmayıp kaydırılsa da "Yeni Gün" görünür kalır.
+     Geniş-kısa ekranda (yatay telefon) alt satırın tamamı, dar ekranda yalnız düğme alta yapışır. */
+  @media (max-height: 700px) {
+    .modal-footer-row {
+      position: sticky;
+      bottom: calc(-1 * var(--card-pad-b));
+      z-index: 1;
+      margin: 0 calc(-1 * var(--card-pad-x)) calc(-1 * var(--card-pad-b));
+      padding: 12px var(--card-pad-x) var(--card-pad-b);
+      background: linear-gradient(to bottom, rgba(9, 15, 30, 0), rgba(9, 15, 30, 0.98) 12px);
+    }
+  }
+  @media (max-height: 700px) and (max-width: 760px) {
+    .modal-footer-row {
+      display: contents;
+    }
+    .modal-note {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    #restartBtn {
+      display: block;
+      width: 100%;
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+      /* Düğmenin çevresi ve kartın alt boşluğu kart rengiyle örtülür; arkadan kayan satırlar görünmez */
+      box-shadow: 0 0 0 12px rgba(9, 15, 30, 0.98), 0 18px 0 12px rgba(9, 15, 30, 0.98), 0 -8px 10px 6px rgba(9, 15, 30, 0.8);
     }
   }
 
@@ -775,6 +833,8 @@
     }
     .modal-card {
       padding: 16px 20px;
+      --card-pad-x: 20px;
+      --card-pad-b: 16px;
       max-width: 560px;
     }
     .modal-title {
@@ -805,10 +865,10 @@
 
 <header class="hud-top">
   <div class="brand-pill">
-    <span class="brand-title">Kiriş</span>
+    <span class="brand-title" role="heading" aria-level="1">Kiriş</span>
     <span class="divider"></span>
-    <div class="quiver-dots" id="quiverDots" aria-label="Tirkeşteki oklar"></div>
-    <span id="arrowCountText">1 / 10</span>
+    <div class="quiver-dots" id="quiverDots" aria-hidden="true"></div>
+    <span class="sr-only">Ok </span><span id="arrowCountText">1 / 10</span>
   </div>
 
   <div class="target-pill" id="targetPill" title="Sıradaki nişan taşı ve isabet payı">
@@ -829,13 +889,13 @@
       </svg>
       <span id="windText">Sakin</span><span class="wind-drift" id="windDrift"></span>
     </div>
-    <button class="icon-btn" id="seasonToggleBtn" type="button" aria-label="Uludağ Sabah Atmosferini Değiştir" title="Sabah atmosferini değiştir (Seher / Sis / Kar / Bahar)">
+    <button class="icon-btn" id="seasonToggleBtn" type="button" aria-label="Seher: sabah atmosferini değiştir" title="Sabah atmosferini değiştir (Seher / Sis / Kar / Bahar)">
       <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--dawn-gold);">
         <path id="seasonSvgPath" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
       </svg>
       <span id="seasonLabel">Seher</span>
     </button>
-    <button class="icon-btn" id="soundToggleBtn" type="button" aria-label="Sesi ve Titreşimi Aç veya Kapat" title="Ses ve dokunsal titreşim (M)">
+    <button class="icon-btn" id="soundToggleBtn" type="button" aria-label="Ses Açık: sesi ve titreşimi kapat" title="Ses ve dokunsal titreşim (M)">
       <svg class="svg-icon" id="soundSvg" viewBox="0 0 24 24" aria-hidden="true">
         <path id="soundSvgPath" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
       </svg>
@@ -844,6 +904,7 @@
   </div>
 </header>
 
+<main>
 <canvas id="gameCanvas" role="img" aria-label="Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi"></canvas>
 
 <div class="hud-bottom">
@@ -852,6 +913,8 @@
     <div class="guide-sub" id="guideSub">Dikey sürükle veya ↑/↓: kepaze açısı • 4.0 sn'de bırak (fazla tutarsan kol titrer)</div>
   </div>
 </div>
+
+</main>
 
 <div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
 
@@ -900,6 +963,6 @@
   </div>
 </div>
 
-<script src="/kiris/kiris.js?v=20261203a" defer></script>
+<script src="/kiris/kiris.js?v=20261207b" defer></script>
 </body>
 </html>

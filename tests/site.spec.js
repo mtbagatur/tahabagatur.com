@@ -69,7 +69,7 @@ test.describe('1. Sitemap, robots.txt & Atom feeds', () => {
     }
 
     const lastmods = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
-    expect(lastmods.length).toBe(SITEMAP_PAGES.length);
+    expect(lastmods.length).toBe(SITEMAP_PAGES.length + 1); // + the game
     for (const lm of lastmods) {
       expect(lm).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
@@ -102,6 +102,10 @@ test.describe('1. Sitemap, robots.txt & Atom feeds', () => {
       expect(xml).toContain(`<id>${BASE_ORIGIN}${notePath}</id>`);
       expect(xml).toContain('<entry>');
       expect(xml).toContain('<summary>');
+      // A reader that trusts the feed-level date must not skip the newest note.
+      const [feedUpdated, ...entryUpdated] = [...xml.matchAll(/<updated>([^<]+)<\/updated>/g)].map((m) => Date.parse(m[1]));
+      expect(entryUpdated.length).toBeGreaterThan(0);
+      expect(feedUpdated, `${feedPath} feed-level <updated> is older than its newest entry`).toBeGreaterThanOrEqual(Math.max(...entryUpdated));
     }
   });
 });
@@ -110,8 +114,10 @@ test.describe('2. Clean URLs, redirects, 404 & security headers', () => {
   test('404 page returns HTTP 404 with bilingual help and noindex', async ({ page }) => {
     const res = await page.goto('/non-existent-route-12345');
     expect(res && res.status()).toBe(404);
-    await expect(page.locator('h1').first()).toContainText('Page not found');
-    await expect(page.locator('.tr h1')).toContainText('Sayfa bulunamadı');
+    // One page, one h1: the Turkish help is a section of the same page.
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toContainText('Page not found');
+    await expect(page.locator('.tr h2')).toContainText('Sayfa bulunamadı');
     const robots = await page.locator('meta[name="robots"]').getAttribute('content');
     expect(robots).toBe('noindex');
   });
@@ -236,6 +242,42 @@ test.describe('3. SEO, JSON-LD, OpenGraph & email_off across all pages', () => {
   }
 });
 
+// The game is a Turkish-only page outside /tr/ with its own markup, so it is not in ALL_PAGES.
+test('Game page /kiris/ has the same sharing metadata as the other pages', async ({ page }) => {
+  const res = await page.goto('/kiris/');
+  expect(res && res.status()).toBe(200);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+  const content = sel => page.locator(sel).getAttribute('content');
+
+  const title = await page.title();
+  expect(title.length).toBeGreaterThanOrEqual(10);
+  const desc = await content('meta[name="description"]');
+  expect(desc && desc.length).toBeGreaterThan(30);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', BASE_ORIGIN + '/kiris/');
+
+  expect(await content('meta[property="og:title"]')).toBe(title);
+  expect(await content('meta[property="og:description"]')).toBe(desc);
+  expect(await content('meta[property="og:url"]')).toBe(BASE_ORIGIN + '/kiris/');
+  expect(await content('meta[property="og:type"]')).toBe('website');
+  expect(await content('meta[property="og:site_name"]')).toBe('Taha Bagatur');
+  expect(await content('meta[property="og:locale"]')).toBe('tr_TR');
+  expect(await content('meta[name="twitter:card"]')).toBe('summary_large_image');
+
+  const ogImg = await content('meta[property="og:image"]');
+  expect(ogImg).toMatch(/^https:\/\/tahabagatur\.com\/og\/kiris\.png\?v=\d+$/);
+  expect(await content('meta[name="twitter:image"]')).toBe(ogImg);
+  const imgRes = await page.request.get(ogImg.replace(BASE_ORIGIN, ''));
+  expect(imgRes.status()).toBe(200);
+  expect(imgRes.headers()['content-type']).toContain('image/png');
+
+  // Same tab and home-screen icons as the rest of the site.
+  const icons = () => page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll((ls) => ls.map((l) => `${l.getAttribute('rel')} ${l.getAttribute('href')}`));
+  const gameIcons = await icons();
+  expect(gameIcons.length).toBeGreaterThan(0);
+  await page.goto('/');
+  expect(gameIcons).toEqual(await icons());
+});
+
 test.describe('4. Bilingual EN <-> TR navigation and hreflang symmetry', () => {
   for (const [enPath, trPath] of BILINGUAL_PAIRS) {
     test(`Language toggle & hreflang pair: ${enPath} <-> ${trPath}`, async ({ page }) => {
@@ -312,15 +354,20 @@ test.describe('5. Accessibility (axe-core WCAG AA) & responsive layout', () => {
     { name: 'tablet-768', width: 768, height: 1024 },
     { name: 'desktop-1280', width: 1280, height: 800 },
   ]) {
+    // Every served page, not a sample: one unbreakable token on a page the sample skips
+    // (a compiler flag, a commit hash) is enough to make a phone scroll sideways.
     test(`No horizontal overflow on ${vp.name}`, async ({ page }) => {
+      test.setTimeout(45000);
       await page.setViewportSize({ width: vp.width, height: vp.height });
-      for (const p of ['/', '/tr/', '/notes/', '/notes/red-team-my-own-rag-bot', '/work/slow-llm-prefill', '/live/', '/tr/live/']) {
+      const wide = [];
+      for (const p of [...ALL_PAGES, '/notes/audit-01-claude-code-vs-hermes/', '/kiris/', '/404']) {
         await page.goto(p);
-        const overflow = await page.evaluate(() => {
-          return document.documentElement.scrollWidth > document.documentElement.clientWidth;
+        const extra = await page.evaluate(() => {
+          return document.documentElement.scrollWidth - document.documentElement.clientWidth;
         });
-        expect(overflow, `Overflow on ${p} at ${vp.name}`).toBe(false);
+        if (extra > 0) wide.push(`${p} +${extra}px`);
       }
+      expect(wide, `Pages wider than the viewport at ${vp.name}`).toEqual([]);
     });
   }
 });
@@ -423,5 +470,476 @@ test.describe('7. Touch feedback and wide tables', () => {
       await page.goto(p);
       await expect(page.locator('#agents a[href="https://ulak.tahabagatur.com/"]')).toHaveCount(1);
     }
+  });
+
+  test('home footer keeps the comma tight against the Kiriş link', async ({ page }) => {
+    for (const p of ['/', '/tr/']) {
+      await page.goto(p);
+      const gap = await page.locator('footer a[href="/kiris/"]').evaluate((a) => {
+        const comma = document.createRange();
+        comma.setStart(a.nextSibling, 0);
+        comma.setEnd(a.nextSibling, 1);
+        return comma.getBoundingClientRect().left - a.getBoundingClientRect().right;
+      });
+      expect(gap, `space between the link and its comma on ${p}`).toBeLessThan(1);
+    }
+  });
+});
+
+test.describe('8. Day / night theme on every page', () => {
+  // The canary pages carry no script at all on purpose (see the canary test), so they follow the system theme.
+  const SCRIPT_FREE = ['/logs/canary/', '/tr/logs/canary/'];
+
+  test('every page loads the theme script and carries one toggle, except the script-free canary', async ({ request }) => {
+    const wrong = [];
+    for (const p of [...ALL_PAGES, '/notes/audit-01-claude-code-vs-hermes/', '/404']) {
+      const html = await (await request.get(p)).text();
+      const scripts = (html.match(/<script src="\/assets\/tema\.js"><\/script>/g) || []).length;
+      const toggles = (html.match(/<button[^>]*class="tema"/g) || []).length;
+      const want = SCRIPT_FREE.includes(p) ? 0 : 1;
+      if (scripts !== want || toggles !== want) wrong.push(`${p} (script ${scripts}, toggle ${toggles})`);
+    }
+    expect(wrong, 'pages with the wrong number of theme scripts or toggles').toEqual([]);
+  });
+
+  test.describe('with a light system theme', () => {
+    test.use({ colorScheme: 'light' });
+
+    test('a stored night choice also applies on the build log pages', async ({ page }) => {
+      await page.addInitScript(() => { try { localStorage.setItem('tb-tema', 'dark'); } catch (e) {} });
+      for (const p of ['/logs/jetson-orin-pytorch-opencv/', '/tr/logs/jetson-orin-pytorch-opencv/', '/notes/gpu-persistence-mode']) {
+        await page.goto(p);
+        await expect(page.locator('html'), `stored night choice on ${p}`).toHaveAttribute('data-theme', 'dark');
+        const bg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+        expect(bg, `page background token on ${p}`).toBe('#040e2a');
+        await expect(page.locator('button.tema')).toHaveAttribute('aria-pressed', 'true');
+      }
+      await page.locator('button.tema').click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    });
+  });
+});
+
+test.describe('9. Home footer separators', () => {
+  test('no separator dot starts a footer line or stands alone on one', async ({ page }) => {
+    for (const [width, shown] of [[320, 0], [375, 0], [700, 2], [1280, 2]]) {
+      await page.setViewportSize({ width, height: 740 });
+      for (const p of ['/', '/tr/']) {
+        await page.goto(p);
+        const { bare, visible, atLineStart } = await page.locator('footer .wrap').evaluate((wrap) => {
+          const bare = [...wrap.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue.trim() === '·').length;
+          const left = wrap.getBoundingClientRect().left + parseFloat(getComputedStyle(wrap).paddingLeft);
+          const seps = [...wrap.querySelectorAll('.sep')].filter((s) => s.getClientRects().length);
+          return { bare, visible: seps.length, atLineStart: seps.filter((s) => s.getBoundingClientRect().left - left < 2).length };
+        });
+        expect(bare, `separators that are their own flex item on ${p}`).toBe(0);
+        expect(visible, `visible separators on ${p} at ${width}px`).toBe(shown);
+        expect(atLineStart, `separators that start a line on ${p} at ${width}px`).toBe(0);
+      }
+    }
+  });
+});
+
+test.describe('10. Inline code keeps short commands whole', () => {
+  // A command split at a hyphen or a space ("-" / "j$(nproc)", "rm" / "-rf") can be misread.
+  // Inline code stays on one line whenever it fits on a line of its paragraph. Code too long
+  // for a phone line (a file path, a commit hash) carries class="flow" and wraps with the sentence,
+  // because as one unbreakable box it would push the words around it onto lines of their own.
+  const CODE_PAGES = [...ALL_PAGES, '/notes/audit-01-claude-code-vs-hermes/', '/404'];
+  const WIDTHS = [320, 375, 768, 1280];
+
+  // One entry per inline <code>: its text, whether it fits on one line of its block,
+  // how many lines it occupies, whether it is marked class="flow", and its computed display.
+  const measureInlineCode = (page) => page.evaluate(() => {
+    const out = [];
+    for (const el of document.querySelectorAll('code')) {
+      if (el.closest('pre')) continue;
+      let block = el.parentElement;
+      while (block && getComputedStyle(block).display.startsWith('inline')) block = block.parentElement;
+      const cs = getComputedStyle(block);
+      const room = block.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const probe = el.cloneNode(true);
+      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;max-width:none';
+      el.parentNode.appendChild(probe);
+      const oneLine = probe.getBoundingClientRect().width;
+      probe.remove();
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const lines = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size;
+      out.push({ text: el.textContent, fits: oneLine <= room, lines, flow: el.classList.contains('flow'), display: getComputedStyle(el).display });
+    }
+    return out;
+  });
+
+  for (const width of WIDTHS) {
+    test(`inline code breaks only when it cannot fit on a line, at ${width}px`, async ({ page }) => {
+      test.setTimeout(60000);
+      await page.setViewportSize({ width, height: 800 });
+      const broken = [];
+      const boxed = [];
+      for (const p of CODE_PAGES) {
+        await page.goto(p);
+        await page.evaluate(() => document.fonts.ready);
+        for (const c of await measureInlineCode(page)) {
+          if (c.fits && c.lines > 1 && !c.flow) broken.push(`${p}: ${c.text}`);
+          if (!c.fits && c.display === 'inline-block') boxed.push(`${p}: ${c.text}`);
+        }
+      }
+      expect(broken, `inline code split across lines although it fits, at ${width}px`).toEqual([]);
+      expect(boxed, `inline code too long for its line needs class="flow", at ${width}px`).toEqual([]);
+    });
+  }
+
+  test('class="flow" marks only code that cannot fit on a line at some width', async ({ page }) => {
+    test.setTimeout(60000);
+    const needed = new Map();
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 800 });
+      for (const p of CODE_PAGES) {
+        if (width !== WIDTHS[0] && ![...needed.keys()].some((k) => k.startsWith(`${p}#`))) continue;
+        await page.goto(p);
+        await page.evaluate(() => document.fonts.ready);
+        (await measureInlineCode(page)).forEach((c, i) => {
+          if (!c.flow) return;
+          const key = `${p}#${i}: ${c.text}`;
+          needed.set(key, needed.get(key) || !c.fits);
+        });
+      }
+    }
+    expect(needed.size, 'pages carry some code marked class="flow"').toBeGreaterThan(0);
+    expect([...needed].filter(([, n]) => !n).map(([k]) => k), 'class="flow" on code that fits at every width').toEqual([]);
+  });
+});
+
+test.describe('11. Top bar is the same on every page', () => {
+  // The audit-01 pages once kept an older menu (Code, Talks, Contact) and a text-only brand.
+  const MENU = {
+    en: ['Cases→/#work', 'Notes→/notes/', 'Agents→/#agents', 'Ask me→/#ask'],
+    tr: ['Vakalar→/tr/#work', 'Notlar→/tr/notes/', 'Ajanlar→/tr/#agents', 'Danış bana→/tr/#ask'],
+  };
+  const HOME_EXTRA = { en: 'Talks→/#speaking', tr: 'Konuşmalar→/tr/#speaking' };
+
+  test('every page carries the M mark and the shared section menu', async ({ page }) => {
+    test.setTimeout(60000);
+    const odd = [];
+    for (const p of [...ALL_PAGES, '/notes/audit-01-claude-code-vs-hermes/', '/404']) {
+      await page.goto(p);
+      const bar = await page.evaluate(() => ({
+        brand: (document.querySelector('header .brand') || { textContent: '' }).textContent.trim(),
+        mark: !!document.querySelector('header .brand svg.mark') && !document.querySelector('header svg.seal'),
+        menu: [...document.querySelectorAll('header nav a')].map((a) => `${a.textContent.trim()}→${a.getAttribute('href')}`),
+      }));
+      const lang = p.startsWith('/tr/') ? 'tr' : 'en';
+      const isHome = p === '/' || p === '/tr/';
+      const want = isHome ? [...MENU[lang].slice(0, 3), HOME_EXTRA[lang], MENU[lang][3]] : MENU[lang];
+      if (bar.brand !== 'Taha Bagatur' || !bar.mark || JSON.stringify(bar.menu) !== JSON.stringify(want)) {
+        odd.push(`${p}: ${bar.brand} | ${bar.menu.join(', ')}`);
+      }
+    }
+    expect(odd, 'pages whose top bar differs from the rest').toEqual([]);
+  });
+});
+
+test.describe('12. Section menu on phones', () => {
+  // Five Turkish labels do not fit one row at phone width. The wrap must not strand the last one.
+  test('a wrapped menu never leaves one item alone on its last row', async ({ page }) => {
+    test.setTimeout(60000);
+    const stray = [];
+    for (const width of [320, 360, 375, 414]) {
+      await page.setViewportSize({ width, height: 800 });
+      for (const p of ['/', '/tr/', '/notes/', '/tr/notes/', '/tr/logs/canary/', '/404']) {
+        await page.goto(p);
+        await page.evaluate(() => document.fonts.ready);
+        const rows = await page.evaluate(() => {
+          const tops = [...document.querySelectorAll('header nav a')].map((a) => Math.round(a.getBoundingClientRect().top));
+          return [...new Set(tops)].map((t) => tops.filter((x) => x === t).length);
+        });
+        if (rows.length > 1 && rows[rows.length - 1] === 1) stray.push(`${p} at ${width}px: rows ${rows.join('+')}`);
+      }
+    }
+    expect(stray, 'menus whose last row holds a single item').toEqual([]);
+  });
+});
+
+test.describe('13. Touch targets', () => {
+  // A finger needs about 44px. Checked the way a finger meets the page: the points 21px above,
+  // below, left and right of a control's centre must still land on that control.
+  const TOUCH_PAGES = ['/', '/tr/', '/notes/gpu-persistence-mode', '/tr/work/slow-llm-prefill', '/tr/logs/canary/', '/404', '/live/'];
+  const touchPage = async (browser, baseURL, width) => {
+    const context = await browser.newContext({ baseURL, viewport: { width, height: 800 }, hasTouch: true, isMobile: true });
+    const page = await context.newPage();
+    await page.goto('/');
+    expect(await page.evaluate(() => matchMedia('(pointer:coarse)').matches), 'the test browser reports a touch pointer').toBe(true);
+    return page;
+  };
+
+  for (const width of [320, 375]) {
+    test(`top bar controls are finger-sized on a touch screen at ${width}px`, async ({ browser, baseURL }) => {
+      test.setTimeout(60000);
+      const page = await touchPage(browser, baseURL, width);
+      const small = [];
+      for (const p of TOUCH_PAGES) {
+        await page.goto(p);
+        await page.evaluate(() => document.fonts.ready);
+        small.push(...(await page.evaluate((path) => {
+          const out = [];
+          for (const el of document.querySelectorAll('header .brand, header nav a, header .tema, header .lang')) {
+            const r = el.getBoundingClientRect();
+            const cx = r.left + r.width / 2;
+            const cy = r.top + r.height / 2;
+            const reached = [[0, -21], [0, 21], [-21, 0], [21, 0]].every(([dx, dy]) => {
+              const hit = document.elementFromPoint(cx + dx, cy + dy);
+              return hit && el.contains(hit);
+            });
+            if (!reached) out.push(`${path}: ${el.classList[0] || el.textContent.trim()}`);
+          }
+          return out;
+        }, p)));
+      }
+      await page.context().close();
+      expect(small, 'top bar controls with a hit area under 44px').toEqual([]);
+    });
+  }
+
+  test('stand-alone text links are at least 24px tall on a touch screen', async ({ browser, baseURL }) => {
+    test.setTimeout(60000);
+    const page = await touchPage(browser, baseURL, 375);
+    const small = [];
+    let seen = 0;
+    for (const p of TOUCH_PAGES) {
+      await page.goto(p);
+      await page.evaluate(() => document.fonts.ready);
+      const links = await page.evaluate(() => [...document.querySelectorAll('.crumbs a, .section-foot a, a.cta-alt, .cv a, .box a, footer a')]
+        .map((a) => ({ text: a.textContent.trim(), height: a.getBoundingClientRect().height })));
+      seen += links.length;
+      for (const l of links) if (l.height < 24) small.push(`${p}: ${l.text} ${Math.round(l.height)}px`);
+    }
+    await page.context().close();
+    expect(seen, 'the pages carry stand-alone links').toBeGreaterThan(10);
+    expect(small, 'stand-alone links under 24px tall').toEqual([]);
+  });
+});
+
+test('The audit note and its folder copy are the same page', () => {
+  // /notes/audit-01-claude-code-vs-hermes/ (with the slash) is served from the folder's index.html
+  // because the folder also holds the matrix and method pages. A second copy drifts unless it is checked.
+  const note = fs.readFileSync(path.join(__dirname, '..', 'notes', 'audit-01-claude-code-vs-hermes.html'), 'utf8');
+  const copy = fs.readFileSync(path.join(__dirname, '..', 'notes', 'audit-01-claude-code-vs-hermes', 'index.html'), 'utf8');
+  expect(copy === note, 'notes/audit-01-claude-code-vs-hermes/index.html differs from the note').toBe(true);
+});
+
+test('every sitemap entry carries a lastmod date', async ({ request }) => {
+  const xml = await (await request.get('/sitemap.xml')).text();
+  const undated = xml.split('<url>').slice(1)
+    .filter((u) => !/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(u))
+    .map((u) => (u.match(/<loc>([^<]+)<\/loc>/) || [])[1]);
+  expect(undated, 'sitemap entries without lastmod').toEqual([]);
+});
+
+test('Live status pages carry the same OpenGraph basics as the other pages', async ({ page }) => {
+  for (const [p, locale, alternate] of [['/live/', 'en_US', 'tr_TR'], ['/tr/live/', 'tr_TR', 'en_US']]) {
+    await page.goto(p);
+    const og = await page.evaluate(() => Object.fromEntries(
+      [...document.querySelectorAll('meta[property^="og:"]')].map((m) => [m.getAttribute('property'), m.content])));
+    expect(og['og:type'], `og:type on ${p}`).toBe('website');
+    expect(og['og:site_name'], `og:site_name on ${p}`).toBe('Taha Bagatur');
+    expect(og['og:locale'], `og:locale on ${p}`).toBe(locale);
+    expect(og['og:locale:alternate'], `og:locale:alternate on ${p}`).toBe(alternate);
+  }
+});
+
+test.describe('14. Last lines', () => {
+  const lineWidths = (page, selector) => page.evaluate((sel) => [...document.querySelectorAll(sel)].map((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const rows = new Map();
+    for (const r of range.getClientRects()) {
+      if (!r.width) continue;
+      const key = Math.round(r.top / 4);
+      const row = rows.get(key) || [Infinity, -Infinity];
+      rows.set(key, [Math.min(row[0], r.left), Math.max(row[1], r.right)]);
+    }
+    return { text: el.textContent.trim(), widths: [...rows.entries()].sort((a, b) => a[0] - b[0]).map(([, [l, r]]) => r - l) };
+  }), selector);
+
+  test('note titles that wrap on a phone do not end on a short last line', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const lopsided = [];
+    let wrapped = 0;
+    for (const p of ['/', '/tr/', '/notes/', '/tr/notes/']) {
+      await page.goto(p);
+      await page.evaluate(() => document.fonts.ready);
+      for (const t of await lineWidths(page, '.item-title')) {
+        if (t.widths.length < 2) continue;
+        wrapped += 1;
+        const [above, last] = t.widths.slice(-2);
+        if (last < 0.35 * above) lopsided.push(`${p}: ${t.text}`);
+      }
+    }
+    expect(wrapped, 'some titles wrap at 390px').toBeGreaterThan(0);
+    expect(lopsided, 'titles whose last line is under 35% of the line above').toEqual([]);
+  });
+
+  test('list items and definitions ask the browser to avoid a stray last word', async ({ page }) => {
+    await page.goto('/work/gpu-node-nvme-hang');
+    const wraps = await page.evaluate(() => [...document.querySelectorAll('main li, main dd')].map((el) => {
+      const cs = getComputedStyle(el);
+      return cs.textWrapStyle || cs.textWrap;
+    }));
+    expect(wraps.length, 'the page has list items or definitions').toBeGreaterThan(0);
+    expect(wraps.filter((w) => !String(w).includes('pretty')), 'items without text-wrap: pretty').toEqual([]);
+  });
+});
+
+test.describe("15. A visitor's path through the site", () => {
+  // One continuous visit, driven by clicks and taps on what is on screen, the way a reader moves:
+  // every page-level test above loads its page directly and so never proves that the links between them work.
+  for (const device of [
+    { name: 'desktop with a mouse', use: { viewport: { width: 1280, height: 800 } } },
+    { name: 'phone with touch', use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
+  ]) {
+    test.describe(device.name, () => {
+      test.use(device.use);
+
+      test('home, cases, notes, Türkçe, contact, night, the game, a missing page', async ({ page, context }) => {
+        test.setTimeout(60000);
+        const press = (target) => (device.use.hasTouch ? target.tap() : target.click());
+        const noise = [];
+        let missingPage = false;
+        page.on('console', (m) => {
+          if (['error', 'warning'].includes(m.type()) && !missingPage) noise.push(`${m.type()}: ${m.text()}`);
+        });
+        page.on('pageerror', (e) => noise.push(`page error: ${e.message}`));
+        page.on('response', (r) => {
+          if (r.status() >= 400 && !missingPage) noise.push(`HTTP ${r.status()} ${r.url()}`);
+        });
+        const fits = async (step) => {
+          const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+          expect(extra, `${step}: the page scrolls sideways`).toBeLessThanOrEqual(0);
+        };
+        const menu = (label) => page.locator('header nav a', { hasText: label });
+
+        await page.goto('/');
+        await expect(page.locator('h1')).toBeInViewport();
+        await fits('home');
+
+        await press(menu('Cases'));
+        await expect(page).toHaveURL(/\/#work$/);
+        await expect(page.locator('#work h2').first()).toBeInViewport();
+
+        const firstCase = page.locator('#work a.case-card').first();
+        const caseHref = await firstCase.getAttribute('href');
+        await press(firstCase);
+        await expect(page).toHaveURL(new RegExp(`${caseHref}$`));
+        await expect(page.locator('main h1')).toBeVisible();
+        await expect(page.locator('.crumbs a').first()).toBeVisible();
+        await fits('case');
+
+        await press(menu('Notes'));
+        await expect(page).toHaveURL(/\/notes\/$/);
+        const noteCount = await page.locator('.dated-list li').count();
+        expect(noteCount).toBeGreaterThan(0);
+
+        const firstNote = page.locator('.dated-list .item-title a').first();
+        const noteHref = await firstNote.getAttribute('href');
+        await press(firstNote);
+        await expect(page).toHaveURL(new RegExp(`${noteHref}$`));
+        await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+        const englishTitle = await page.locator('main h1').innerText();
+        await fits('note');
+
+        // The language switch stays on the same note instead of dropping the reader on the home page.
+        await press(page.locator('header a.lang'));
+        await expect(page).toHaveURL(new RegExp(`/tr${noteHref}$`));
+        await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+        expect(await page.locator('main h1').innerText()).not.toBe(englishTitle);
+        await fits('Turkish note');
+
+        await press(menu('Notlar'));
+        await expect(page).toHaveURL(/\/tr\/notes\/$/);
+        await expect(page.locator('.dated-list li')).toHaveCount(noteCount);
+
+        await press(page.locator('header a.brand'));
+        await expect(page).toHaveURL(/\/tr\/$/);
+        await press(menu('Danış bana'));
+        await expect(page).toHaveURL(/\/tr\/#ask$/);
+        expect(await page.locator('#ask a[href^="mailto:"]').count()).toBeGreaterThan(0);
+
+        // Contact: the address a reader sees is the address the link opens, in both languages.
+        const address = page.locator('#contact a.mailbig');
+        const addressIsHonest = async (step) => {
+          await address.scrollIntoViewIfNeeded();
+          await expect(address).toBeInViewport({ ratio: 1 });
+          expect(await address.getAttribute('href'), step).toBe(`mailto:${(await address.innerText()).trim()}`);
+          await fits(step);
+        };
+        await addressIsHonest('Turkish contact');
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await press(page.locator('header a.lang'));
+        await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+        await addressIsHonest('contact');
+        const cv = await context.request.get(await page.locator('#contact .cv a').getAttribute('href'));
+        expect(cv.status()).toBe(200);
+        expect(cv.headers()['content-type']).toContain('pdf');
+
+        // Night view: chosen once, kept on the next page, and it can be switched back.
+        await page.evaluate(() => window.scrollTo(0, 0));
+        const paper = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+        const day = await paper();
+        await press(page.locator('header button.tema'));
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+        const night = await paper();
+        expect(night).not.toBe(day);
+        await press(menu('Notes'));
+        await expect(page).toHaveURL(/\/notes\/$/);
+        expect(await paper()).toBe(night);
+        await press(page.locator('header button.tema'));
+        expect(await paper()).toBe(day);
+
+        // The game opens from the home page and the back button returns to it.
+        await press(page.locator('header a.brand'));
+        await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+        const game = page.locator('a[href="/kiris/"]').first();
+        await game.scrollIntoViewIfNeeded();
+        await press(game);
+        await expect(page).toHaveURL(/\/kiris\/$/);
+        await expect(page.locator('#gameCanvas')).toBeVisible();
+        await expect(page.locator('#arrowCountText')).toHaveText('1 / 10');
+        await page.goBack();
+        await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+
+        // A mistyped address still offers a way home.
+        missingPage = true;
+        const missing = await page.goto('/no-such-page');
+        expect(missing.status()).toBe(404);
+        await expect(page.locator('h1')).toContainText(/not found/i);
+        await press(page.locator('main a[href="/"]').first());
+        await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+
+        expect(noise, 'console messages and failed requests during the visit').toEqual([]);
+      });
+    });
+  }
+
+  test('the game starts and takes input under the site security policy', async ({ page }) => {
+    // The game ships as one file with inline code; the site copy splits the script out because the
+    // policy forbids inline scripts. A port that leaves anything inline shows up here as a console error.
+    const noise = [];
+    page.on('console', (m) => {
+      if (['error', 'warning'].includes(m.type())) noise.push(`${m.type()}: ${m.text()}`);
+    });
+    page.on('pageerror', (e) => noise.push(`page error: ${e.message}`));
+    const res = await page.goto('/kiris/');
+    expect(res.headers()['content-security-policy']).toContain("default-src 'self'");
+    await expect(page.locator('#gameCanvas')).toBeVisible();
+    await expect(page.locator('#arrowCountText')).toHaveText('1 / 10');
+    await page.mouse.move(640, 400);
+    await page.mouse.down();
+    await expect(page.locator('#guideMain')).toContainText('Nefes alınıyor');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#guideMain')).not.toContainText('Nefes alınıyor');
+    await page.mouse.up();
+    await expect(page.locator('#arrowCountText')).toHaveText('1 / 10');
+    expect(noise, 'console messages on the game page').toEqual([]);
   });
 });

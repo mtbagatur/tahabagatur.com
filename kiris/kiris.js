@@ -602,6 +602,8 @@
         this.stopExhale();
       }
       soundLabelEl.textContent = this.enabled ? 'Ses Açık' : 'Sessiz';
+      // Erişilebilir ad görünen etiketle başlar (sesle komut verenler düğmeyi ekrandaki adıyla çağırır)
+      soundToggleBtn.setAttribute('aria-label', this.enabled ? 'Ses Açık: sesi ve titreşimi kapat' : 'Sessiz: sesi ve titreşimi aç');
       soundSvgPathEl.setAttribute(
         'd',
         this.enabled
@@ -1009,16 +1011,37 @@
     }
   };
 
+  // --- SES TERCİHİ (ayrı anahtar; okçu defterinin şemasına dokunmaz) ---
+  // "Sessiz" seçen oyuncu sayfayı yeniden açtığında beklenmedik ses duymaz.
+  const SES_ANAHTARI = 'kiris_ses_v1';
+  function sessizSecilmisMi() {
+    try {
+      return window.localStorage.getItem(SES_ANAHTARI) === '0';
+    } catch (e) {
+      return false;
+    }
+  }
+  function sesiDegistir() {
+    sound.toggle();
+    try {
+      window.localStorage.setItem(SES_ANAHTARI, sound.enabled ? '1' : '0');
+    } catch (e) {
+      // Depolama kapalı ya da doluysa tercih yalnız bu oturumda geçerli kalır
+    }
+  }
+  if (sessizSecilmisMi()) sound.toggle();
+
   soundToggleBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     // Fare/dokunma ile basıldıysa odak düğmede kalmasın; sonraki Boşluk yayı gersin
     if (e.detail > 0) soundToggleBtn.blur();
-    sound.toggle();
+    sesiDegistir();
   });
 
   function updateMorningModeUI() {
     const mode = getActiveMorning();
     seasonLabelEl.textContent = mode.name;
+    seasonToggleBtn.setAttribute('aria-label', mode.name + ': sabah atmosferini değiştir');
     if (seasonSvgPathEl) {
       if (mode.id === 'sis') {
         seasonSvgPathEl.setAttribute('d', 'M3 10h14M5 14h16M7 18h10');
@@ -2352,7 +2375,7 @@
     }
     if (e.code === 'KeyM') {
       e.preventDefault();
-      sound.toggle();
+      sesiDegistir();
       return;
     }
     if (e.code === 'KeyV') {

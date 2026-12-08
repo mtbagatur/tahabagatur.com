@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://tahabagatur.com';
-const TEMPLATE_VERSION = '5';
+const TEMPLATE_VERSION = '6';
 const SKIP = new Set(['index.html', 'tr/index.html', '404.html']);
 const IGNORE_DIRS = new Set(['node_modules', 'test-results', 'og', '.git', 'samples', 'scripts', 'tests', 'onizleme']);
 const CHECK = process.argv.includes('--check');
@@ -26,6 +26,7 @@ const KICKERS = [
   ['logs/canary/', 'PROMPT-INJECTION CANARY', 'PROMPT INJECTION KANARYASI'],
   ['logs/jetson-', 'BUILD LOG', 'KURULUM KAYDI'],
   ['logs/', 'LOG', 'KAYIT'],
+  ['kiris/', 'BREATHING GAME', 'NEFES OYUNU'],
 ];
 
 function walk(dir, out = []) {
@@ -45,8 +46,9 @@ const meta = (html, attr, key) => {
 };
 
 function cardFor(file, html) {
-  const tr = file.startsWith('tr/');
-  const rel = tr ? file.slice(3) : file;
+  const rel = file.startsWith('tr/') ? file.slice(3) : file;
+  // A Turkish-only page outside /tr/ (the game) still gets the Turkish kicker.
+  const tr = file.startsWith('tr/') || /<html lang="tr"/.test(html);
   const title = (meta(html, 'property', 'og:title') || '').replace(/ · Taha Bagatur$/, '');
   const desc = meta(html, 'property', 'og:description') || '';
   const k = KICKERS.find(([pre]) => rel.startsWith(pre));
@@ -56,35 +58,36 @@ function cardFor(file, html) {
   return { title, desc, kicker, pageUrl, png: `og/${slug}.png` };
 }
 
-// Card look = the hand-made home card (scripts/og-home.html): fonts, compass and
-// palette are read from it so the two cannot drift apart.
+// Card look: fonts and compass come from the hand-made card (scripts/og-home.html),
+// the M mark from the site header (index.html), so neither can drift apart.
+// Colours are the night side of the W3 brand; the route line carries its warm gradient.
 const HOME = readFileSync(join(ROOT, 'scripts/og-home.html'), 'utf8');
 const FONT_FACES = HOME.split('\n').filter(l => l.startsWith('@font-face')).join('\n');
-const COMPASS = HOME.match(/<svg class="bg"[\s\S]*?<\/svg>/)[0];
-const SEAL = HOME.match(/<svg class="seal"[\s\S]*?<\/svg>/)[0];
+const COMPASS = HOME.match(/<svg class="bg"[\s\S]*?<\/svg>/)[0].replace(/^<svg class="bg"[^>]*>/, (open) => `${open}<defs><linearGradient id="og-sicak"><stop offset="0" stop-color="#ac4308"/><stop offset=".6" stop-color="#f2b036"/><stop offset="1" stop-color="#fae2b0"/></linearGradient></defs>`);
+const MARK = readFileSync(join(ROOT, 'index.html'), 'utf8').match(/<svg class="mark"[\s\S]*?<\/svg>/)[0];
 
 function cardHtml(c) {
   const titleSize = c.title.length > 70 ? 62 : c.title.length > 40 ? 72 : 84;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 ${FONT_FACES}
 html,body{margin:0}
-body{width:1200px;height:630px;overflow:hidden;background:#0f1622;color:#ece4d3;font-family:"Inter Tight",sans-serif;position:relative}
+body{width:1200px;height:630px;overflow:hidden;background:#040e2a;color:#e8edf3;font-family:"Inter Tight",sans-serif;position:relative}
 .bg{position:absolute;inset:0}
-.bg line{stroke:#c9a46a;stroke-width:.8;opacity:.07}
-.bg .rose{stroke:#c9a46a;fill:none;opacity:.16}
-.bg .rose .pt{fill:#c9a46a;stroke:none}
-.bg .route{stroke:#e0756e;stroke-width:1.6;stroke-dasharray:4 7;fill:none;opacity:.22}
+.bg line{stroke:#73a9e1;stroke-width:.8;opacity:.09}
+.bg .rose{stroke:#73a9e1;fill:none;opacity:.18}
+.bg .rose .pt{fill:#73a9e1;stroke:none}
+.bg .route{stroke:url(#og-sicak);stroke-width:1.6;stroke-dasharray:4 7;fill:none;opacity:.5}
 .in{position:absolute;left:84px;top:56px;right:84px;bottom:44px;display:flex;flex-direction:column}
 .brand{display:flex;align-items:center;gap:16px;font:600 28px "Inter Tight"}
-.seal{width:42px;height:42px} .s-bg{fill:#ece4d3} .s-fg{fill:#0f1622}
-.eb{margin-top:auto;font:400 22px "IBM Plex Mono";letter-spacing:.08em;color:#ece4d3c4}
-.eb i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#5fb393;margin-right:12px;vertical-align:2px}
+.mark{width:42px;height:42px} .m-ust{fill:#e8edf3} .m-alt{fill:#ef9b50}
+.eb{margin-top:auto;font:400 22px "IBM Plex Mono";letter-spacing:.08em;color:#acbcd1}
+.eb i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#77d0a2;margin-right:12px;vertical-align:2px}
 h1{font:400 ${titleSize}px/1.06 Fraunces,serif;margin:18px 0 0;letter-spacing:-.01em;max-width:980px;margin-bottom:auto}
-.ft{display:flex;justify-content:flex-end;font:400 18px "IBM Plex Mono";color:#ece4d3a8}
+.ft{display:flex;justify-content:flex-end;font:400 18px "IBM Plex Mono";color:#acbcd1}
 </style></head><body>
 ${COMPASS}
 <div class="in">
-<div class="brand">${SEAL}Taha Bagatur</div>
+<div class="brand">${MARK}Taha Bagatur</div>
 <div class="eb"><i></i>${esc(c.kicker)}</div>
 <h1>${esc(c.title)}</h1>
 <div class="ft"><span>${esc(c.pageUrl)}</span></div>
