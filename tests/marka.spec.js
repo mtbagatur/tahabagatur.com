@@ -143,3 +143,28 @@ test('the notes end with the 12px B stamp', async ({ page }) => {
   }
   expect(odd).toEqual([]);
 });
+
+test('the share cards of the inner pages are drawn on the W3 night ground', async ({ page, request }) => {
+  const cards = new Set();
+  for (const p of (await sitePages(request)).filter((x) => !['/', '/tr/', '/404'].includes(x))) {
+    const m = (await (await request.get(p)).text()).match(/<meta property="og:image" content="https:\/\/tahabagatur\.com([^"?]+)/);
+    if (m) cards.add(m[1]);
+  }
+  expect(cards.size).toBeGreaterThan(10);
+  await page.goto('/404');
+  // The most common colour of a corner patch is the card's ground; thin chart lines cannot outvote it.
+  const odd = await page.evaluate(async (list) => {
+    const out = [];
+    for (const src of list) {
+      const img = new Image(); img.src = src; await img.decode();
+      const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+      const d = x.getImageData(0, c.height - 60, 60, 60).data; const seen = new Map();
+      for (let i = 0; i < d.length; i += 4) { const k = `${d[i]},${d[i + 1]},${d[i + 2]}`; seen.set(k, (seen.get(k) || 0) + 1); }
+      const [r, g, b] = [...seen].sort((a, z) => z[1] - a[1])[0][0].split(',').map(Number);
+      if (Math.abs(r - 4) > 4 || Math.abs(g - 14) > 4 || Math.abs(b - 42) > 4) out.push(`${src}: rgb(${r}, ${g}, ${b})`);
+    }
+    return out;
+  }, [...cards]);
+  expect(odd).toEqual([]);
+});
