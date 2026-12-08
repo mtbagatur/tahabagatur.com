@@ -270,11 +270,12 @@ test('Game page /kiris/ has the same sharing metadata as the other pages', async
   expect(imgRes.status()).toBe(200);
   expect(imgRes.headers()['content-type']).toContain('image/png');
 
-  // Same tab icon as the rest of the site.
-  await expect(page.locator('link[rel="icon"]')).toHaveCount(1);
-  const icon = await page.locator('link[rel="icon"]').getAttribute('href');
+  // Same tab and home-screen icons as the rest of the site.
+  const icons = () => page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll((ls) => ls.map((l) => `${l.getAttribute('rel')} ${l.getAttribute('href')}`));
+  const gameIcons = await icons();
+  expect(gameIcons.length).toBeGreaterThan(0);
   await page.goto('/');
-  expect(icon).toBe(await page.locator('link[rel="icon"]').getAttribute('href'));
+  expect(gameIcons).toEqual(await icons());
 });
 
 test.describe('4. Bilingual EN <-> TR navigation and hreflang symmetry', () => {
@@ -510,7 +511,7 @@ test.describe('8. Day / night theme on every page', () => {
         await page.goto(p);
         await expect(page.locator('html'), `stored night choice on ${p}`).toHaveAttribute('data-theme', 'dark');
         const bg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
-        expect(bg, `page background token on ${p}`).toBe('#0f1622');
+        expect(bg, `page background token on ${p}`).toBe('#040e2a');
         await expect(page.locator('button.tema')).toHaveAttribute('aria-pressed', 'true');
       }
       await page.locator('button.tema').click();
@@ -618,20 +619,20 @@ test.describe('11. Top bar is the same on every page', () => {
   };
   const HOME_EXTRA = { en: 'Talks→/#speaking', tr: 'Konuşmalar→/tr/#speaking' };
 
-  test('every page carries the sealed brand and the shared section menu', async ({ page }) => {
+  test('every page carries the M mark and the shared section menu', async ({ page }) => {
     test.setTimeout(60000);
     const odd = [];
     for (const p of [...ALL_PAGES, '/notes/audit-01-claude-code-vs-hermes/', '/404']) {
       await page.goto(p);
       const bar = await page.evaluate(() => ({
         brand: (document.querySelector('header .brand') || { textContent: '' }).textContent.trim(),
-        seal: !!document.querySelector('header .brand svg.seal'),
+        mark: !!document.querySelector('header .brand svg.mark') && !document.querySelector('header svg.seal'),
         menu: [...document.querySelectorAll('header nav a')].map((a) => `${a.textContent.trim()}→${a.getAttribute('href')}`),
       }));
       const lang = p.startsWith('/tr/') ? 'tr' : 'en';
       const isHome = p === '/' || p === '/tr/';
       const want = isHome ? [...MENU[lang].slice(0, 3), HOME_EXTRA[lang], MENU[lang][3]] : MENU[lang];
-      if (bar.brand !== 'Taha Bagatur' || !bar.seal || JSON.stringify(bar.menu) !== JSON.stringify(want)) {
+      if (bar.brand !== 'Taha Bagatur' || !bar.mark || JSON.stringify(bar.menu) !== JSON.stringify(want)) {
         odd.push(`${p}: ${bar.brand} | ${bar.menu.join(', ')}`);
       }
     }

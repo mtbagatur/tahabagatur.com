@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#edf8fb"/><g transform="translate(7.04 7.04) scale(0.78)"><defs><mask id="am" maskUnits="userSpaceOnUse" x="-10" y="-10" width="84" height="84">
+<rect x="-10" y="-10" width="84" height="84" fill="#fff"/>
+<path d="M0.00 40.11L64.00 13.60" stroke="#000" stroke-width="2.4" fill="none"/></mask>
+<clipPath id="au"><path d="M-10.00 44.25L74.00 9.46L74 -10L-10 -10Z"/></clipPath><clipPath id="aa"><path d="M-10.00 44.25L74.00 9.46L74 74L-10 74Z"/></clipPath></defs>
+<g transform="translate(4.5 0)" fill-rule="evenodd"><g mask="url(#am)">
+<g fill="#023560" clip-path="url(#au)"><path d="M4 8H36A12 12 0 0 1 36 32H14V15H4Z M22 15V25H35A5 5 0 0 0 35 15Z"/><path d="M14 8H22V30H38A13 13 0 0 1 38 56H14Z M22 37V49H37.5A6 6 0 0 0 37.5 37Z"/></g>
+<g fill="#aa4511" clip-path="url(#aa)"><path d="M4 8H36A12 12 0 0 1 36 32H14V15H4Z M22 15V25H35A5 5 0 0 0 35 15Z"/><path d="M14 8H22V30H38A13 13 0 0 1 38 56H14Z M22 37V49H37.5A6 6 0 0 0 37.5 37Z"/></g>
+</g></g>
+</g></svg>

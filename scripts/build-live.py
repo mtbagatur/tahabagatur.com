@@ -18,7 +18,6 @@ if DATA.get("uptime_percent") is not None and not 0 <= float(DATA["uptime_percen
 if not isinstance(DATA.get("slo", []), list) or not isinstance(DATA.get("alarms", []), list):
     raise SystemExit("slo and alarms must be arrays")
 
-FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Crect width='11' height='11' fill='%2316233f'/%3E%3Cpath fill='%23f5f0e6' d='M6 2h1v3H6zM1 5h3v1H1zM5 5h5v1H5zM1 6h1v2H1zM3 6h1v2H3zM5 6h1v2H5zM9 6h1v2H9zM1 8h9v1H1z'/%3E%3C/svg%3E"
 
 def card(title, value, detail=""):
     heading = f'<h3>{escape(title)}</h3>' if title else ""
@@ -72,14 +71,16 @@ def build(tr=False):
 <meta name="description" content="{escape(intro)}">
 <meta name="author" content="Taha Bagatur">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f5f0e6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1622" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#edf8fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#040e2a" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://tahabagatur.com{path}">
 <link rel="alternate" hreflang="en" href="https://tahabagatur.com/live/">
 <link rel="alternate" hreflang="tr" href="https://tahabagatur.com/tr/live/">
 <link rel="alternate" hreflang="x-default" href="https://tahabagatur.com/live/">
-<link rel="icon" href="{FAVICON}">
-<link rel="stylesheet" href="/assets/site.css?v=20261207">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css?v=20261208b">
 <script src="/assets/tema.js"></script>
 <script type="application/ld+json">{structured}</script>
 <meta property="og:type" content="website">
@@ -104,7 +105,7 @@ def build(tr=False):
 <a class="skip" href="#main">{'İçeriğe geç' if tr else 'Skip to content'}</a>
 <header>
   <div class="wrap">
-    <a class="brand" href="{'/tr/' if tr else '/'}"><svg class="seal" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><rect class="s-bg" width="11" height="11"/><path class="s-fg" d="M6 2h1v3H6zM1 5h3v1H1zM5 5h5v1H5zM1 6h1v2H1zM3 6h1v2H3zM5 6h1v2H5zM9 6h1v2H9zM1 8h9v1H1z"/></svg>Taha Bagatur</a>
+    <a class="brand" href="{'/tr/' if tr else '/'}"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><mask id="hmm" maskUnits="userSpaceOnUse" x="-10" y="-10" width="84" height="84"><rect x="-10" y="-10" width="84" height="84" fill="#fff"/><path d="M0.00 40.11L64.00 13.60" stroke="#000" stroke-width="2.4" fill="none"/></mask><clipPath id="hmu"><path d="M-10.00 44.25L74.00 9.46L74 -10L-10 -10Z"/></clipPath><clipPath id="hma"><path d="M-10.00 44.25L74.00 9.46L74 74L-10 74Z"/></clipPath></defs><g transform="translate(4.5 0)" fill-rule="evenodd"><g mask="url(#hmm)"><g class="m-ust" clip-path="url(#hmu)"><path d="M4 8H36A12 12 0 0 1 36 32H14V15H4Z M22 15V25H35A5 5 0 0 0 35 15Z"/><path d="M14 8H22V30H38A13 13 0 0 1 38 56H14Z M22 37V49H37.5A6 6 0 0 0 37.5 37Z"/></g><g class="m-alt" clip-path="url(#hma)"><path d="M4 8H36A12 12 0 0 1 36 32H14V15H4Z M22 15V25H35A5 5 0 0 0 35 15Z"/><path d="M14 8H22V30H38A13 13 0 0 1 38 56H14Z M22 37V49H37.5A6 6 0 0 0 37.5 37Z"/></g></g></g></svg>Taha Bagatur</a>
     <div class="top">
       {nav}
       {tema}
