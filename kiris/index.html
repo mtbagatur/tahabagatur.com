@@ -700,7 +700,7 @@
       min-width: 34px;
       font-size: 0.76rem;
     }
-    #soundLabel, #seasonLabel, .target-tier-tag {
+    #soundLabel, #seasonLabel, #locationLabel, .target-tier-tag {
       display: none;
     }
     .target-pill {
@@ -769,6 +769,19 @@
 
   /* En dar telefon (≤360px): marka adı yerini rüzgâr ve düğmelere bırakır */
   @media (max-width: 360px) {
+    .hud-top {
+      padding-inline: 8px;
+      gap: 4px;
+    }
+    .brand-pill {
+      padding: 6px 7px;
+    }
+    .status-pill {
+      padding: 6px 6px;
+      gap: 3px;
+      font-size: 0.72rem;
+      max-width: 68px;
+    }
     .brand-title, .brand-pill .divider {
       display: none;
     }
@@ -822,7 +835,7 @@
       font-size: 0.76rem;
       min-height: 32px;
     }
-    #soundLabel, #seasonLabel, .quiver-dots, .target-tier-tag {
+    #soundLabel, #seasonLabel, #locationLabel, .quiver-dots, .target-tier-tag {
       display: none;
     }
     .hud-bottom {
@@ -884,7 +897,13 @@
   #pullHandle { position:fixed; left:0; top:0; width:0; height:0; pointer-events:none; z-index:4; }
   #pullHandle::after { content:''; position:absolute; width:30px; height:30px; left:-15px; top:-15px; border:2px solid #ffbe6b; border-radius:50%; background:rgba(255,190,107,.12); }
   #rangeCanvas { position:fixed; top:calc(110px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%); width:min(340px,calc(100vw - 32px)); height:86px; pointer-events:none; background:rgba(8,13,26,.88); border:1px solid rgba(255,190,107,.28); border-radius:14px; }
-  @media(min-width:1101px) { #rangeCanvas { top:78px; } }
+  #lessonPanel { position:fixed; top:calc(196px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%); width:min(340px,calc(100vw - 32px)); padding:8px 12px; border:1px solid rgba(255,190,107,.28); border-top:0; border-radius:0 0 14px 14px; background:rgba(8,13,26,.88); pointer-events:none; font-size:11px; line-height:1.4; color:var(--text-tinted); }
+  #lessonPanel[hidden] { display:none; }
+  #lessonTitle { color:var(--text-warm); font-weight:600; margin-right:8px; }
+  #rangeCanvas { border-radius:14px 14px 0 0; }
+  #lessonSummary { color:var(--text-warm); font-size:12px; margin:8px 0; }
+  @media(min-width:1101px) { #rangeCanvas { top:78px; } #lessonPanel { top:164px; } }
+  @media(max-height:520px) { #lessonPanel { top:148px; left:auto; right:16px; transform:none; width:250px; font-size:10px; padding:6px 9px; } }
   @media(max-height:520px) { #rangeCanvas { top:76px; left:auto; right:16px; transform:none; width:250px; height:72px; } }
 </style>
 </head>
@@ -916,6 +935,13 @@
       </svg>
       <span id="windText" data-i18n="Sakin">Sakin</span><span class="wind-drift" id="windDrift"></span>
     </div>
+    <button class="icon-btn" id="locationToggleBtn" type="button" aria-label="Bursa: mekânı değiştir" title="Mekânı değiştir (Bursa / Elazığ / İstanbul / İzmir · L)" data-i18n-aria-label="Bursa: mekânı değiştir" data-i18n-title="Mekânı değiştir (Bursa / Elazığ / İstanbul / İzmir · L)">
+      <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--tile-turquoise);">
+        <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/>
+        <circle cx="12" cy="11" r="2.2"/>
+      </svg>
+      <span id="locationLabel" data-i18n="Bursa">Bursa</span>
+    </button>
     <button class="icon-btn" id="seasonToggleBtn" type="button" aria-label="Seher: sabah atmosferini değiştir" title="Sabah atmosferini değiştir (Seher / Sis / Kar / Bahar)" data-i18n-aria-label="Seher: sabah atmosferini değiştir" data-i18n-title="Sabah atmosferini değiştir (Seher / Sis / Kar / Bahar)">
       <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--dawn-gold);">
         <path id="seasonSvgPath" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
@@ -937,13 +963,14 @@
 
 <div id="pullHandle" hidden aria-hidden="true"></div>
 <canvas id="rangeCanvas" width="680" height="172" role="img"></canvas>
+<div id="lessonPanel" role="status" aria-live="polite" aria-atomic="true"><span id="lessonTitle"></span> <span id="lessonGoal"></span></div>
 
 <div class="hud-bottom">
   <div class="guide-card" id="guideCard">
     <details class="tradition-note" id="traditionNote">
-      <summary data-i18n="Bursa · Ok meydanı">Bursa · Ok meydanı</summary>
+      <summary id="traditionSummary" data-i18n="Bursa · Ok meydanı">Bursa · Ok meydanı</summary>
       <div class="tradition-body">
-        <p data-i18n="Bursa, ilk Osmanlı başkenti. Uludağ'ın eteğinde ipek, çini ve çınarın şehri.">Bursa, ilk Osmanlı başkenti. Uludağ'ın eteğinde ipek, çini ve çınarın şehri.</p>
+        <p id="traditionLocationDesc" data-i18n="Bursa, ilk Osmanlı başkenti. Uludağ'ın eteğinde ipek, çini ve çınarın şehri.">Bursa, ilk Osmanlı başkenti. Uludağ'ın eteğinde ipek, çini ve çınarın şehri.</p>
         <p data-i18n="Ok meydanında önce edep, sonra nişan. Taşlar mesafeyi; her çekiş sabrı ölçer.">Ok meydanında önce edep, sonra nişan. Taşlar mesafeyi; her çekiş sabrı ölçer.</p>
         <dl>
           <dt data-i18n="Kemankeş">Kemankeş</dt><dd data-i18n="Geleneksel okçu.">Geleneksel okçu.</dd>
@@ -1000,6 +1027,7 @@
 
     <div class="stone-seals-row" id="stoneSealsRow" aria-label="Vurulan nişan taşları" data-i18n-aria-label="Vurulan nişan taşları"></div>
 
+    <p id="lessonSummary"></p>
     <div class="modal-footer-row">
       <p class="modal-note" id="endReflection" data-i18n="“Okçunun ilk hedefi, taştan önce kendi nefesidir.”">“Okçunun ilk hedefi, taştan önce kendi nefesidir.”</p>
       <button class="icon-btn" id="endLanguageToggleBtn" type="button" aria-label="Dil: Türkçe. Switch to English" title="Switch to English">EN</button>
@@ -1008,6 +1036,6 @@
   </div>
 </div>
 
-<script src="/kiris/kiris.js?v=20261209his" defer></script>
+<script src="/kiris/kiris.js?v=20261209nefes" defer></script>
 </body>
 </html>
