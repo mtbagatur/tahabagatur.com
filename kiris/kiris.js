@@ -53,7 +53,7 @@
     "{0} (±{1} gez) • Terazi rüzgârsız mesafeyi verir, rüzgâr payını ekle!": "{0} (±{1} gez) • Terazi rüzgârsız mesafeyi verir, rüzgâr payını ekle!",
     "{0} (±{1} gez) • Hedef: {2} ({3} gez)": "{0} (±{1} gez) • Hedef: {2} ({3} gez)",
     "Yay indirildi • Hedef: {0} ({1} gez • ±{2} gez)": "Yay indirildi • Hedef: {0} ({1} gez • ±{2} gez)",
-    "Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger": "Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger",
+    "Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger": "Yaydan geriye çek · Klavye: Boşluk, ↑/↓",
     "Nefes veriliyor... (4.0 sn)": "Nefes veriliyor... (4.0 sn)",
     "Ok {0}° açıyla Uludağ vadisinde süzülüyor": "Ok {0}° açıyla Uludağ vadisinde süzülüyor",
     "★ TAM İSABET • {0}!": "★ TAM İSABET • {0}!",
@@ -108,12 +108,12 @@
     "{0} ({1} gez)": "{0} ({1} gez)",
     "Önceki günlerde vuruldu": "Önceki günlerde vuruldu",
     "{0} • Siftah Taşı'na nişan al": "{0} • Siftah Taşı'na nişan al",
-    "Basılı tut: 4 sn nefes al • Açı: sürükle ya da ↑/↓": "Basılı tut: 4 sn nefes al • Açı: sürükle ya da ↑/↓",
+    "Basılı tut: 4 sn nefes al • Açı: sürükle ya da ↑/↓": "Yayı geriye çek, bırak · Klavye: Boşluk, ↑/↓",
     "Oturum duraklatıldı • Yay sakinlikle indirildi": "Oturum duraklatıldı • Yay sakinlikle indirildi",
-    "Yay sakinlikle indirildi • Devam etmek için basılı tut": "Yay sakinlikle indirildi • Devam etmek için basılı tut",
+    "Yay sakinlikle indirildi • Devam etmek için basılı tut": "Yay indirildi • Devam etmek için geriye çek",
     "Açı: {0}° • Hedef: {1} ({2} gez)": "Açı: {0}° • Hedef: {1} ({2} gez)",
     "4.0 sn Doldu • Bırak!": "4.0 sn Doldu • Bırak!",
-    "Basılı Tut ({0} / 4.0 sn)": "Basılı Tut ({0} / 4.0 sn)",
+    "Basılı Tut ({0} / 4.0 sn)": "Çekiş %{0}",
     "Önceki: {0}° ({1}g{2})": "Önceki: {0}° ({1}g{2})",
     "Saf ~": "Saf ~",
     " • →→ Poyraz": " • →→ Poyraz",
@@ -149,15 +149,15 @@
     "Hafif yayla, ok atmadan tutuş ve çekiş disiplini.": "Hafif yayla, ok atmadan tutuş ve çekiş disiplini.",
     "Gez": "Gez",
     "Tarihî okçulukta mesafe birimi.": "Tarihî okçulukta mesafe birimi.",
-    "Basılı tut: Nefes al ve Siftah Taşı'na nişan al": "Basılı tut: Nefes al ve Siftah Taşı'na nişan al",
-    "4 sn'de bırak • Açı: sürükle ya da ↑/↓": "4 sn'de bırak • Açı: sürükle ya da ↑/↓",
+    "Basılı tut: Nefes al ve Siftah Taşı'na nişan al": "Yayı geriye çek, bırak",
+    "4 sn'de bırak • Açı: sürükle ya da ↑/↓": "Geri dön: iptal · Klavye: Boşluk, ↑/↓",
     "Gün tamam": "Gün tamam",
     "Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.": "Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.",
     "Vurulan Taş & Tam İsabet": "Vurulan Taş & Tam İsabet",
     "0 / 5 taş": "0 / 5 taş",
     "En Uzak Atış": "En Uzak Atış",
     "Nefes & Ritim Uyumu": "Nefes & Ritim Uyumu",
-    "Ortalama Nefes & En Uzun Ahenk": "Ortalama Nefes & En Uzun Ahenk",
+    "Ortalama Nefes & En Uzun Ahenk": "Ortalama Çekiş & En Uzun Ahenk",
     "4.0 sn • x1": "4.0 sn • x1",
     "Okçu Defteri: 1. Gün • 10 Ok": "Okçu Defteri: 1. Gün • 10 Ok",
     "En İyi Atış: 0 gez": "En İyi Atış: 0 gez",
@@ -170,7 +170,14 @@
     "Ses ve dokunsal titreşim (M)": "Ses ve dokunsal titreşim (M)",
     "Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi": "Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi",
     "10 okun vadideki dağılımı ve 5 nişan taşı haritası": "10 okun vadideki dağılımı ve 5 nişan taşı haritası",
-    "Vurulan nişan taşları": "Vurulan nişan taşları"
+    "Vurulan nişan taşları": "Vurulan nişan taşları",
+    "Çekiş %{0} • {1}° nişan": "Çekiş %{0} • {1}° nişan",
+    "Bırak: at • Başlangıca dön: iptal": "Bırak: at • Başlangıca dön: iptal",
+    "Çek ← • Bırak ↗": "Çek ← • Bırak ↗",
+    "Mesafe • {0}": "Mesafe • {0}",
+    "Mesafe şeridi: beş taş, hedef {0}, {1} gez": "Mesafe şeridi: beş taş, hedef {0}, {1} gez",
+    "Kısa çekiş; yayı biraz daha geriye çek": "Kısa çekiş; yayı biraz daha geriye çek",
+    "“{0}. Ok: {1}° açı • %{2} çekiş • {3} sn • {4} gez{5}{6}.”": "“{0}. Ok: {1}° açı • %{2} çekiş • {3} sn • {4} gez{5}{6}.”"
   },
   "en": {
     "%{0}": "{0}%",
@@ -222,7 +229,7 @@
     "{0} (±{1} gez) • Terazi rüzgârsız mesafeyi verir, rüzgâr payını ekle!": "{0} (±{1} gez) • The estimate excludes wind; allow for drift!",
     "{0} (±{1} gez) • Hedef: {2} ({3} gez)": "{0} (±{1} gez) • Target: {2} ({3} gez)",
     "Yay indirildi • Hedef: {0} ({1} gez • ±{2} gez)": "Bow lowered • Target: {0} ({1} gez • ±{2} gez)",
-    "Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger": "When ready, hold and draw with a quiet 4.0 s breath",
+    "Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger": "Pull back from the bow · Keys: Space, ↑/↓",
     "Nefes veriliyor... (4.0 sn)": "Breathe out... (4.0 s)",
     "Ok {0}° açıyla Uludağ vadisinde süzülüyor": "The arrow glides through the Uludağ valley at {0}°",
     "★ TAM İSABET • {0}!": "★ BULLSEYE • {0}!",
@@ -277,12 +284,12 @@
     "{0} ({1} gez)": "{0} ({1} gez)",
     "Önceki günlerde vuruldu": "Reached on a previous day",
     "{0} • Siftah Taşı'na nişan al": "{0} • Aim at the First Stone",
-    "Basılı tut: 4 sn nefes al • Açı: sürükle ya da ↑/↓": "Hold: breathe in for 4 s • Aim: drag or ↑/↓",
+    "Basılı tut: 4 sn nefes al • Açı: sürükle ya da ↑/↓": "Pull back, release · Keys: Space, ↑/↓",
     "Oturum duraklatıldı • Yay sakinlikle indirildi": "Session paused • Bow gently lowered",
-    "Yay sakinlikle indirildi • Devam etmek için basılı tut": "Bow gently lowered • Hold to continue",
+    "Yay sakinlikle indirildi • Devam etmek için basılı tut": "Bow lowered • Pull back to continue",
     "Açı: {0}° • Hedef: {1} ({2} gez)": "Aim: {0}° • Target: {1} ({2} gez)",
     "4.0 sn Doldu • Bırak!": "4.0 s • Release!",
-    "Basılı Tut ({0} / 4.0 sn)": "Hold ({0} / 4.0 s)",
+    "Basılı Tut ({0} / 4.0 sn)": "Draw {0}%",
     "Önceki: {0}° ({1}g{2})": "Previous: {0}° ({1}g{2})",
     "Saf ~": "Still-air ~",
     " • →→ Poyraz": " • →→ NE wind",
@@ -318,15 +325,15 @@
     "Hafif yayla, ok atmadan tutuş ve çekiş disiplini.": "A light bow for practising grip and draw without shooting.",
     "Gez": "Gez · range unit",
     "Tarihî okçulukta mesafe birimi.": "A historical archery unit of distance; used for range here.",
-    "Basılı tut: Nefes al ve Siftah Taşı'na nişan al": "Hold: breathe in and aim at the First Stone",
-    "4 sn'de bırak • Açı: sürükle ya da ↑/↓": "Release at 4 s • Aim: drag or ↑/↓",
+    "Basılı tut: Nefes al ve Siftah Taşı'na nişan al": "Pull the bow back, release",
+    "4 sn'de bırak • Açı: sürükle ya da ↑/↓": "Return: cancel · Keys: Space, ↑/↓",
     "Gün tamam": "Day complete",
     "Tirkeşteki on ok vadiye ulaştı. Zihnin durulduysa pencereyi kapatıp güne dönebilirsin.": "All ten arrows have reached the valley. When your mind feels settled, close this window and return to your day.",
     "Vurulan Taş & Tam İsabet": "Stones Reached & Bullseyes",
     "0 / 5 taş": "0 / 5 stones",
     "En Uzak Atış": "Farthest Shot",
     "Nefes & Ritim Uyumu": "Breath & Rhythm Harmony",
-    "Ortalama Nefes & En Uzun Ahenk": "Average Breath & Longest Rhythm",
+    "Ortalama Nefes & En Uzun Ahenk": "Average Draw & Longest Rhythm",
     "4.0 sn • x1": "4.0 s • x1",
     "Okçu Defteri: 1. Gün • 10 Ok": "Archer’s Journal: Day 1 • 10 Arrows",
     "En İyi Atış: 0 gez": "Best Shot: 0 gez",
@@ -339,7 +346,14 @@
     "Ses ve dokunsal titreşim (M)": "Sound and vibration (M)",
     "Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi": "Kiriş: traditional archery at dawn beneath Uludağ",
     "10 okun vadideki dağılımı ve 5 nişan taşı haritası": "Map of ten arrows in the valley and five target stones",
-    "Vurulan nişan taşları": "Target stones reached"
+    "Vurulan nişan taşları": "Target stones reached",
+    "Çekiş %{0} • {1}° nişan": "Draw {0}% • Aim {1}°",
+    "Bırak: at • Başlangıca dön: iptal": "Release: shoot • Return to start: cancel",
+    "Çek ← • Bırak ↗": "Pull ← • Release ↗",
+    "Mesafe • {0}": "Range • {0}",
+    "Mesafe şeridi: beş taş, hedef {0}, {1} gez": "Range strip: five stones, target {0}, {1} gez",
+    "Kısa çekiş; yayı biraz daha geriye çek": "Short draw; pull the bow a little farther back",
+    "“{0}. Ok: {1}° açı • %{2} çekiş • {3} sn • {4} gez{5}{6}.”": "“Arrow {0}: {1}° aim • {2}% draw • {3} s • {4} gez{5}{6}.”"
   }
 };
   const LANGUAGE_KEY = 'kiris_dil_v1';
@@ -594,7 +608,6 @@
     targetWind: 0.18,
     dawnProgress: 0,
     targetDawn: 0,
-    frameInterval: 1 / 60,
     cameraZoom: 1,
     cameraZoomVel: 0,
     cameraX: 0,
@@ -618,8 +631,12 @@
     aimVel: 0,
     tremorDeg: 0,
     strainAmount: 0,
-    grabStartY: null,
-    grabStartAim: 26,
+    pullStart: null,
+    pullPoint: null,
+    pullNockStart: null,
+    pullStrength: 0,
+    pullDistance: 0,
+    lastPullMove: 0,
     activePointerId: null,
     activePointerType: 'mouse',
     inhaleFromKeyboard: false,
@@ -829,21 +846,52 @@
     return { pureGez, windDriftGez, finalGez };
   }
 
-  // --- WEB AUDIO API SOUNDSCAPE ---
+  // Original procedural audio: no recording, microphone, downloaded sample or runtime request.
+  function makeAirBuffer(audio, kind) {
+    const sr = audio.sampleRate;
+    const buffer = audio.createBuffer(1, sr * 2, sr);
+    const out = buffer.getChannelData(0);
+    const forms = kind === 'wood' ? [[370, 6, 0.8], [930, 8, 0.6], [1810, 9, 0.22]]
+      : kind === 'inhale' ? [[720, 0.85, 0.8], [1550, 1.2, 0.65], [2900, 1.1, 0.24]]
+      : [[510, 0.85, 0.9], [1180, 1.1, 0.62], [2400, 1.2, 0.2]];
+    const filters = forms.map(([frequency, q, weight]) => {
+      const omega = 2 * Math.PI * frequency / sr;
+      const alpha = Math.sin(omega) / (2 * q), a0 = 1 + alpha;
+      return { b0: alpha/a0, b2: -alpha/a0, a1: -2*Math.cos(omega)/a0, a2: (1-alpha)/a0, x1:0, x2:0, y1:0, y2:0, weight };
+    });
+    let seed = kind === 'inhale' ? 912 : kind === 'exhale' ? 913 : 914, sum = 0, peak = 0;
+    for (let i=0; i<out.length; i++) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const noise = seed / 2147483648 - 1;
+      let sample = 0;
+      for (const f of filters) {
+        const y = f.b0*noise + f.b2*f.x2 - f.a1*f.y1 - f.a2*f.y2;
+        f.x2=f.x1; f.x1=noise; f.y2=f.y1; f.y1=y;
+        sample += y*f.weight;
+      }
+      const t=i/sr;
+      // Nonperiodic articulation avoids a flat wind/hiss texture or a pitched drone.
+      const flutter = kind === 'wood'
+        ? Math.pow(0.5+0.5*Math.sin(t*71+Math.sin(t*23)*3), 3) * (0.55+0.45*Math.sin(t*9)**2)
+        : 0.65 + 0.16*Math.sin(t*17+Math.sin(t*7)) + 0.12*Math.sin(t*31.7);
+      const edge = Math.min(1, i/300, (out.length-1-i)/300);
+      out[i] = sample * flutter * edge;
+      sum += out[i]*out[i]; peak = Math.max(peak, Math.abs(out[i]));
+    }
+    const scale = Math.min(0.22 / Math.sqrt(sum/out.length), 0.92/peak);
+    for (let i=0; i<out.length; i++) out[i] *= scale;
+    return buffer;
+  }
+
+  // --- WEB AUDIO API: BREATH AND BOW ---
   const sound = {
     ctx: null,
     enabled: true,
     initialized: false,
     masterGain: null,
-    pinkBuffer: null,
-    whiteBuffer: null,
-    windBodyFilter: null,
-    windBodyGain: null,
-    windAirFilter: null,
-    windAirGain: null,
-    leafFilter: null,
-    leafGain: null,
-    birdBus: null,
+    inhaleBuffer: null,
+    exhaleBuffer: null,
+    creakBuffer: null,
     drawNodes: null,
     exhaleNodes: null,
 
@@ -854,101 +902,22 @@
       this.ctx = new AudioCtx();
       this.initialized = true;
 
-      const sr = this.ctx.sampleRate;
       this.masterGain = this.ctx.createGain();
       this.masterGain.gain.value = this.enabled ? 1.0 : 0.0;
 
       const comp = this.ctx.createDynamicsCompressor();
-      comp.threshold.value = -18;
-      comp.knee.value = 22;
-      comp.ratio.value = 3.5;
+      comp.threshold.value = -12;
+      comp.knee.value = 6;
+      comp.ratio.value = 2;
       comp.attack.value = 0.01;
       comp.release.value = 0.25;
 
       this.masterGain.connect(comp);
       comp.connect(this.ctx.destination);
 
-      const len = sr * 4;
-      this.pinkBuffer = this.ctx.createBuffer(1, len, sr);
-      this.whiteBuffer = this.ctx.createBuffer(1, len, sr);
-      const pinkOut = this.pinkBuffer.getChannelData(0);
-      const whiteOut = this.whiteBuffer.getChannelData(0);
-
-      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-      for (let i = 0; i < len; i++) {
-        const w = Math.random() * 2 - 1;
-        whiteOut[i] = w;
-        b0 = 0.99886 * b0 + w * 0.0555179;
-        b1 = 0.99332 * b1 + w * 0.0750759;
-        b2 = 0.96900 * b2 + w * 0.1538520;
-        b3 = 0.86650 * b3 + w * 0.3104856;
-        b4 = 0.55000 * b4 + w * 0.5329522;
-        b5 = -0.7616 * b5 - w * 0.0168980;
-        pinkOut[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.045;
-        b6 = w * 0.115926;
-      }
-
-      const windBodySrc = this.ctx.createBufferSource();
-      windBodySrc.buffer = this.pinkBuffer;
-      windBodySrc.loop = true;
-      this.windBodyFilter = this.ctx.createBiquadFilter();
-      this.windBodyFilter.type = 'lowpass';
-      this.windBodyFilter.frequency.value = 210;
-      this.windBodyGain = this.ctx.createGain();
-      this.windBodyGain.gain.value = 0.025;
-      windBodySrc.connect(this.windBodyFilter);
-      this.windBodyFilter.connect(this.windBodyGain);
-      this.windBodyGain.connect(this.masterGain);
-      windBodySrc.start(0);
-
-      const windAirSrc = this.ctx.createBufferSource();
-      windAirSrc.buffer = this.pinkBuffer;
-      windAirSrc.loop = true;
-      this.windAirFilter = this.ctx.createBiquadFilter();
-      this.windAirFilter.type = 'bandpass';
-      this.windAirFilter.frequency.value = 390;
-      this.windAirFilter.Q.value = 1.9;
-      this.windAirGain = this.ctx.createGain();
-      this.windAirGain.gain.value = 0.015;
-      windAirSrc.connect(this.windAirFilter);
-      this.windAirFilter.connect(this.windAirGain);
-      this.windAirGain.connect(this.masterGain);
-      windAirSrc.start(0.7);
-
-      const leafSrc = this.ctx.createBufferSource();
-      leafSrc.buffer = this.whiteBuffer;
-      leafSrc.loop = true;
-      const leafHp = this.ctx.createBiquadFilter();
-      leafHp.type = 'highpass';
-      leafHp.frequency.value = 1650;
-      this.leafFilter = this.ctx.createBiquadFilter();
-      this.leafFilter.type = 'bandpass';
-      this.leafFilter.frequency.value = 2800;
-      this.leafFilter.Q.value = 1.4;
-      this.leafGain = this.ctx.createGain();
-      this.leafGain.gain.value = 0.004;
-      leafSrc.connect(leafHp);
-      leafHp.connect(this.leafFilter);
-      this.leafFilter.connect(this.leafGain);
-      this.leafGain.connect(this.masterGain);
-      leafSrc.start(1.3);
-
-      this.birdBus = this.ctx.createGain();
-      this.birdBus.gain.value = 1.0;
-      this.birdBus.connect(this.masterGain);
-
-      const delay = this.ctx.createDelay(0.5);
-      delay.delayTime.value = 0.22;
-      const echoFilter = this.ctx.createBiquadFilter();
-      echoFilter.type = 'lowpass';
-      echoFilter.frequency.value = 1600;
-      const echoGain = this.ctx.createGain();
-      echoGain.gain.value = 0.24;
-
-      this.birdBus.connect(delay);
-      delay.connect(echoFilter);
-      echoFilter.connect(echoGain);
-      echoGain.connect(this.masterGain);
+      this.inhaleBuffer = makeAirBuffer(this.ctx, 'inhale');
+      this.exhaleBuffer = makeAirBuffer(this.ctx, 'exhale');
+      this.creakBuffer = makeAirBuffer(this.ctx, 'wood');
     },
 
     resume() {
@@ -993,262 +962,112 @@
       );
     },
 
-    updateAmbience(wind, dawn, time) {
-      if (!this.initialized || !this.enabled || !this.ctx || this.ctx.state !== 'running') return;
-      const now = this.ctx.currentTime;
-      const absW = Math.min(1.2, Math.abs(wind));
-      const gust = 0.5 + 0.3 * Math.sin(time * 0.33) + 0.2 * Math.sin(time * 0.77);
-      const modeId = getActiveMorning().id;
-
-      // 4 Sabah Moduna Göre Akustik Kimlik (Kar: bas/yumuşak, Sis: derin, Bahar: canlı yaprak)
-      const windFreqMult = modeId === 'kar' ? 0.76 : (modeId === 'sis' ? 0.88 : 1.0);
-      const leafMult = modeId === 'kar' ? 0.32 : (modeId === 'bahar' ? 1.45 : 1.0);
-
-      this.windBodyFilter.frequency.setTargetAtTime((155 + absW * 330 + gust * 65) * windFreqMult, now, 0.12);
-      this.windBodyGain.gain.setTargetAtTime(0.018 + absW * 0.032, now, 0.15);
-
-      this.windAirFilter.frequency.setTargetAtTime((290 + absW * 510 + gust * 130) * windFreqMult, now, 0.12);
-      this.windAirGain.gain.setTargetAtTime(0.006 + absW * 0.036 * gust, now, 0.15);
-
-      this.leafFilter.frequency.setTargetAtTime(2600 + absW * 1250, now, 0.15);
-      this.leafGain.gain.setTargetAtTime((0.002 + absW * 0.012) * gust * leafMult, now, 0.15);
-    },
-
     startBowDraw() {
       if (!this.enabled) return;
       this.resume();
       if (!this.ctx) return;
-
       this.stopBowDraw();
+      this.stopExhale();
       const now = this.ctx.currentTime;
-
-      const stringOsc = this.ctx.createOscillator();
-      const stringFilter = this.ctx.createBiquadFilter();
-      const stringGain = this.ctx.createGain();
-
-      stringOsc.type = 'triangle';
-      stringOsc.frequency.setValueAtTime(98, now);
-      stringOsc.frequency.linearRampToValueAtTime(146.83, now + IDEAL_INHALE);
-
-      stringFilter.type = 'lowpass';
-      stringFilter.frequency.value = 380;
-
-      stringGain.gain.setValueAtTime(0.001, now);
-      stringGain.gain.linearRampToValueAtTime(0.016, now + 0.8);
-      stringGain.gain.linearRampToValueAtTime(0.008, now + 4.5);
-
-      stringOsc.connect(stringFilter);
-      stringFilter.connect(stringGain);
-      stringGain.connect(this.masterGain);
-      stringOsc.start(now);
-
-      const harmGain = this.ctx.createGain();
-      harmGain.gain.setValueAtTime(0.0001, now);
-      harmGain.connect(this.masterGain);
-
-      const freqs = [293.66, 440.00, 587.33];
-      const weights = [1.0, 0.6, 0.35];
-      const harmOscs = freqs.map((f, idx) => {
-        const o = this.ctx.createOscillator();
-        const g = this.ctx.createGain();
-        o.type = 'sine';
-        o.frequency.value = f;
-        g.gain.value = weights[idx];
-        o.connect(g);
-        g.connect(harmGain);
-        o.start(now);
-        return o;
-      });
-
-      this.drawNodes = { stringOsc, stringFilter, stringGain, harmOscs, harmGain, breathSrc: null, breathGain: null };
-
-      // 3) Meditatif Nefes Alış Hava Fısıltısı (450 -> 680 Hz Bandpass Pink Noise)
-      if (this.pinkBuffer) {
-        const breathSrc = this.ctx.createBufferSource();
-        breathSrc.buffer = this.pinkBuffer;
-        breathSrc.loop = true;
-
-        const breathFilter = this.ctx.createBiquadFilter();
-        breathFilter.type = 'bandpass';
-        breathFilter.Q.value = 1.6;
-        breathFilter.frequency.setValueAtTime(450, now);
-        breathFilter.frequency.linearRampToValueAtTime(680, now + IDEAL_INHALE);
-
-        const breathGain = this.ctx.createGain();
-        breathGain.gain.setValueAtTime(0.0001, now);
-        breathGain.gain.linearRampToValueAtTime(0.018, now + 0.65);
-        breathGain.gain.linearRampToValueAtTime(0.012, now + 2.8);
-        breathGain.gain.linearRampToValueAtTime(0, now + 3.45);
-
-        breathSrc.connect(breathFilter);
-        breathFilter.connect(breathGain);
-        breathGain.connect(this.masterGain);
-        breathSrc.start(now);
-
-        this.drawNodes.breathSrc = breathSrc;
-        this.drawNodes.breathGain = breathGain;
-      }
+      const breathSrc = this.ctx.createBufferSource();
+      breathSrc.buffer = this.inhaleBuffer;
+      breathSrc.loop = true;
+      const breathGain = this.ctx.createGain();
+      breathGain.gain.setValueAtTime(0, now);
+      breathGain.gain.linearRampToValueAtTime(0.45, now + 0.12);
+      breathSrc.connect(breathGain).connect(this.masterGain);
+      breathSrc.start(now);
+      const creakSrc = this.ctx.createBufferSource();
+      creakSrc.buffer = this.creakBuffer;
+      creakSrc.loop = true;
+      const creakFilter = this.ctx.createBiquadFilter();
+      creakFilter.type = 'lowpass';
+      creakFilter.frequency.value = 900;
+      const creakGain = this.ctx.createGain();
+      creakGain.gain.setValueAtTime(0, now);
+      creakSrc.connect(creakFilter).connect(creakGain).connect(this.masterGain);
+      creakSrc.start(now);
+      this.drawNodes = { breathSrc, breathGain, creakSrc, creakGain, creakFilter };
     },
 
-    updateBowDraw(inhaleSec, breathWin) {
+    updateBowDraw(inhaleSec, breathWin, strength = inhaleSec / IDEAL_INHALE, moving = true) {
       if (!this.drawNodes || !this.ctx || !this.enabled) return;
       const now = this.ctx.currentTime;
-      const closeness = Math.exp(-Math.pow((inhaleSec - IDEAL_INHALE) / (breathWin * 1.15), 2));
-      this.drawNodes.harmGain.gain.setTargetAtTime(0.0002 + closeness * 0.028, now, 0.06);
-
-      if (inhaleSec > 4.35) {
-        const strainWobble = 152 + Math.sin(inhaleSec * 28) * 14;
-        this.drawNodes.stringOsc.frequency.setTargetAtTime(strainWobble, now, 0.03);
-        this.drawNodes.stringGain.gain.cancelScheduledValues(now);
-        this.drawNodes.stringGain.gain.setTargetAtTime(0.022, now, 0.05);
-        if (this.drawNodes.breathGain) {
-          this.drawNodes.breathGain.gain.setTargetAtTime(0, now, 0.05);
-        }
-      }
-    },
-
-    playPeakChime() {
-      if (!this.enabled || !this.ctx) return;
-      const now = this.ctx.currentTime;
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(587.33, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(0.02, now + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
-      osc.connect(gain);
-      gain.connect(this.masterGain);
-      osc.start(now);
-      osc.stop(now + 1.15);
+      const n = this.drawNodes;
+      // A brief intake tail then silence while holding; movement starts the breath again.
+      const breathing = state.inhaleFromKeyboard ? inhaleSec < 3.45 : moving && strength < 0.98;
+      n.breathGain.gain.setTargetAtTime(breathing ? 0.45 : 0, now, breathing ? 0.08 : 0.045);
+      n.creakSrc.playbackRate.setTargetAtTime(0.7 + clamp(strength, 0, 1) * 0.8, now, 0.04);
+      n.creakFilter.frequency.setTargetAtTime(650 + clamp(strength, 0, 1) * 1900, now, 0.04);
+      n.creakGain.gain.setTargetAtTime((0.05 + 0.34 * clamp(strength, 0, 1)) * (moving ? 1 : 0.24), now, 0.04);
     },
 
     stopBowDraw() {
       if (!this.drawNodes || !this.ctx) return;
-      try {
-        const now = this.ctx.currentTime;
-        this.drawNodes.stringGain.gain.cancelScheduledValues(now);
-        this.drawNodes.stringGain.gain.setTargetAtTime(0.0001, now, 0.04);
-        this.drawNodes.harmGain.gain.setTargetAtTime(0.0001, now, 0.05);
-        if (this.drawNodes.breathGain && this.drawNodes.breathSrc) {
-          this.drawNodes.breathGain.gain.cancelScheduledValues(now);
-          this.drawNodes.breathGain.gain.setTargetAtTime(0.0001, now, 0.04);
-          this.drawNodes.breathSrc.stop(now + 0.12);
-        }
-        this.drawNodes.stringOsc.stop(now + 0.12);
-        this.drawNodes.harmOscs.forEach(o => o.stop(now + 0.15));
-      } catch (e) {}
+      const now = this.ctx.currentTime;
+      const nodes = this.drawNodes;
+      for (const [src, gain] of [[nodes.breathSrc, nodes.breathGain], [nodes.creakSrc, nodes.creakGain]]) {
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.setTargetAtTime(0, now, 0.015);
+        try { src.stop(now + 0.1); } catch (e) {}
+        src.onended = () => { src.disconnect(); gain.disconnect(); };
+      }
       this.drawNodes = null;
     },
 
-    playExhale(durationSec = 3.8) {
-      if (!this.enabled || !this.ctx || !this.pinkBuffer) return;
+    playExhale(durationSec = 1.6) {
+      if (!this.enabled || !this.ctx) return;
       this.stopExhale();
-      try {
-        const now = this.ctx.currentTime;
-        const exSrc = this.ctx.createBufferSource();
-        exSrc.buffer = this.pinkBuffer;
-        exSrc.loop = true;
-
-        const exFilter = this.ctx.createBiquadFilter();
-        exFilter.type = 'bandpass';
-        exFilter.Q.value = 1.4;
-        exFilter.frequency.setValueAtTime(640, now);
-        exFilter.frequency.exponentialRampToValueAtTime(310, now + durationSec);
-
-        const exGain = this.ctx.createGain();
-        exGain.gain.setValueAtTime(0.0001, now);
-        exGain.gain.linearRampToValueAtTime(0.018, now + 0.25);
-        exGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
-
-        exSrc.connect(exFilter);
-        exFilter.connect(exGain);
-        exGain.connect(this.masterGain);
-        exSrc.start(now);
-        exSrc.stop(now + durationSec + 0.05);
-        this.exhaleNodes = { exSrc, exGain };
-        exSrc.onended = () => {
-          if (this.exhaleNodes && this.exhaleNodes.exSrc === exSrc) {
-            this.exhaleNodes = null;
-          }
-        };
-      } catch (e) {}
+      const now = this.ctx.currentTime;
+      const exSrc = this.ctx.createBufferSource();
+      exSrc.buffer = this.exhaleBuffer;
+      exSrc.loop = true;
+      const exGain = this.ctx.createGain();
+      const duration = Math.min(1.6, durationSec);
+      exGain.gain.setValueAtTime(0, now);
+      exGain.gain.linearRampToValueAtTime(0.72, now + 0.09);
+      exGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      exSrc.connect(exGain).connect(this.masterGain);
+      exSrc.start(now);
+      exSrc.stop(now + duration + 0.05);
+      this.exhaleNodes = { exSrc, exGain };
+      exSrc.onended = () => {
+        exSrc.disconnect(); exGain.disconnect();
+        if (this.exhaleNodes && this.exhaleNodes.exSrc === exSrc) this.exhaleNodes = null;
+      };
     },
 
     stopExhale() {
       if (!this.exhaleNodes || !this.ctx) return;
-      try {
-        const now = this.ctx.currentTime;
-        this.exhaleNodes.exGain.gain.cancelScheduledValues(now);
-        this.exhaleNodes.exGain.gain.setTargetAtTime(0.0001, now, 0.03);
-        this.exhaleNodes.exSrc.stop(now + 0.08);
-      } catch (e) {}
+      const now = this.ctx.currentTime;
+      this.exhaleNodes.exGain.gain.cancelScheduledValues(now);
+      this.exhaleNodes.exGain.gain.setTargetAtTime(0, now, 0.015);
+      try { this.exhaleNodes.exSrc.stop(now + 0.1); } catch (e) {}
       this.exhaleNodes = null;
     },
 
     playRelease(harmony, aimDeg) {
       if (!this.enabled || !this.ctx) return;
       const now = this.ctx.currentTime;
-
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(135 + harmony * 45, now);
-      osc.frequency.exponentialRampToValueAtTime(64, now + 0.42);
-      gain.gain.setValueAtTime(0.095, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-      osc.connect(gain);
-      gain.connect(this.masterGain);
-      osc.start(now);
-      osc.stop(now + 0.46);
-
-      const bodyOsc = this.ctx.createOscillator();
-      const bodyGain = this.ctx.createGain();
-      bodyOsc.type = 'sine';
-      bodyOsc.frequency.setValueAtTime(92, now);
-      bodyOsc.frequency.exponentialRampToValueAtTime(44, now + 0.08);
-      bodyGain.gain.setValueAtTime(0.075, now);
-      bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
-      bodyOsc.connect(bodyGain);
-      bodyGain.connect(this.masterGain);
-      bodyOsc.start(now);
-      bodyOsc.stop(now + 0.12);
-
-      if (this.whiteBuffer) {
-        const whooshSrc = this.ctx.createBufferSource();
-        whooshSrc.buffer = this.whiteBuffer;
-        const bp = this.ctx.createBiquadFilter();
-        bp.type = 'bandpass';
-        const startFreq = clamp(2100 + (DEFAULT_AIM_DEG - aimDeg) * 35, 1400, 2800);
-        bp.frequency.setValueAtTime(startFreq, now);
-        bp.frequency.exponentialRampToValueAtTime(480, now + 0.32);
-        bp.Q.setValueAtTime(2.2, now);
-
-        const wGain = this.ctx.createGain();
-        wGain.gain.setValueAtTime(0.001, now);
-        wGain.gain.linearRampToValueAtTime(0.065, now + 0.025);
-        wGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
-
-        whooshSrc.connect(bp);
-        bp.connect(wGain);
-        wGain.connect(this.masterGain);
-        whooshSrc.start(now);
-        whooshSrc.stop(now + 0.37);
-      }
-
-      if (harmony > 0.72) {
-        [440, 659.25].forEach((freq, idx) => {
-          const chime = this.ctx.createOscillator();
-          const cGain = this.ctx.createGain();
-          chime.type = 'sine';
-          chime.frequency.setValueAtTime(freq, now + 0.04 + idx * 0.03);
-          cGain.gain.setValueAtTime(0.019 * harmony, now + 0.04 + idx * 0.03);
-          cGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
-          chime.connect(cGain);
-          cGain.connect(this.masterGain);
-          chime.start(now + 0.04 + idx * 0.03);
-          chime.stop(now + 1.5);
-        });
+      // A dry midrange crack and two short string modes survive a phone speaker.
+      const crack = this.ctx.createBufferSource();
+      crack.buffer = this.creakBuffer;
+      crack.playbackRate.value = 2.5;
+      const crackGain = this.ctx.createGain();
+      crackGain.gain.setValueAtTime(0.9, now);
+      crackGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
+      crack.connect(crackGain).connect(this.masterGain);
+      crack.start(now); crack.stop(now + 0.09);
+      for (const [frequency, amplitude] of [[390, 0.23], [780, 0.1]]) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(frequency, now);
+        osc.frequency.exponentialRampToValueAtTime(frequency * 0.58, now + 0.16);
+        gain.gain.setValueAtTime(amplitude, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+        osc.connect(gain).connect(this.masterGain);
+        osc.start(now); osc.stop(now + 0.2);
       }
     },
 
@@ -1295,76 +1114,10 @@
           nGain.gain.linearRampToValueAtTime(0.026 / (1 + idx * 0.3), tStart + 0.12);
           nGain.gain.exponentialRampToValueAtTime(0.0001, tStart + 2.0);
           flute.connect(nGain);
-          nGain.connect(this.birdBus || this.masterGain);
+          nGain.connect(this.masterGain);
           flute.start(tStart);
           flute.stop(tStart + 2.05);
         });
-      }
-    },
-
-    playDawnBird() {
-      if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
-      const now = this.ctx.currentTime;
-      const targetBus = this.birdBus || this.masterGain;
-
-      if (Math.random() < 0.36) {
-        const pattern = [
-          { t: 0.0, d: 0.18, f1: 430, f2: 445 },
-          { t: 0.24, d: 0.28, f1: 455, f2: 425 },
-          { t: 0.58, d: 0.20, f1: 420, f2: 400 }
-        ];
-        pattern.forEach(note => {
-          const osc = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(note.f1, now + note.t);
-          osc.frequency.linearRampToValueAtTime(note.f2, now + note.t + note.d);
-          g.gain.setValueAtTime(0.0001, now + note.t);
-          g.gain.linearRampToValueAtTime(0.012, now + note.t + 0.04);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + note.t + note.d);
-          osc.connect(g);
-          g.connect(targetBus);
-          osc.start(now + note.t);
-          osc.stop(now + note.t + note.d + 0.02);
-        });
-      } else {
-        const count = 2 + Math.floor(Math.random() * 2);
-        let offset = 0;
-        for (let i = 0; i < count; i++) {
-          const f1 = 1850 + Math.random() * 750;
-          const f2 = f1 + (Math.random() > 0.4 ? 380 : -260);
-          const dur = 0.11 + Math.random() * 0.07;
-
-          const osc1 = this.ctx.createOscillator();
-          const osc2 = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
-
-          osc1.type = 'sine';
-          osc2.type = 'triangle';
-          osc1.frequency.setValueAtTime(f1, now + offset);
-          osc1.frequency.exponentialRampToValueAtTime(f2, now + offset + dur);
-          osc2.frequency.setValueAtTime(f1 * 1.5, now + offset);
-          osc2.frequency.exponentialRampToValueAtTime(f2 * 1.5, now + offset + dur);
-
-          const g2 = this.ctx.createGain();
-          g2.gain.value = 0.18;
-
-          g.gain.setValueAtTime(0.0001, now + offset);
-          g.gain.linearRampToValueAtTime(0.013, now + offset + 0.025);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + offset + dur);
-
-          osc1.connect(g);
-          osc2.connect(g2);
-          g2.connect(g);
-          g.connect(targetBus);
-
-          osc1.start(now + offset);
-          osc2.start(now + offset);
-          osc1.stop(now + offset + dur + 0.02);
-          osc2.stop(now + offset + dur + 0.02);
-
-          offset += dur + 0.04;
-        }
       }
     },
 
@@ -1554,6 +1307,7 @@
   }
 
   function resize() {
+    if (state.phase === 'INHALE') cancelInhale();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     state.width = window.innerWidth;
     state.height = window.innerHeight;
@@ -1639,7 +1393,7 @@
 
   // --- KOORDİNAT VE ARAZİ ---
   function getArcherWorldX() {
-    return clamp(state.width * 0.125, 70, 134);
+    return state.width < 600 ? clamp(state.width * 0.38, 100, 148) : clamp(state.width * 0.125, 70, 134);
   }
 
   function gezToWorldX(gez) {
@@ -1661,8 +1415,9 @@
 
   // --- NEFES, NİŞAN VE OK ATIŞ MEKANİĞİ ---
   function startInhale(clientY = null) {
-    if (state.phase === 'DONE' || state.phase === 'FLIGHT') return;
+    if (state.phase === 'DONE' || state.phase === 'FLIGHT' || state.phase === 'INHALE') return;
     state.phase = 'INHALE';
+    state.pullStrength = state.pullDistance = 0;
     state.hasInteractedOnce = true;
     state.inhaleStart = performance.now();
     state.inhaleDuration = 0;
@@ -1673,13 +1428,6 @@
     state.strainAmount = 0;
     state.inhaleFromKeyboard = clientY === null;
     if (clientY === null) state.activePointerType = 'mouse';
-
-    if (clientY !== null) {
-      state.grabStartY = clientY;
-      state.grabStartAim = state.targetAimDeg;
-    } else {
-      state.grabStartY = null;
-    }
 
     const tStone = getActiveTargetStone();
     sound.startBowDraw();
@@ -1697,8 +1445,7 @@
     state.inhaleDuration = 0;
     state.tremorDeg = 0;
     state.strainAmount = 0;
-    state.activePointerId = null;
-    state.grabStartY = null;
+    clearPull();
     const tStone = getActiveTargetStone();
     setGuideMain(reasonText || translate("Yay indirildi • Hedef: {0} ({1} gez • ±{2} gez)", [tStone.name, tStone.gez, tStone.tolerance]));
     setGuideSub(translate("Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger"));
@@ -1707,7 +1454,7 @@
 
   function releaseArrow() {
     if (state.phase !== 'INHALE') return;
-    if (state.inhaleDuration < 0.18) {
+    if (state.inhaleFromKeyboard ? state.inhaleDuration < 0.18 : state.pullDistance < 12) {
       cancelInhale();
       return;
     }
@@ -1715,12 +1462,15 @@
     guideCardEl.classList.remove('golden', 'strain');
 
     const tStone = getActiveTargetStone();
-    const pullSec = Math.max(0.25, state.inhaleDuration);
-    const diff = Math.abs(pullSec - IDEAL_INHALE);
+    const powerSec = state.inhaleFromKeyboard ? Math.max(0.25, state.inhaleDuration) : state.pullStrength * IDEAL_INHALE;
+    const pullSec = Math.max(0, (performance.now()-state.inhaleStart)/1000);
+    const drawStrength = clamp(powerSec/IDEAL_INHALE,0,1);
+    clearPull();
+    const diff = Math.abs(powerSec - IDEAL_INHALE);
     const sigma = (tStone.breathWin || 0.45) * 2.2;
     const harmony = Math.max(0.15, Math.exp(-(diff * diff) / (sigma * sigma)));
 
-    if (harmony >= 0.74 && pullSec <= 4.38) {
+    if (harmony >= 0.74 && powerSec <= 4.38) {
       state.harmonyStreak++;
       state.maxStreak = Math.max(state.maxStreak, state.harmonyStreak);
     } else {
@@ -1736,7 +1486,7 @@
     state.stringVibTime = 0;
     state.recoilOffset = 1.0; // Fiziksel yay geri tepme hissi
 
-    const metrics = computeShotMetrics(pullSec, effectiveAimDeg, harmony, true);
+    const metrics = computeShotMetrics(powerSec, effectiveAimDeg, harmony, true);
     const finalGez = metrics.finalGez;
 
     const startX = getArcherWorldX() + 20;
@@ -1764,7 +1514,9 @@
       windDriftGez: metrics.windDriftGez,
       harmony,
       pullSec,
-      overdrawn: pullSec > 4.35,
+      drawStrength,
+      keyboardDraw: state.inhaleFromKeyboard,
+      overdrawn: powerSec > 4.35,
       isAhenk: state.harmonyStreak >= 2,
       startledTreeSet: new Set(),
       trail: []
@@ -1898,6 +1650,8 @@
       gez: arrow.gez,
       aimDeg: arrow.aimDeg,
       pullSec: arrow.pullSec,
+      drawStrength: arrow.drawStrength,
+      keyboardDraw: arrow.keyboardDraw,
       windDriftGez: arrow.windDriftGez || 0,
       pureGez: Math.round(arrow.gez - (arrow.windDriftGez || 0))
     };
@@ -1906,6 +1660,8 @@
       gez: arrow.gez,
       harmony: arrow.harmony,
       pullSec: arrow.pullSec,
+      drawStrength: arrow.drawStrength,
+      keyboardDraw: arrow.keyboardDraw,
       aimDeg: arrow.aimDeg,
       windDriftGez: arrow.windDriftGez || 0,
       get nearStone() { return nearHit ? nearestStone.name : null; },
@@ -1927,7 +1683,9 @@
       let advice = '';
       if (arrow.overdrawn) {
         advice = translate("Yayı 4.3 sn'den fazla tutunca kol titredi; tam 4.0 sn'de bırak");
-      } else if (arrow.pullSec < 3.3) {
+      } else if (!arrow.keyboardDraw && arrow.drawStrength < 0.83) {
+        advice = translate("Kısa çekiş; yayı biraz daha geriye çek");
+      } else if (arrow.keyboardDraw && arrow.pullSec < 3.3) {
         advice = translate("Erken bıraktın; 4.0 sn tam nefes mesafeyi dengeler");
       } else if (targetStone.blindWind && Math.abs(arrow.windDriftGez) >= 12) {
         const wDir = arrow.windDriftGez > 0 ? translate("+{0} gez ileri itti", [arrow.windDriftGez]) : translate("{0} gez kısalttı", [arrow.windDriftGez]);
@@ -2280,6 +2038,7 @@
     const wDrift = s.windDriftGez || 0;
     const wStr = Math.abs(wDrift) >= 4 ? translate(" • Rüzgâr {0}{1}g", [wDrift > 0 ? '+' : '', wDrift]) : '';
     const hitStr = s.bull ? ` • ★ ${s.conquered || s.nearStone}` : (s.conquered ? ` • ✓ ${s.conquered}` : '');
+    if (!s.keyboardDraw) return translate("“{0}. Ok: {1}° açı • %{2} çekiş • {3} sn • {4} gez{5}{6}.”", [idx+1, Math.round(s.aimDeg), Math.round(s.drawStrength*100), s.pullSec.toFixed(1), s.gez, wStr, hitStr]);
     return translate("“{0}. Ok: {1}° açı • {2} sn nefes (%{3} uyum) • {4} gez{5}{6}.”", [idx + 1, Math.round(s.aimDeg), s.pullSec.toFixed(1), hPct, s.gez, wStr, hitStr]);
   }
 
@@ -2475,6 +2234,7 @@
     state.phase = 'IDLE';
     state.dawnProgress = 0;
     state.targetDawn = 0;
+    clearPull();
     state.cameraZoom = 1;
     state.cameraZoomVel = 0;
     state.cameraX = 0;
@@ -2613,43 +2373,81 @@
   });
 
   // --- GİRİŞ KONTROLLERİ VE SAĞLAMLIK (break-ui & visibilitychange) ---
+  function bowScreenPoint() {
+    const x = getArcherWorldX();
+    const y = getGroundY(x)-44;
+    return { x: x+(18-state.cameraX)*state.cameraZoom, y: y-8*state.cameraZoom };
+  }
+
+  function fullPullDistance() {
+    return Math.min(110, (getArcherWorldX()+18) * 0.62);
+  }
+
+  function clearPull() {
+    const pointerId = state.activePointerId;
+    state.activePointerId = null;
+    if (pointerId !== null) {
+      try { canvas.releasePointerCapture(pointerId); } catch (e) {}
+    }
+    state.pullStart = state.pullPoint = state.pullNockStart = null;
+    document.getElementById('pullHandle').hidden = true;
+  }
+
   function onPointerDown(e) {
     lastInputWasKeyboard = false;
-    if (e.target.closest('button, details') || e.target.closest('.modal-card')) return;
-    if (e.button !== undefined && e.button !== 0) return; // Yalnızca sol tık veya dokunma
-    if (state.phase === 'DONE' || state.phase === 'FLIGHT') return;
-    // Nefes sürerken (ikinci parmak ya da klavyeyle başlamış çekiş) yeni basış çekişi baştan başlatmaz
-    if (state.phase === 'INHALE') return;
-
+    if (e.target !== canvas || (e.button !== undefined && e.button !== 0)) return;
+    if (state.phase !== 'IDLE' && state.phase !== 'SETTLE') return;
+    const bow = bowScreenPoint();
+    // Forgiving 128px hit region around the archer, not the entire landscape.
+    if (Math.hypot(e.clientX-bow.x, e.clientY-bow.y) > 64) return;
     state.activePointerId = e.pointerId;
     state.activePointerType = e.pointerType || 'mouse';
-    try {
-      canvas.setPointerCapture(e.pointerId);
-    } catch (err) {}
     startInhale(e.clientY);
+    state.pullStart = { x:e.clientX, y:e.clientY };
+    state.pullPoint = { ...state.pullStart };
+    const ax = getArcherWorldX(), ground = getGroundY(ax), rot = state.aimAngleDeg*Math.PI/180*0.85;
+    state.pullNockStart = {
+      x: ax+(3+14*Math.cos(rot)-state.cameraX)*state.cameraZoom,
+      y: ground-44+(-2-14*Math.sin(rot))*state.cameraZoom
+    };
+    state.lastPullMove = performance.now();
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    const handle = document.getElementById('pullHandle');
+    handle.hidden = false;
+    handle.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
   }
 
   function onPointerMove(e) {
-    if (state.phase !== 'INHALE' || state.grabStartY === null) return;
-    if (state.activePointerId !== null && e.pointerId !== state.activePointerId) return;
-    const deltaY = state.grabStartY - e.clientY;
-    const rawAim = state.grabStartAim + deltaY * 0.095;
-    state.targetAimDeg = rubberband(rawAim, 22, 48);
+    if (state.phase !== 'INHALE' || !state.pullStart || e.pointerId !== state.activePointerId) return;
+    const dx = state.pullStart.x-e.clientX, dy = e.clientY-state.pullStart.y;
+    state.pullDistance = dx > 0 ? Math.hypot(dx, dy) : 0;
+    state.pullStrength = clamp(state.pullDistance / fullPullDistance(), 0, 1);
+    if (state.pullDistance > 6) {
+      const aim = Math.atan2(dy, dx) * 180 / Math.PI;
+      state.targetAimDeg = clamp(aim, 22, 48);
+      state.aimAngleDeg = state.targetAimDeg;
+      state.aimVel = 0;
+    }
+    state.drawAmount = state.pullStrength;
+    state.drawVel = 0;
+    state.pullPoint = { x:e.clientX, y:e.clientY };
+    state.lastPullMove = performance.now();
+    document.getElementById('pullHandle').style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
   }
 
   function onPointerUp(e) {
-    // Yalnız çekişi başlatan parmak/fare bırakınca ok çıkar; klavyeyle başlayan çekişi tıklama bırakmaz
-    if (state.activePointerId === null || e.pointerId !== state.activePointerId) return;
-    state.activePointerId = null;
-    state.grabStartY = null;
-    if (state.phase === 'INHALE' && !state.inhaleFromKeyboard) {
-      releaseArrow();
-    }
+    if (e.pointerId !== state.activePointerId) return;
+    // Use the release coordinate even if the platform coalesced the last move.
+    onPointerMove(e);
+    releaseArrow();
   }
 
-  window.addEventListener('pointerdown', onPointerDown);
+  canvas.addEventListener('pointerdown', onPointerDown);
   window.addEventListener('pointermove', onPointerMove);
   window.addEventListener('pointerup', onPointerUp);
+  canvas.addEventListener('lostpointercapture', (e) => {
+    if (e.pointerId === state.activePointerId) cancelInhale();
+  });
   window.addEventListener('pointercancel', (e) => {
     if (e.pointerId === state.activePointerId) cancelInhale();
   });
@@ -3462,85 +3260,51 @@
   }
 
   // İlk 30 Saniye Görsel Öğretici (Oyuncu hiçbir metin okumadan basılı tutup 4.0 sn'de bırakacağını görür)
+  const rangeCanvas = document.getElementById('rangeCanvas');
+  const rangeCtx = rangeCanvas.getContext('2d');
+  let rangeLabel = '', rangeFrameKey = '';
+  function drawRangeStrip() {
+    const c = rangeCtx, w = 340, h = 86;
+    const arrow=state.activeArrow, shown=arrow?worldXToGez(arrow.x):(state.phase==='INHALE'?state.estimatedGez:0);
+    const frameKey=`${language}/${state.activeTargetIdx}/${state.conqueredCount}/${shown}/${state.phase==='DONE'}`;
+    if(frameKey===rangeFrameKey) return;
+    rangeFrameKey=frameKey;
+    c.setTransform(2,0,0,2,0,0); c.clearRect(0,0,w,h);
+    const target = getActiveTargetStone();
+    c.font='11px -apple-system, BlinkMacSystemFont, sans-serif';
+    c.fillStyle='#ffd49e'; c.textAlign='left';
+    c.fillText(translate("Mesafe • {0}", [target.name]),12,18);
+    c.strokeStyle='rgba(182,196,228,.4)'; c.beginPath(); c.moveTo(16,60); c.lineTo(326,60); c.stroke();
+    for (let i=0; i<STONES.length; i++) {
+      const st=STONES[i], x=16+st.gez/920*310, active=st===target;
+      c.fillStyle=st.conquered?'#7ef0e6':active?'#ffbe6b':'#b6c4e4';
+      // Same stepped stone silhouette; enlarged so every stone remains legible in portrait.
+      const height=active?28:19;
+      c.beginPath(); c.moveTo(x-5,60); c.lineTo(x-5,60-height+5); c.lineTo(x-2,60-height+5);
+      c.lineTo(x-2,60-height); c.lineTo(x+2,60-height); c.lineTo(x+2,60-height+5); c.lineTo(x+5,60-height+5); c.lineTo(x+5,60); c.closePath(); c.fill();
+      c.textAlign='center'; c.font=active?'600 10px system-ui':'10px system-ui'; c.fillText(String(st.gez),x,76);
+    }
+    c.fillStyle='#7ef0e6';
+    const x=16+clamp(shown,0,920)/920*310;
+    c.beginPath(); c.moveTo(x,54); c.lineTo(x-4,48); c.lineTo(x+4,48); c.closePath(); c.fill();
+    const label=translate("Mesafe şeridi: beş taş, hedef {0}, {1} gez", [target.name,target.gez]);
+    if (label!==rangeLabel) { rangeLabel=label; rangeCanvas.setAttribute('aria-label',label); }
+    rangeCanvas.hidden=state.phase==='DONE';
+  }
+
   function drawFirst30sVisualCoach(ax, ay) {
     if (state.hasInteractedOnce || state.arrowIndex > 0 || state.phase !== 'IDLE') return;
-
-    const cx = ax + 10;
-    const cy = ay - 47;
-    const idealR = clamp(Math.min(state.width, state.height) * 0.115, 40, 60);
-    // 5.2 saniyelik döngü: 0..4.0 sn basılı tutma (halka büyür), 4.0..4.5 sn altın parlama (bırak!), 4.5..5.2 sn dinlenme
-    const cycle = prefersReducedMotion ? 4.0 : state.time % 5.2;
-    const isReleaseMoment = cycle >= 3.85 && cycle <= 4.55;
-    const prog = clamp(cycle / 4.0, 0, 1);
-    const ghostR = 12 + prog * (idealR - 12);
-
     ctx.save();
-    // Referans dış çember
-    ctx.strokeStyle = isReleaseMoment ? 'rgba(255, 190, 107, 0.65)' : 'rgba(92, 135, 255, 0.26)';
-    ctx.lineWidth = isReleaseMoment ? 2.0 : 1.2;
-    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(255,190,107,0.7)';
+    ctx.fillStyle = '#ffd49e';
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.arc(cx, cy, idealR, 0, Math.PI * 2);
+    ctx.moveTo(ax+12, ay-43); ctx.lineTo(ax-42, ay-17);
+    ctx.lineTo(ax-35, ay-29); ctx.moveTo(ax-42, ay-17); ctx.lineTo(ax-28, ay-17);
     ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Tepede 4.0 sn Altın Kıvam Eşik Kemeri (Adım 36)
-    ctx.strokeStyle = isReleaseMoment ? 'rgba(126, 240, 230, 0.85)' : 'rgba(255, 190, 107, 0.55)';
-    ctx.lineWidth = 3.2;
-    ctx.beginPath();
-    ctx.arc(cx, cy, idealR, -Math.PI / 2 - 0.34, -Math.PI / 2 + 0.08);
-    ctx.stroke();
-
-    // Büyüyen hayalet nefes halkası
-    if (cycle <= 4.6) {
-      ctx.strokeStyle = isReleaseMoment ? 'rgba(255, 190, 107, 0.82)' : 'rgba(110, 155, 255, 0.45)';
-      ctx.lineWidth = 2.0;
-      ctx.beginPath();
-      ctx.arc(cx, cy, ghostR, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Hayalet ok uçuş kavisi önizlemesi
-      const targetX = gezToWorldX(STONES[0].gez);
-      const targetY = getGroundY(targetX);
-      const arcPeak = Math.min(115, state.height * 0.24);
-      ctx.strokeStyle = isReleaseMoment ? 'rgba(255, 190, 107, 0.35)' : 'rgba(92, 135, 255, 0.16)';
-      ctx.lineWidth = 1.3;
-      ctx.setLineDash([5, 6]);
-      ctx.beginPath();
-      ctx.moveTo(cx + 18, cy);
-      ctx.quadraticCurveTo((cx + targetX) * 0.5, cy - arcPeak * prog, cx + 18 + (targetX - cx - 18) * prog, lerp(cy, targetY, prog));
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-
-    // Okçunun üstünde görsel basılı tutma / bırakma rozeti
-    const pillX = Math.max(state.cameraX + 94, cx + 28);
-    const pillY = cy - idealR - 20;
-    ctx.fillStyle = isReleaseMoment ? 'rgba(48, 34, 14, 0.90)' : 'rgba(8, 14, 28, 0.88)';
-    ctx.strokeStyle = isReleaseMoment ? '#ffbe6b' : 'rgba(92, 135, 255, 0.48)';
-    ctx.lineWidth = 1.3;
-    ctx.beginPath();
-    if (ctx.roundRect) {
-      ctx.roundRect(pillX - 82, pillY - 13, 164, 25, 12.5);
-    } else {
-      ctx.rect(pillX - 82, pillY - 13, 164, 25);
-    }
-    ctx.fill();
-    ctx.stroke();
-
-    // Sol tarafta nabız gibi basılı tutma noktası
-    ctx.fillStyle = isReleaseMoment ? '#ffbe6b' : '#5c87ff';
-    ctx.beginPath();
-    ctx.arc(pillX - 66, pillY, isReleaseMoment ? 4.5 : (2.8 + prog * 1.4), 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = isReleaseMoment ? '#ffd49e' : '#f3f5fb';
-    ctx.font = '600 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.font = '600 12px -apple-system, BlinkMacSystemFont, sans-serif';
     ctx.textAlign = 'center';
-    const coachTxt = isReleaseMoment
-      ? translate("4.0 sn Doldu • Bırak!")
-      : translate("Basılı Tut ({0} / 4.0 sn)", [(prog * 4.0).toFixed(1)]);
-    ctx.fillText(coachTxt, pillX + 6, pillY + 3.5);
+    ctx.fillText(translate("Çek ← • Bırak ↗"), ax+12, ay-93);
     ctx.restore();
   }
 
@@ -3920,13 +3684,24 @@
     if (state.stringVibTime < 0.55 && !prefersReducedMotion) {
       vibOffset = Math.sin(state.stringVibTime * 68) * Math.exp(-state.stringVibTime * 9) * 7.5;
     }
-    const nockX = -4 - drawPx + vibOffset;
+    let nockX = -4 - drawPx + vibOffset, nockY = 0;
+    if (state.phase === 'INHALE' && state.pullPoint) {
+      const originX = getArcherWorldX(), originY = getGroundY(originX)-44;
+      const screenX = state.pullNockStart.x+state.pullPoint.x-state.pullStart.x;
+      const screenY = state.pullNockStart.y+state.pullPoint.y-state.pullStart.y;
+      const fingerX = originX + (screenX-originX)/state.cameraZoom + state.cameraX;
+      const fingerY = originY + (screenY-originY)/state.cameraZoom;
+      const localX = fingerX-shoulderX, localY = fingerY-shoulderY;
+      const rot = aimRad*0.85;
+      nockX = localX*Math.cos(rot)-localY*Math.sin(rot)-bowX;
+      nockY = localX*Math.sin(rot)+localY*Math.cos(rot);
+    }
 
     ctx.strokeStyle = 'rgba(243, 245, 251, 0.85)';
     ctx.lineWidth = 1.25;
     ctx.beginPath();
     ctx.moveTo(tipX - 1.5, -tipY);
-    ctx.lineTo(nockX, 0);
+    ctx.lineTo(nockX, nockY);
     ctx.lineTo(tipX - 1.5, tipY);
     ctx.stroke();
 
@@ -3934,7 +3709,7 @@
       const zihgirGolden = Math.abs(state.inhaleDuration - IDEAL_INHALE) <= (targetStone.breathWin || 0.45);
       ctx.fillStyle = zihgirGolden ? '#fff3d1' : '#ffbe6b';
       ctx.beginPath();
-      ctx.arc(nockX, 0, zihgirGolden ? 2.8 : 2.4, 0, Math.PI * 2);
+      ctx.arc(nockX, nockY, zihgirGolden ? 2.8 : 2.4, 0, Math.PI * 2);
       ctx.fill();
 
       // Zihgir (Başparmak Okçu Yüzüğü) Altın Kıvam Yıldız Parıltısı
@@ -3956,7 +3731,7 @@
       ctx.strokeStyle = `rgba(126, 240, 230, ${clamp(state.recoilOffset, 0, 0.85)})`;
       ctx.lineWidth = 1.1;
       ctx.beginPath();
-      ctx.arc(nockX, 0, 4.5, 0, Math.PI * 2);
+      ctx.arc(nockX, nockY, 4.5, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }
@@ -3966,7 +3741,7 @@
       ctx.strokeStyle = '#ffbe6b';
       ctx.lineWidth = 2.0;
       ctx.beginPath();
-      ctx.moveTo(nockX, 0);
+      ctx.moveTo(nockX, nockY);
       ctx.lineTo(arrowTipX, 0);
       ctx.stroke();
 
@@ -4450,36 +4225,6 @@
 
     ctx.restore();
 
-    // Sağ Kenar Ufuk Pusulası (Aktif hedef taş ekranın sağ dışında kaldığında dar/mobil ekranlarda yön gösterir)
-    const activeStone = getActiveTargetStone();
-    if (!activeStone.conquered && (state.phase === 'IDLE' || state.phase === 'INHALE')) {
-      const stoneScreenX = gezToWorldX(activeStone.gez) - state.cameraX;
-      if (stoneScreenX > w - 18) {
-        const compassY = getGroundY(gezToWorldX(activeStone.gez)) - 34;
-        ctx.save();
-        ctx.fillStyle = 'rgba(12, 20, 38, 0.84)';
-        ctx.strokeStyle = 'rgba(255, 190, 107, 0.55)';
-        ctx.lineWidth = 1.2;
-        const cw = 84;
-        const ch = 22;
-        const cx = w - cw - 10;
-        ctx.beginPath();
-        if (ctx.roundRect) {
-          ctx.roundRect(cx, compassY - ch / 2, cw, ch, 11);
-        } else {
-          ctx.rect(cx, compassY - ch / 2, cw, ch);
-        }
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#ffd49e';
-        ctx.font = '600 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(`◎ ${activeStone.gez}g →`, cx + cw / 2, compassY + 3.5);
-        ctx.restore();
-      }
-    }
-
     drawAtmosphericParticles(w, h, dawn);
 
     ctx.strokeStyle = '#03060c';
@@ -4500,7 +4245,6 @@
   function tick(now) {
     const frameInterval = Math.min(0.2, Math.max(0.001, (now - lastFrameTime) / 1000));
     const dt = Math.min(0.05, frameInterval);
-    state.frameInterval = lerp(state.frameInterval, frameInterval, Math.min(1, dt * 3));
     lastFrameTime = now;
     state.time += dt;
     state.stringVibTime += dt;
@@ -4515,11 +4259,6 @@
     state.dawnProgress = lerp(state.dawnProgress, state.targetDawn, dt * 1.15);
     updateWindUI();
 
-    sound.updateAmbience(state.wind, state.dawnProgress, state.time);
-    if (state.time >= state.nextBirdSoundTime) {
-      sound.playDawnBird();
-      state.nextBirdSoundTime = state.time + lerp(10.5, 4.2, state.dawnProgress) + Math.random() * 4.5;
-    }
 
     for (let i = state.landingEffects.length - 1; i >= 0; i--) {
       state.landingEffects[i].elapsed += dt;
@@ -4546,21 +4285,23 @@
     }
 
     const targetDraw = state.phase === 'INHALE'
-      ? Math.min(1.18, state.inhaleDuration / IDEAL_INHALE)
+      ? (state.inhaleFromKeyboard ? Math.min(1.18, state.inhaleDuration / IDEAL_INHALE) : state.pullStrength)
       : 0;
-    [state.drawAmount, state.drawVel] = stepSpring(state.drawAmount, state.drawVel, targetDraw, 38, 11, dt);
+    if (state.phase === 'INHALE' && !state.inhaleFromKeyboard) { state.drawAmount = targetDraw; state.drawVel = 0; }
+    else [state.drawAmount, state.drawVel] = stepSpring(state.drawAmount, state.drawVel, targetDraw, 38, 11, dt);
     [state.aimAngleDeg, state.aimVel] = stepSpring(state.aimAngleDeg, state.aimVel, state.targetAimDeg, 65, 15, dt);
 
     if (state.phase === 'INHALE') {
       const tStone = getActiveTargetStone();
       const bWin = tStone.breathWin || 0.45;
-      state.inhaleDuration = (now - state.inhaleStart) / 1000;
+      const heldSec = (now - state.inhaleStart) / 1000;
+      state.inhaleDuration = state.inhaleFromKeyboard ? heldSec : state.pullStrength * IDEAL_INHALE;
 
       // Uzun basılı tutma unutulursa (>10 sn) ok harcamadan yayı sakinlikle indir (Sağlamlık / Madde 7)
-      if (state.inhaleDuration >= MAX_HOLD_AUTO_CANCEL_SEC) {
+      if (heldSec >= MAX_HOLD_AUTO_CANCEL_SEC) {
         cancelInhale(translate("Kol dinlendirildi • Yay ok harcanmadan gevşetildi"));
       } else {
-        sound.updateBowDraw(state.inhaleDuration, bWin);
+        sound.updateBowDraw(state.inhaleDuration, bWin, targetDraw, state.inhaleFromKeyboard || now-state.lastPullMove < 140);
 
         if (state.inhaleDuration > 4.35) {
           state.strainAmount = clamp((state.inhaleDuration - 4.35) / 1.5, 0, 1);
@@ -4593,7 +4334,6 @@
 
         if (!state.peakChimePlayed && state.inhaleDuration >= 3.92 && state.inhaleDuration <= 4.25) {
           state.peakChimePlayed = true;
-          sound.playPeakChime();
           haptics.pulse(12);
         }
 
@@ -4611,6 +4351,10 @@
           setGuideSub(tStone.blindWind
             ? translate("{0} (±{1} gez) • Rüzgârsız ~{2} gez (Rüzgârı sağ üstten oku)", [tStone.tier, tStone.tolerance, state.pureGez])
             : translate("Hedef: {0} ({1} gez • ±{2} gez) • Dikey sürükle veya ↑/↓ ile açı ver", [tStone.name, tStone.gez, tStone.tolerance]));
+        }
+        if (!state.inhaleFromKeyboard) {
+          setGuideMain(translate("Çekiş %{0} • {1}° nişan", [Math.round(state.pullStrength*100), Math.round(state.aimAngleDeg)]));
+          setGuideSub(translate("Bırak: at • Başlangıca dön: iptal"));
         }
       }
     } else if (state.phase === 'FLIGHT' && state.activeArrow) {
@@ -4676,9 +4420,9 @@
       }
     }
 
-    // Çekişte mekânsal geri bildirim: okçu etrafında en çok %6 yaklaş.
+    // Çekişte mekânsal geri bildirim: okçu etrafında en çok %32 yaklaş; düşük FPS bunu kapatmaz.
     // Aynı fizik döngüsü; ayrı rAF, DOM ölçümü ve filtre yok.
-    const zoomTarget = state.phase === 'INHALE' && state.frameInterval <= 1 / 40 ? 1 + 0.06 * clamp(state.inhaleDuration / IDEAL_INHALE, 0, 1) : 1;
+    const zoomTarget = state.phase === 'INHALE' ? 1 + 0.32 * clamp(state.inhaleDuration / IDEAL_INHALE, 0, 1) : 1;
     if (prefersReducedMotion) {
       state.cameraX = state.targetCameraX = state.cameraVel = 0;
       state.cameraZoom = 1;
@@ -4698,6 +4442,7 @@
     }
     const sceneTransform = state.cameraZoom === 1 ? 'none' : `scale(${state.cameraZoom.toFixed(5)})`;
     if (canvas.style.transform !== sceneTransform) canvas.style.transform = sceneTransform;
+    drawRangeStrip();
     drawSky(state.width, state.height, state.dawnProgress);
     drawUludagAndBursa(state.width, state.height, state.dawnProgress);
     drawValleyAndForeground(state.width, state.height, state.dawnProgress);

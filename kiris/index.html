@@ -881,6 +881,11 @@
   .tradition-body dt { color: var(--text-warm); }
   @media (max-width: 760px) { .hud-right { gap: 4px; } .status-pill { padding-inline: 6px; } }
   @media (max-height: 520px) { .tradition-note summary { min-height: 24px; } }
+  #pullHandle { position:fixed; left:0; top:0; width:0; height:0; pointer-events:none; z-index:4; }
+  #pullHandle::after { content:''; position:absolute; width:30px; height:30px; left:-15px; top:-15px; border:2px solid #ffbe6b; border-radius:50%; background:rgba(255,190,107,.12); }
+  #rangeCanvas { position:fixed; top:calc(110px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%); width:min(340px,calc(100vw - 32px)); height:86px; pointer-events:none; background:rgba(8,13,26,.88); border:1px solid rgba(255,190,107,.28); border-radius:14px; }
+  @media(min-width:1101px) { #rangeCanvas { top:78px; } }
+  @media(max-height:520px) { #rangeCanvas { top:76px; left:auto; right:16px; transform:none; width:250px; height:72px; } }
 </style>
 </head>
 <body>
@@ -929,6 +934,9 @@
 
 <main>
 <canvas id="gameCanvas" role="img" aria-label="Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi" data-i18n-aria-label="Kiriş: Uludağ’da sabah vakti geleneksel okçuluk sahnesi"></canvas>
+
+<div id="pullHandle" hidden aria-hidden="true"></div>
+<canvas id="rangeCanvas" width="680" height="172" role="img"></canvas>
 
 <div class="hud-bottom">
   <div class="guide-card" id="guideCard">
@@ -1000,6 +1008,6 @@
   </div>
 </div>
 
-<script src="/kiris/kiris.js?v=20261208ruh" defer></script>
+<script src="/kiris/kiris.js?v=20261209his" defer></script>
 </body>
 </html>

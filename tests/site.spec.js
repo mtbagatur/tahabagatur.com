@@ -935,11 +935,18 @@ test.describe("15. A visitor's path through the site", () => {
     expect(res.headers()['content-security-policy']).toContain("default-src 'self'");
     await expect(page.locator('#gameCanvas')).toBeVisible();
     await expect(page.locator('#arrowCountText')).toHaveText('1 / 10');
-    await page.mouse.move(640, 400);
+    await expect(page.locator('#rangeCanvas')).toBeVisible();
+    const bow = await page.evaluate(() => {
+      const x = innerWidth < 600 ? Math.min(148, Math.max(100, innerWidth * 0.38)) : Math.min(134, Math.max(70, innerWidth * 0.125));
+      const y = innerHeight * (innerHeight < 520 ? 0.735 : 0.795) - (innerHeight < 520 ? 26 : 40) + Math.sin(x * 0.0042) * 8 + Math.cos(x * 0.0105) * 4;
+      return { x: x + 18, y: y - 52 };
+    });
+    await page.mouse.move(bow.x, bow.y);
     await page.mouse.down();
-    await expect(page.locator('#guideMain')).toContainText('Nefes alınıyor');
+    await page.mouse.move(bow.x - 60, bow.y + 30, { steps: 5 });
+    await expect(page.locator('#guideMain')).toContainText('Çekiş %');
     await page.keyboard.press('Escape');
-    await expect(page.locator('#guideMain')).not.toContainText('Nefes alınıyor');
+    await expect(page.locator('#guideMain')).toContainText('Yay indirildi');
     await page.mouse.up();
     await expect(page.locator('#arrowCountText')).toHaveText('1 / 10');
     expect(noise, 'console messages on the game page').toEqual([]);
