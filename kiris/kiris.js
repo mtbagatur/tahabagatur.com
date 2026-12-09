@@ -56,6 +56,9 @@
     "Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger": "Yaydan geriye çek · Klavye: Boşluk, ↑/↓",
     "Nefes veriliyor... (4.0 sn)": "Nefes veriliyor... (4.0 sn)",
     "Ok {0}° açıyla Uludağ vadisinde süzülüyor": "Ok {0}° açıyla Uludağ vadisinde süzülüyor",
+    "Ok {0}° açıyla Harput semasında süzülüyor": "Ok {0}° açıyla Harput semasında süzülüyor",
+    "Ok {0}° açıyla Boğaz semasında süzülüyor": "Ok {0}° açıyla Boğaz semasında süzülüyor",
+    "Ok {0}° açıyla Körfez semasında süzülüyor": "Ok {0}° açıyla Körfez semasında süzülüyor",
     "★ TAM İSABET • {0}!": "★ TAM İSABET • {0}!",
     "{0} vuruldu!": "{0} vuruldu!",
     "{0} gez (±{1} gez fark){2}": "{0} gez (±{1} gez fark){2}",
@@ -262,6 +265,9 @@
     "Hazır olduğunda basılı tut ve 4.0 sn sakin nefesle ger": "Pull back from the bow · Keys: Space, ↑/↓",
     "Nefes veriliyor... (4.0 sn)": "Breathe out... (4.0 s)",
     "Ok {0}° açıyla Uludağ vadisinde süzülüyor": "The arrow glides through the Uludağ valley at {0}°",
+    "Ok {0}° açıyla Harput semasında süzülüyor": "The arrow glides across the Harput sky at {0}°",
+    "Ok {0}° açıyla Boğaz semasında süzülüyor": "The arrow glides over the Bosphorus at {0}°",
+    "Ok {0}° açıyla Körfez semasında süzülüyor": "The arrow glides over the Izmir gulf at {0}°",
     "★ TAM İSABET • {0}!": "★ BULLSEYE • {0}!",
     "{0} vuruldu!": "{0} reached!",
     "{0} gez (±{1} gez fark){2}": "{0} gez (±{1} gez from centre){2}",
@@ -569,25 +575,29 @@
       id: 'bursa',
       get name() { return translate("Bursa"); },
       get summary() { return translate("Bursa · Ok meydanı"); },
-      get desc() { return translate("Bursa, ilk Osmanlı başkenti. Uludağ'ın eteğinde ipek, çini ve çınarın şehri."); }
+      get desc() { return translate("Bursa, ilk Osmanlı başkenti. Uludağ'ın eteğinde ipek, çini ve çınarın şehri."); },
+      flightSub(deg) { return translate("Ok {0}° açıyla Uludağ vadisinde süzülüyor", [deg]); }
     },
     {
       id: 'elazig',
       get name() { return translate("Elazığ"); },
       get summary() { return translate("Elazığ · Harput"); },
-      get desc() { return translate("Harput'un kadim kalesi, eğik minaresi ve Hazar'a bakan serin Anadolu sabahı."); }
+      get desc() { return translate("Harput'un kadim kalesi, eğik minaresi ve Hazar'a bakan serin Anadolu sabahı."); },
+      flightSub(deg) { return translate("Ok {0}° açıyla Harput semasında süzülüyor", [deg]); }
     },
     {
       id: 'istanbul',
       get name() { return translate("İstanbul"); },
       get summary() { return translate("İstanbul · Okmeydanı"); },
-      get desc() { return translate("Boğaz'ın ve Haliç'in seher sisinde kubbeler, kuleler ve tarihî Okmeydanı."); }
+      get desc() { return translate("Boğaz'ın ve Haliç'in seher sisinde kubbeler, kuleler ve tarihî Okmeydanı."); },
+      flightSub(deg) { return translate("Ok {0}° açıyla Boğaz semasında süzülüyor", [deg]); }
     },
     {
       id: 'izmir',
       get name() { return translate("İzmir"); },
       get summary() { return translate("İzmir · Körfez"); },
-      get desc() { return translate("Kadifekale'den Körfez'e inen Ege sabahı, Saat Kulesi ve rüzgârlı kıyı."); }
+      get desc() { return translate("Kadifekale'den Körfez'e inen Ege sabahı, Saat Kulesi ve rüzgârlı kıyı."); },
+      flightSub(deg) { return translate("Ok {0}° açıyla Körfez semasında süzülüyor", [deg]); }
     }
   ];
 
@@ -1608,7 +1618,7 @@
     state.phase = 'FLIGHT';
     renderQuiverUI();
     setGuideMain(translate("Nefes veriliyor... (4.0 sn)"));
-    setGuideSub(translate("Ok {0}° açıyla Uludağ vadisinde süzülüyor", [Math.round(effectiveAimDeg)]));
+    setGuideSub(getActiveLocation().flightSub(Math.round(effectiveAimDeg)));
   }
 
   function completeShot(arrow) {
@@ -3103,6 +3113,14 @@
       for (let m = 0; m < bw - 2; m += 5) ctx.fillRect(kaleX + dx + m, kaleY - bh - 3, 3, 3);
     });
     for (let m = -24; m <= 22; m += 6) ctx.fillRect(kaleX + m, kaleY - 17, 3.5, 3);
+    // Harput surlarına vuran ince şafak sırt parıltısı
+    ctx.strokeStyle = `rgba(255, 198, 128, ${0.14 + dawn * 0.24})`;
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(kaleX - 42, kaleY - 26); ctx.lineTo(kaleX - 26, kaleY - 26);
+    ctx.moveTo(kaleX - 8, kaleY - 30); ctx.lineTo(kaleX + 10, kaleY - 30);
+    ctx.moveTo(kaleX + 26, kaleY - 24); ctx.lineTo(kaleX + 42, kaleY - 24);
+    ctx.stroke();
     // Kale surunda sıcak nöbet ışığı
     const lampAlpha = Math.max(0, 0.78 - dawn * 0.8);
     if (lampAlpha > 0.05) {
@@ -3237,6 +3255,12 @@
     ctx.beginPath(); ctx.arc(camiX + 20, camiY - 12, 13, Math.PI, 0); ctx.fill();
     ctx.beginPath(); ctx.arc(camiX, camiY - 15, 21, Math.PI, 0); ctx.fill();
     ctx.fillRect(camiX - 0.5, camiY - 41, 1.0, 5);
+    // Büyük kubbe doğu yüzünde zarif şafak kenar ışığı
+    ctx.strokeStyle = `rgba(255, 202, 132, ${0.15 + dawn * 0.25})`;
+    ctx.lineWidth = 0.95;
+    ctx.beginPath();
+    ctx.arc(camiX, camiY - 15, 21, -Math.PI * 0.45, -0.08);
+    ctx.stroke();
     [[-52, 54], [-37, 64], [37, 64], [52, 54]].forEach(([dx, mh]) => {
       const mx = camiX + dx;
       ctx.fillStyle = mtn2;
@@ -3269,6 +3293,13 @@
     ctx.beginPath();
     ctx.arc(kizX, kizY - 22, 1.6, 0, Math.PI * 2);
     ctx.fill();
+    // Boğaz suyunda Kız Kulesi fenerinin titrek şafak yansıması
+    for (let r = 0; r < 5; r++) {
+      const rw = 10 - r * 1.5;
+      const rx = kizX + (prefersReducedMotion ? 0 : Math.sin(state.time * 1.9 + r) * 1.4);
+      ctx.fillStyle = `rgba(255, 204, 128, ${(0.22 - r * 0.036) * (0.7 + dawn * 0.3)})`;
+      ctx.fillRect(rx - rw * 0.5, kizY + 4 + r * 4.5, rw, 1.1);
+    }
 
     drawCityLights(w, p2, getPeninsulaY, dawn, 6);
     const sway = prefersReducedMotion ? 0 : Math.sin(state.time * 1.45) * state.wind * 4.5;
@@ -3354,7 +3385,12 @@
     ctx.arc(saatX, saatY - 42, 5.2, Math.PI, 0);
     ctx.fill();
     ctx.fillRect(saatX - 0.6, saatY - 52, 1.2, 5);
-    // Saat kadranı sıcak kehribar parıltı
+    // Saat kadranı sıcak kehribar parıltı + kubbe doğu şafak kenarı
+    ctx.strokeStyle = `rgba(255, 204, 132, ${0.16 + dawn * 0.24})`;
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.arc(saatX, saatY - 42, 5.2, -Math.PI * 0.45, -0.05);
+    ctx.stroke();
     ctx.fillStyle = `rgba(255, 210, 128, ${0.82 - dawn * 0.30})`;
     ctx.beginPath();
     ctx.arc(saatX, saatY - 31, 2.2, 0, Math.PI * 2);
@@ -4075,59 +4111,169 @@
         breathLift = Math.sin(state.time * 1.4) * 0.4;
       }
     }
-    const coatSway = prefersReducedMotion ? 0 : Math.sin(state.time * 2.2) * state.wind * 3.5;
-    // Plain wrap coat, trousers and planted boots; no later regimental insignia.
-    ctx.fillStyle = '#182337';
-    ctx.strokeStyle = '#182337';
+    const dawn = state.dawnProgress;
+    const coatSway = prefersReducedMotion ? 0 : Math.sin(state.time * 2.1) * (1.1 + state.wind * 4.2) + state.wind * 3.8;
+    const hemWave = prefersReducedMotion ? 0 : Math.sin(state.time * 2.7) * (1.5 + Math.abs(state.wind) * 2.6);
+    const rimAlpha = 0.28 + dawn * 0.40;
+    const coolRim = `rgba(124, 156, 206, ${0.28 + dawn * 0.14})`;
+    const goldRim = `rgba(255, 202, 134, ${rimAlpha})`;
+    const silDark = '#0e1729';
+    const silMain = '#142036';
+    const silMid = '#1b2a44';
+    const bx = ax - 4; // Gövde/baş merkezi: ön yay omzu (ax+3) ileride, baş yaydan tam açıkta
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = 5.4;
+
+    // 1) Belde eğri Türk kılıcı silüeti (kın, balçak ve eğik kabza — tek koyu ton)
+    ctx.save();
+    ctx.strokeStyle = silDark;
+    ctx.lineWidth = 3.0;
     ctx.beginPath();
-    ctx.moveTo(ax - 5, ay - 25); ctx.lineTo(ax - 10, ay - 12); ctx.lineTo(ax - 13, ay - 2);
-    ctx.moveTo(ax + 4, ay - 25); ctx.lineTo(ax + 8, ay - 13); ctx.lineTo(ax + 11, ay - 2);
+    ctx.moveTo(bx - 6, ay - 34);
+    ctx.quadraticCurveTo(bx - 19, ay - 25, bx - 32, ay - 11);
     ctx.stroke();
+    ctx.strokeStyle = coolRim;
+    ctx.lineWidth = 0.8;
     ctx.beginPath();
-    ctx.moveTo(ax - 16, ay - 4); ctx.lineTo(ax - 10, ay - 4); ctx.lineTo(ax - 9, ay);
-    ctx.lineTo(ax - 17, ay); ctx.closePath();
-    ctx.moveTo(ax + 8, ay - 5); ctx.lineTo(ax + 13, ay - 5); ctx.lineTo(ax + 18, ay - 1);
-    ctx.lineTo(ax + 8, ay - 1); ctx.closePath(); ctx.fill();
+    ctx.moveTo(bx - 6, ay - 35);
+    ctx.quadraticCurveTo(bx - 19, ay - 26, bx - 32, ay - 12);
+    ctx.stroke();
+    // Balçak ve eğik Türk kılıcı kabzası
+    ctx.strokeStyle = '#6f5c49';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(bx - 8.5, ay - 31.8); ctx.lineTo(bx - 3.6, ay - 36.2);
+    ctx.moveTo(bx - 6.0, ay - 34.0); ctx.quadraticCurveTo(bx - 2.6, ay - 37.5, bx + 0.4, ay - 39.0);
+    ctx.stroke();
+    ctx.restore();
 
+    // 2) Güçlü, sağlam açık duruş: şalvar ve yüksek Türk süvari çizmeleri
+    ctx.fillStyle = silDark;
+    // Arka bacak (gerili güç bacağı)
     ctx.beginPath();
-    ctx.moveTo(ax - 7, ay - 53 - breathLift);
-    ctx.quadraticCurveTo(ax + 1, ay - 57 - breathLift, ax + 7, ay - 51 - breathLift);
-    ctx.lineTo(ax + 7, ay - 35);
-    ctx.lineTo(ax + 13 + coatSway * .25, ay - 19);
-    ctx.lineTo(ax + 2, ay - 20); ctx.lineTo(ax, ay - 27); ctx.lineTo(ax - 3, ay - 19);
-    ctx.lineTo(ax - 14 + coatSway * .25, ay - 20);
-    ctx.lineTo(ax - 8, ay - 35); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = '#3e4c63'; ctx.lineWidth = .9; ctx.stroke();
-    // One quiet seam and belt make the cut readable against the hillside.
-    ctx.strokeStyle = '#53617a'; ctx.lineWidth = .8;
-    ctx.beginPath(); ctx.moveTo(ax + 4, ay - 51 - breathLift);
-    ctx.lineTo(ax - 3, ay - 37); ctx.lineTo(ax + 8, ay - 22); ctx.stroke();
-    ctx.strokeStyle = '#9c7957'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(ax - 8, ay - 35); ctx.lineTo(ax + 7, ay - 35); ctx.stroke();
+    ctx.moveTo(bx - 10, ay - 33);
+    ctx.quadraticCurveTo(bx - 17, ay - 22, bx - 17.5, ay - 12);
+    ctx.lineTo(bx - 21.5, ay - 2);
+    ctx.lineTo(bx - 26.5, ay);
+    ctx.lineTo(bx - 14.5, ay);
+    ctx.lineTo(bx - 12, ay - 12);
+    ctx.quadraticCurveTo(bx - 8.5, ay - 21, bx - 2.5, ay - 31);
+    ctx.closePath();
+    ctx.fill();
+    // Ön bacak (hafif bükülü sağlam diz + sivri burunlu çizme)
+    ctx.fillStyle = silMain;
+    ctx.beginPath();
+    ctx.moveTo(bx + 1.5, ay - 33);
+    ctx.quadraticCurveTo(bx + 12.5, ay - 23, bx + 13.5, ay - 13);
+    ctx.lineTo(bx + 15.0, ay - 2.5);
+    ctx.lineTo(bx + 23.0, ay - 0.5);
+    ctx.lineTo(bx + 9.5, ay - 0.5);
+    ctx.lineTo(bx + 7.5, ay - 12.5);
+    ctx.quadraticCurveTo(bx + 5, ay - 20, bx - 3, ay - 30);
+    ctx.closePath();
+    ctx.fill();
+    // Çizme ön sırtında ince şafak ışığı
+    ctx.strokeStyle = goldRim;
+    ctx.lineWidth = 0.95;
+    ctx.beginPath();
+    ctx.moveTo(bx + 12.2, ay - 21); ctx.lineTo(bx + 13.6, ay - 12.5); ctx.lineTo(bx + 15.1, ay - 2.5);
+    ctx.stroke();
 
-    // Beldeki Tirkeş ve Kalan Okların Yelek (Tüy) Uçları (Atış yaptıkça azalır, 10. okta boşalır)
-    ctx.strokeStyle = '#243d78';
-    ctx.lineWidth = 3.6;
+    // 3) Heybetli V-Form Geniş Omuzlu Türk Alpi ve Uzun Yırtaçlı Binici Kaftanı (Selçuklu–Erken Osmanlı)
+    // Arka yırtaçlı uzun kaftan eteği (rüzgârda ağır, vakur dalgalanma — pelerin değil, kaftan eteği!)
+    ctx.fillStyle = silDark;
     ctx.beginPath();
-    ctx.moveTo(ax - 3, ay - 30);
-    ctx.lineTo(ax - 12, ay - 19);
+    ctx.moveTo(bx - 8.5, ay - 35);
+    ctx.quadraticCurveTo(bx - 17 + coatSway * 0.45, ay - 24, bx - 28 + coatSway * 0.95, ay - 11 + hemWave * 0.6);
+    ctx.quadraticCurveTo(bx - 18 + coatSway * 0.6, ay - 10 + hemWave * 0.4, bx - 7.5, ay - 14);
+    ctx.lineTo(bx - 2, ay - 31);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = coolRim;
+    ctx.lineWidth = 0.85;
+    ctx.beginPath();
+    ctx.moveTo(bx - 8.5, ay - 35);
+    ctx.quadraticCurveTo(bx - 17 + coatSway * 0.45, ay - 24, bx - 28 + coatSway * 0.95, ay - 11 + hemWave * 0.6);
+    ctx.stroke();
+
+    // Ana gövde: geniş heybetli omuzlar, dar atletik bel, diz altına inen sade yırtaçlı kaftan silüeti
+    ctx.fillStyle = silMain;
+    ctx.beginPath();
+    ctx.moveTo(bx - 15.8, ay - 52.5 - breathLift);
+    ctx.quadraticCurveTo(bx - 2.5, ay - 60.0 - breathLift, bx + 11.8, ay - 51.5 - breathLift);
+    ctx.quadraticCurveTo(bx + 13.6, ay - 43 - breathLift * 0.5, bx + 7.0, ay - 34.5);
+    // Ön yırtaç eteği
+    ctx.lineTo(bx + 15.2 + coatSway * 0.28, ay - 15);
+    ctx.lineTo(bx + 4.8, ay - 17);
+    ctx.lineTo(bx - 0.5, ay - 30);
+    // Orta arka yırtaç
+    ctx.lineTo(bx - 6.0, ay - 15);
+    ctx.lineTo(bx - 19.8 + coatSway * 0.45, ay - 16);
+    ctx.lineTo(bx - 8.2, ay - 34.5);
+    ctx.quadraticCurveTo(bx - 16.5, ay - 43.5 - breathLift * 0.5, bx - 15.8, ay - 52.5 - breathLift);
+    ctx.closePath();
+    ctx.fill();
+
+    // Kaftan omuz kürk yakası (Selçuklu/Erken Osmanlı Alp kaftanlarında omuz heybetini veren koyu kürk silüeti)
+    ctx.fillStyle = silMid;
+    ctx.beginPath();
+    ctx.moveTo(bx - 16.8, ay - 50.5 - breathLift);
+    ctx.quadraticCurveTo(bx - 9, ay - 58.6 - breathLift, bx + 1.5, ay - 57.8 - breathLift);
+    ctx.quadraticCurveTo(bx + 11.0, ay - 56.0 - breathLift, bx + 13.6, ay - 48.5 - breathLift);
+    ctx.quadraticCurveTo(bx + 6.5, ay - 46.2 - breathLift, bx - 2.5, ay - 47.2 - breathLift);
+    ctx.quadraticCurveTo(bx - 10.5, ay - 46.6 - breathLift, bx - 16.8, ay - 50.5 - breathLift);
+    ctx.closePath();
+    ctx.fill();
+    // Arka omuzda çok hafif ay ışığı konturu, önde tek sade şafak rim ışığı
+    ctx.strokeStyle = 'rgba(116, 148, 198, 0.22)';
+    ctx.lineWidth = 0.85;
+    ctx.beginPath();
+    ctx.moveTo(bx - 16.4, ay - 50.5 - breathLift);
+    ctx.quadraticCurveTo(bx - 16.2, ay - 43 - breathLift * 0.5, bx - 8.2, ay - 34.5);
+    ctx.stroke();
+    ctx.strokeStyle = goldRim;
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(bx + 2.5, ay - 57.4 - breathLift);
+    ctx.quadraticCurveTo(bx + 12.6, ay - 53 - breathLift, bx + 11.4, ay - 40 - breathLift * 0.4);
+    ctx.stroke();
+
+    // Sade deri kuşak/kemer ve belde tek tokalı silüet (renkli değil, koyu deri tonu)
+    ctx.strokeStyle = '#5e4c3d';
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    ctx.moveTo(bx - 8.5, ay - 34.5);
+    ctx.lineTo(bx + 7.4, ay - 34.5);
+    ctx.stroke();
+    ctx.fillStyle = '#9c7d58';
+    ctx.fillRect(bx + 0.4, ay - 36.0, 2.8, 3.0);
+
+    // Beldeki Tirkeş (Sadak) ve Kalan Okların İnce Yelek Uçları (sade silüet, 10. okta boşalır)
+    ctx.strokeStyle = silMid;
+    ctx.lineWidth = 4.2;
+    ctx.beginPath();
+    ctx.moveTo(bx - 3.5, ay - 30.5);
+    ctx.lineTo(bx - 12.5, ay - 19.5);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(164, 134, 98, 0.55)';
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(bx - 5.2, ay - 29.0); ctx.lineTo(bx - 2.0, ay - 31.8);
     ctx.stroke();
 
     const activeBowArrow = (state.phase === 'IDLE' || state.phase === 'INHALE' || state.phase === 'SETTLE') ? 1 : 0;
     const quiverCount = clamp(TOTAL_ARROWS - state.arrowIndex - activeBowArrow, 0, TOTAL_ARROWS - 1);
     if (quiverCount > 0) {
       ctx.save();
-      for (let qi = 0; qi < quiverCount; qi++) {
-        const qSpread = (qi - (quiverCount - 1) * 0.5) * 0.95;
-        const qx1 = ax - 11.5 + qSpread * 0.45;
-        const qy1 = ay - 20.5 - qi * 0.35;
-        const qx2 = ax - 15.8 + qSpread;
-        const qy2 = ay - 25.2 - qi * 0.45;
-        ctx.strokeStyle = qi === quiverCount - 1 ? '#ffbe6b' : 'rgba(255, 190, 107, 0.72)';
-        ctx.lineWidth = 1.15;
+      const shownFletch = Math.min(quiverCount, 4);
+      for (let qi = 0; qi < shownFletch; qi++) {
+        const qSpread = (qi - (shownFletch - 1) * 0.5) * 1.45;
+        const qx1 = bx - 12.0 + qSpread * 0.35;
+        const qy1 = ay - 20.0 - qi * 0.45;
+        const qx2 = bx - 17.5 + qSpread * 0.9;
+        const qy2 = ay - 24.4 - qi * 0.6;
+        ctx.strokeStyle = 'rgba(176, 146, 108, 0.58)';
+        ctx.lineWidth = 0.85;
         ctx.beginPath();
         ctx.moveTo(qx1, qy1);
         ctx.lineTo(qx2, qy2);
@@ -4136,7 +4282,7 @@
       ctx.restore();
     }
 
-    // Baş ve Başlık (Ok uçarken veya yay gerilirken baş oku/nişanı takip eder - Adım 29 & 32)
+    // 4) Baş ve Özgün Türk Alp Börkü (Kubadabad / Selçuklu–Erken Osmanlı kürklü yüksek börk + saç lülesi/sakal profili)
     let headTilt = 0;
     if (!prefersReducedMotion) {
       if (state.phase === 'FLIGHT' && state.activeArrow) {
@@ -4145,69 +4291,155 @@
         headTilt = -aimRad * 0.16;
       }
     }
-    const headPivotX = ax;
-    const headPivotY = ay - 56 - breathLift;
+    const headPivotX = bx + 0.5;
+    const headPivotY = ay - 57.0 - breathLift;
     ctx.save();
     ctx.translate(headPivotX, headPivotY);
     ctx.rotate(headTilt);
 
-    // Profile, neck and a modest felt cap: an interpretation, not a uniform replica.
-    ctx.fillStyle = '#182337';
-    ctx.beginPath(); ctx.moveTo(-3, 4); ctx.lineTo(-3, -2);
-    ctx.bezierCurveTo(-7, -6, -5, -13, 1, -13);
-    ctx.quadraticCurveTo(6, -13, 6, -7);
-    ctx.lineTo(9, -4); ctx.lineTo(6, -3); ctx.lineTo(6, 1);
-    ctx.lineTo(3, 3); ctx.lineTo(4, 6); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#443b33';
-    ctx.beginPath(); ctx.moveTo(-6, -10); ctx.lineTo(-5, -18);
-    ctx.quadraticCurveTo(-1, -22, 3, -19); ctx.lineTo(6, -12);
-    ctx.lineTo(6, -9); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = '#8f806e'; ctx.lineWidth = .8;
-    ctx.beginPath(); ctx.moveTo(-5, -10); ctx.lineTo(6, -10); ctx.stroke();
+    // Ense hizasında hafif rüzgârda salınan Türk alpi saç lülesi (keküç) / börk kulakçığı silüeti
+    ctx.fillStyle = silDark;
+    ctx.beginPath();
+    ctx.moveTo(-6.2, -8.0);
+    ctx.quadraticCurveTo(-9.5 + coatSway * 0.18, -1.5, -8.8 + coatSway * 0.32, 4.5);
+    ctx.lineTo(-4.4, 3.8);
+    ctx.lineTo(-3.8, -7.2);
+    ctx.closePath();
+    ctx.fill();
+
+    // Kalın güçlü boyun + vakur Türk alpi profili (keskin kaş, temiz burun, bıyık ve kısa savaşçı sakalı silüeti)
+    ctx.fillStyle = silMain;
+    ctx.beginPath();
+    ctx.moveTo(-4.8, 5.4);
+    ctx.lineTo(-4.8, -2.5);
+    ctx.bezierCurveTo(-7.2, -6, -5.8, -12, 0.2, -12.5);
+    ctx.quadraticCurveTo(5.8, -12.5, 6.2, -7.4);
+    ctx.lineTo(7.9, -4.7); // burun
+    ctx.lineTo(6.4, -3.5);
+    ctx.lineTo(7.1, -1.7); // bıyık çıkıntısı
+    ctx.lineTo(6.6, 1.5);  // kısa keskin alp sakalı / çene
+    ctx.lineTo(3.2, 3.6);
+    ctx.lineTo(4.0, 6.4);
+    ctx.closePath();
+    ctx.fill();
+    // Yüz ön hattında tek sade şafak kenar ışığı
+    ctx.strokeStyle = goldRim;
+    ctx.lineWidth = 0.85;
+    ctx.beginPath();
+    ctx.moveTo(6.2, -7.4); ctx.lineTo(7.9, -4.7); ctx.lineTo(6.4, -3.5); ctx.lineTo(7.1, -1.7); ctx.lineTo(6.6, 1.5);
+    ctx.stroke();
+
+    // Kürklü Türk Alp Börkü (Selçuklu/Erken Osmanlı: önde hafif yükselen kalın kürk kenar + konik-kubbeli deri/keçe tepe)
+    // Üst deri/keçe börk kubbesi (aşırı uzun/kutu değil, geriye zarifçe daralan özgün Türk börk profili)
+    ctx.fillStyle = silMain;
+    ctx.beginPath();
+    ctx.moveTo(-7.2, -9.8);
+    ctx.quadraticCurveTo(-7.4, -18.2, -2.4, -21.2);
+    ctx.quadraticCurveTo(2.4, -21.6, 5.2, -16.8);
+    ctx.lineTo(6.6, -10.5);
+    ctx.closePath();
+    ctx.fill();
+    // Börk ön sırtında ince şafak parıltısı
+    ctx.strokeStyle = goldRim;
+    ctx.lineWidth = 0.95;
+    ctx.beginPath();
+    ctx.moveTo(1.2, -20.8);
+    ctx.quadraticCurveTo(4.2, -19.0, 6.4, -11.4);
+    ctx.stroke();
+
+    // Kalın yukarı kıvrık kürk kenar (Selçuklu şarbûş/alp börkü: alında hafif yüksek, ensede kulak üstüne inen doğal kürk silüeti)
+    ctx.fillStyle = silMid;
+    ctx.beginPath();
+    ctx.moveTo(-8.4, -7.8);
+    ctx.quadraticCurveTo(-9.0, -11.6, -6.2, -12.6);
+    ctx.quadraticCurveTo(0.8, -14.8, 7.6, -13.4);
+    ctx.quadraticCurveTo(8.5, -10.8, 7.2, -8.2);
+    ctx.quadraticCurveTo(-0.4, -7.4, -8.4, -7.8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(124, 156, 206, 0.24)';
+    ctx.lineWidth = 0.75;
+    ctx.beginPath();
+    ctx.moveTo(-8.4, -7.8);
+    ctx.quadraticCurveTo(-9.0, -11.6, -6.2, -12.6);
+    ctx.quadraticCurveTo(0.8, -14.8, 7.6, -13.4);
+    ctx.stroke();
     ctx.restore();
 
-    // C) Kurulu Yay (C-Refleks Türk Yayı)
+    // C) Kurulu Yay (C-Refleks Türk Yayı) ve Kaslı Yay/Çekiş Kolları
+    // NOT: shoulderX/Y ve bowX=18 değerleri 1:1 parmak-kiriş hizası için sabit tutulur
     const shoulderX = ax + 3;
     const shoulderY = ay - 46 - breathLift;
+    const bowRot = aimRad * 0.85 + state.recoilOffset * 0.06;
 
     ctx.save();
     ctx.translate(shoulderX, shoulderY);
-    ctx.rotate(-aimRad * 0.85 - state.recoilOffset * 0.06);
+    ctx.rotate(-bowRot);
 
     const bowX = 18;
     const drawPx = d * 18;
 
-    ctx.strokeStyle = '#091124';
-    ctx.lineWidth = 3.6;
+    // Uzun kollu dar kaftan içinde güçlü ön yay kolu + koyu deri okçu kolçağı (sade silüet)
+    ctx.fillStyle = silMain;
     ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(bowX, 0);
+    ctx.moveTo(-2.5, -4.3);
+    ctx.quadraticCurveTo(4.0, -5.6, 9.6, -2.5); // güçlü omuz/pazı hattı
+    ctx.lineTo(bowX + 1.5, -1.9);
+    ctx.lineTo(bowX + 1.5, 2.1);
+    ctx.lineTo(9.2, 2.9);
+    ctx.quadraticCurveTo(4.0, 4.2, -2.5, 3.6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = goldRim;
+    ctx.lineWidth = 0.95;
+    ctx.beginPath();
+    ctx.moveTo(-1, -4.3);
+    ctx.quadraticCurveTo(4.0, -5.5, 9.6, -2.5);
+    ctx.lineTo(bowX + 1.2, -1.9);
     ctx.stroke();
+    // Koyu deri kolçak (bazubend) silüeti + yay tutan el
+    ctx.fillStyle = silMid;
+    ctx.fillRect(10.0, -2.3, 7.2, 4.6);
+    ctx.fillStyle = '#7d6856';
+    ctx.beginPath();
+    ctx.arc(bowX + 2.4, 0, 2.0, 0, Math.PI * 2);
+    ctx.fill();
 
     ctx.save();
     ctx.translate(bowX, 0);
 
-    const tipX = -1 - d * 9;
-    const tipY = 26 - d * 2.5;
-    const kasanX = -8 - d * 5;
-    const kasanY = 20 - d;
+    // Zarif ama heybetli C-Refleks Türk Yayı (baş/miğferden tamamen açık!)
+    const tipX = 1.5 - d * 8.5;
+    const tipY = 23.5 - d * 2.2;
+    const kasanX = -5.0 - d * 4.5;
+    const kasanY = 18.2 - d;
 
-    ctx.strokeStyle = state.strainAmount > 0.1 ? '#e85d2a' : '#c49465';
-    ctx.lineWidth = 2.3;
+    ctx.strokeStyle = state.strainAmount > 0.1 ? '#e85d2a' : '#d69754';
+    ctx.lineWidth = 2.7;
     ctx.beginPath();
-    ctx.moveTo(5, 0);
-    ctx.bezierCurveTo(12 - d * 4, -9, 7 - d * 6, -14, kasanX, -kasanY);
-    ctx.lineTo(tipX - 2, -tipY + 1); ctx.lineTo(tipX + 1, -tipY);
-    ctx.moveTo(5, 0);
-    ctx.bezierCurveTo(12 - d * 4, 9, 7 - d * 6, 14, kasanX, kasanY);
-    ctx.lineTo(tipX - 2, tipY - 1); ctx.lineTo(tipX + 1, tipY);
+    ctx.moveTo(4.5, 0);
+    ctx.bezierCurveTo(12.2 - d * 4, -8.5, 7.2 - d * 5.5, -13.5, kasanX, -kasanY);
+    ctx.lineTo(tipX - 1.8, -tipY + 1.0); ctx.lineTo(tipX + 1.2, -tipY);
+    ctx.moveTo(4.5, 0);
+    ctx.bezierCurveTo(12.2 - d * 4, 8.5, 7.2 - d * 5.5, 13.5, kasanX, kasanY);
+    ctx.lineTo(tipX - 1.8, tipY - 1.0); ctx.lineTo(tipX + 1.2, tipY);
+    ctx.stroke();
+    // Boynuz-altın yay sırt parıltısı
+    ctx.strokeStyle = `rgba(255, 228, 170, ${0.46 + dawn * 0.35})`;
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(5.2, -2);
+    ctx.bezierCurveTo(12.5 - d * 4, -8.5, 7.6 - d * 5.5, -13.5, kasanX + 0.5, -kasanY);
+    ctx.moveTo(5.2, 2);
+    ctx.bezierCurveTo(12.5 - d * 4, 8.5, 7.6 - d * 5.5, 13.5, kasanX + 0.5, kasanY);
     ctx.stroke();
 
-    ctx.strokeStyle = '#ffbe6b';
-    ctx.lineWidth = 3.5;
+    // Altın sargılı kabza
+    ctx.strokeStyle = '#ffca7a';
+    ctx.lineWidth = 3.8;
     ctx.beginPath();
-    ctx.moveTo(4.6, -2.5);
-    ctx.lineTo(4.6, 2.5);
+    ctx.moveTo(4.4, -3.2);
+    ctx.lineTo(4.4, 3.2);
     ctx.stroke();
 
     let vibOffset = 0;
@@ -4227,14 +4459,47 @@
       nockY = localX*Math.sin(rot)+localY*Math.cos(rot);
     }
 
-    // The drawing hand follows the actual nock, including direct pointer displacement.
-    ctx.strokeStyle = '#19243a'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(-bowX - 1, 1);
-    ctx.lineTo(Math.min(-28, nockX - 12), 10); ctx.lineTo(nockX, nockY); ctx.stroke();
-    ctx.fillStyle = '#ad977e'; ctx.beginPath(); ctx.arc(nockX, nockY, 1.6, 0, Math.PI * 2); ctx.fill();
+    // Güçlü çekiş kolu (gerçek Kemankeş duruşu: dirsek çekişte arka omuz gerisine ve ok hattına kilitlenir!)
+    const backDx = (bx - 11) - shoulderX; // arka omuz dünya ofseti (-18)
+    const backDy = -1.5;
+    const bsX = backDx * Math.cos(bowRot) - backDy * Math.sin(bowRot) - bowX;
+    const bsY = backDx * Math.sin(bowRot) + backDy * Math.cos(bowRot);
+    // Dirsek: boşta gövde yanında rahat, çekişte omuz gerisine açılan kaslı Kemankeş dirseği
+    const drawBlend = clamp(((-4 - nockX) / 16), 0, 1);
+    const idleElbowX = bsX + 4.5;
+    const idleElbowY = bsY + 8.0;
+    const fullElbowX = Math.min(bsX - 7.5, nockX - 15.5);
+    const fullElbowY = bsY - 0.8 + clamp(nockY * 0.45, -6, 6);
+    const elbowX = lerp(idleElbowX, fullElbowX, drawBlend);
+    const elbowY = lerp(idleElbowY, fullElbowY, drawBlend);
 
-    ctx.strokeStyle = 'rgba(243, 245, 251, 0.85)';
-    ctx.lineWidth = 1.25;
+    // Üst kol ve ön kol (dar kaftan kolu silüetinde güçlü Kemankeş çekişi)
+    ctx.strokeStyle = silMid;
+    ctx.lineWidth = 5.4;
+    ctx.beginPath();
+    ctx.moveTo(bsX, bsY);
+    ctx.lineTo(elbowX, elbowY);
+    ctx.stroke();
+    ctx.strokeStyle = silMain;
+    ctx.lineWidth = 4.0;
+    ctx.beginPath();
+    ctx.moveTo(elbowX, elbowY);
+    ctx.lineTo(nockX, nockY);
+    ctx.stroke();
+    ctx.strokeStyle = coolRim;
+    ctx.lineWidth = 0.85;
+    ctx.beginPath();
+    ctx.moveTo(bsX, bsY - 2.2);
+    ctx.lineTo(elbowX, elbowY - 2.1);
+    ctx.lineTo(nockX, nockY - 1.4);
+    ctx.stroke();
+    ctx.fillStyle = '#8b7460';
+    ctx.beginPath();
+    ctx.arc(nockX, nockY, 1.9, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(243, 245, 251, 0.88)';
+    ctx.lineWidth = 1.3;
     ctx.beginPath();
     ctx.moveTo(tipX + 1, -tipY);
     ctx.lineTo(nockX, nockY);
