@@ -17,7 +17,9 @@ for (const [locale, lang, target, draw] of [
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       await expect(page.locator('#targetStoneText')).toContainText(target);
       await expect(page.locator('script')).toHaveCount(1);
-      await expect(page.locator('script')).toHaveAttribute('src', '/kiris/kiris.js?v=20261209his');
+      await expect(page.locator('script')).toHaveAttribute('src', '/kiris/kiris.js?v=20261209nefes');
+      await page.locator('#locationToggleBtn').click();
+      await expect(page.locator('#locationLabel')).toHaveText('Elazığ');
       await page.keyboard.down('Space');
       await expect(page.locator('#guideMain')).toContainText(draw);
       await page.keyboard.press('Escape');
