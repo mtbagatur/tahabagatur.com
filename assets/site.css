@@ -326,7 +326,7 @@ code{font-family:var(--mono);font-size:14px;background:var(--paper-2);padding:1p
 .contact .big{font-size:clamp(44px,6.6vw,80px);line-height:1.02;letter-spacing:-.015em;margin:0;font-variation-settings:"opsz" 60}
 .contact .mailbig{display:inline-block;max-width:100%;overflow-wrap:anywhere;margin-top:24px;font:400 clamp(20px,2.4vw,26px) var(--serif);text-decoration-color:var(--lal)}
 .contact .cv{margin:14px 0 0;font:400 13px var(--mono)}
-.social{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.social{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
 .social li{border-bottom:1px solid var(--line);min-width:0}
 .social a{display:flex;align-items:baseline;gap:8px;padding:14px 16px 14px 0;text-decoration:none;white-space:nowrap}
 .social a span{color:var(--faint);overflow:hidden;text-overflow:ellipsis}
