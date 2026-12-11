@@ -25,6 +25,9 @@ const BILINGUAL_PAIRS = [
   ['/work/dns-migration-decision', '/tr/work/dns-migration-decision'],
 ];
 
+// The film has its own full-screen markup (no header), so it is listed apart from BILINGUAL_PAIRS.
+const FILM_PAIR = ['/film/algorithm/', '/tr/film/algorithm/'];
+
 // Served and tested, but kept out of the sitemap and out of search results.
 const NOINDEX_PAGES = ['/live/', '/tr/live/'];
 
@@ -59,7 +62,7 @@ test.describe('1. Sitemap, robots.txt & Atom feeds', () => {
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
 
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    expect(locs.length).toBe(SITEMAP_PAGES.length + 1); // + the game
+    expect(locs.length).toBe(SITEMAP_PAGES.length + 1 + FILM_PAIR.length); // + the game, + the film
     expect(locs).toContain(BASE_ORIGIN + '/kiris/');
     expect(new Set(locs).size).toBe(locs.length);
     for (const p of SITEMAP_PAGES) {
@@ -69,12 +72,12 @@ test.describe('1. Sitemap, robots.txt & Atom feeds', () => {
     }
 
     const lastmods = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
-    expect(lastmods.length).toBe(SITEMAP_PAGES.length + 1); // + the game
+    expect(lastmods.length).toBe(SITEMAP_PAGES.length + 1 + FILM_PAIR.length); // + the game, + the film
     for (const lm of lastmods) {
       expect(lm).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
 
-    for (const [enPath, trPath] of SITEMAP_PAIRS) {
+    for (const [enPath, trPath] of [...SITEMAP_PAIRS, FILM_PAIR]) {
       const en = BASE_ORIGIN + enPath;
       const tr = BASE_ORIGIN + trPath;
       const pairBlocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)]
@@ -361,7 +364,7 @@ test.describe('5. Accessibility (axe-core WCAG AA) & responsive layout', () => {
       test.setTimeout(45000);
       await page.setViewportSize({ width: vp.width, height: vp.height });
       const wide = [];
-      for (const p of [...ALL_PAGES, '/notes/audit-01-claude-code-vs-hermes/', '/kiris/', '/404']) {
+      for (const p of [...ALL_PAGES, '/notes/audit-01-claude-code-vs-hermes/', '/kiris/', ...FILM_PAIR, '/404']) {
         await page.goto(p);
         const extra = await page.evaluate(() => {
           return document.documentElement.scrollWidth - document.documentElement.clientWidth;
@@ -428,7 +431,7 @@ test.describe('6. Bottom-of-page account links open in a new tab', () => {
       }
       if (p === '/' || p === '/tr/') {
         const external = links.filter(l => /^https?:\/\//.test(l.href)).map(l => l.href);
-        expect(external).toEqual(['https://github.com/mtbagatur', 'https://www.linkedin.com/in/mtbagatur', 'https://x.com/mtbagatur', 'https://medium.com/@mtbagatur']);
+        expect(external).toEqual(['https://github.com/mtbagatur', 'https://www.linkedin.com/in/mtbagatur', 'https://x.com/mtbagatur', 'https://medium.com/@mtbagatur', 'https://huggingface.co/mtbagatur', 'https://www.kaggle.com/mtbagatur']);
         await expect(page.locator('#newtab-hint')).toHaveText(p === '/' ? '(opens in a new tab)' : '(yeni sekmede açılır)');
       }
     });
@@ -523,7 +526,7 @@ test.describe('8. Day / night theme on every page', () => {
 
 test.describe('9. Home footer separators', () => {
   test('no separator dot starts a footer line or stands alone on one', async ({ page }) => {
-    for (const [width, shown] of [[320, 0], [375, 0], [700, 2], [1280, 2]]) {
+    for (const [width, shown] of [[320, 0], [375, 0], [700, 3], [1280, 3]]) {
       await page.setViewportSize({ width, height: 740 });
       for (const p of ['/', '/tr/']) {
         await page.goto(p);

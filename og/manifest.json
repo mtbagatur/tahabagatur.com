@@ -1,4 +1,5 @@
 {
+  "og/film/algorithm.png": "043bed922d353ecb",
   "og/kiris.png": "61f2baef7af5c406",
   "og/live.png": "a20c034c4b90d455",
   "og/logs/canary.png": "50cbb014ce55ad23",
@@ -12,6 +13,7 @@
   "og/notes/mlops-reference-setup.png": "06e798635455b80e",
   "og/notes/parallel-ai-sessions.png": "06f1ae0be509c479",
   "og/notes/red-team-my-own-rag-bot.png": "91aab8aabf960ff9",
+  "og/tr/film/algorithm.png": "9843cba3e2394c36",
   "og/tr/live.png": "0594a19e58e45ca5",
   "og/tr/logs/canary.png": "0626acc236e011b8",
   "og/tr/logs/jetson-orin-pytorch-opencv.png": "239340422885912f",

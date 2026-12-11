@@ -2,7 +2,7 @@
 
 Source of [tahabagatur.com](https://tahabagatur.com), the personal site of Taha Bagatur (DevOps & MLOps engineer).
 
-Plain static HTML and CSS with no build step and no cookies. Three small first-party scripts ship: `assets/tema.js` (the day/night toggle; it keeps the choice in `localStorage`), `assets/vakit.js` (the Bursa time on the home pages' day ruler) and `kiris/kiris.js` (the Kiriş game). The only third-party script is Cloudflare Web Analytics' cookieless beacon, which Cloudflare adds when it serves the pages (see below). Every other page works with JavaScript turned off and then follows the system colour scheme. Default language is English (`/`), with a full Turkish mirror under `/tr/`. Served by Cloudflare Pages.
+Plain static HTML and CSS with no build step and no cookies. Four small first-party scripts ship: `assets/tema.js` (the day/night toggle; it keeps the choice in `localStorage`), `assets/vakit.js` (the Bursa time on the home pages' day ruler), `kiris/kiris.js` (the Kiriş game) and `film/algorithm/film.js` (the short film). The only third-party script is Cloudflare Web Analytics' cookieless beacon, which Cloudflare adds when it serves the pages (see below). Every other page works with JavaScript turned off and then follows the system colour scheme. Default language is English (`/`), with a full Turkish mirror under `/tr/`. Served by Cloudflare Pages.
 
 ## Layout
 
@@ -17,6 +17,7 @@ Plain static HTML and CSS with no build step and no cookies. Three small first-p
 - `assets/tema.js`: day/night toggle, loaded by every page that has the toggle in its header
 - `logs/`, `tr/logs/`: build logs and the prompt-injection canary page (the canary page loads no script at all)
 - `kiris/`: Kiriş, a small breathing game in Turkish and English, with a saved language preference; its code is in `kiris/kiris.js` because the Content-Security-Policy allows no inline script
+- `film/algorithm/`, `tr/film/algorithm/`: a 78-second film drawn on a canvas in code; both languages share `film/algorithm/film.js` and its subset fonts. These files are generated from a source kept outside this repo, so they are not edited by hand
 - `/live/` and `/tr/live/`: static public status pages generated from JSON; no live connection by default
 - `scripts/kontrol.sh`: deterministic site check (status codes, broken links, meta/OG tags, sitemap, feeds)
 - `scripts/serve.py`: local server matching Cloudflare Pages clean URLs, headers and redirects

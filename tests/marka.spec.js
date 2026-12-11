@@ -20,7 +20,7 @@ const pngSize = (buf) => [buf.readUInt32BE(16), buf.readUInt32BE(20)];
 async function sitePages(request) {
   const xml = await (await request.get('/sitemap.xml')).text();
   const pages = [...xml.matchAll(/<loc>https:\/\/tahabagatur\.com([^<]*)<\/loc>/g)].map((m) => m[1] || '/');
-  return [...pages.filter((p) => !p.startsWith('/kiris')), '/404'];
+  return [...pages.filter((p) => !/^\/(kiris|film|tr\/film)\//.test(p)), '/404'];
 }
 
 test('every page carries the W3 browser-bar colours and icons', async ({ request }) => {
