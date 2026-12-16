@@ -41,7 +41,7 @@ for (const [lang, path, home, locale, start] of [
     await expect(page.locator('#home')).toHaveAttribute('href', home);
     await page.locator('#home').click();
     await expect.poll(() => new URL(page.url()).pathname).toBe(home);
-    await page.locator(`footer a[href="${path}"]`).click();
+    await page.locator(`#curiosity a[href="${path}"]`).click();
     await page.waitForSelector('html[data-ready]');
 
     expect(noise).toEqual([]);

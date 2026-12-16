@@ -1,8 +1,4 @@
-# Cloudflare Pages redirects. Case studies live at /work/<slug>; the list is on the home page.
-/work      /#work      302
-/work/     /#work      302
-/tr/work   /tr/#work   302
-/tr/work/  /tr/#work   302
+# Cloudflare Pages redirects. /work/ is a page of its own (work/index.html); case studies live at /work/<slug>.
 
 # Old service URL (still in the e-mail signature) -> offer page on its own subdomain.
 /red-team-check https://check.tahabagatur.com/ 302

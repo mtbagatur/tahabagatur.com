@@ -20,6 +20,7 @@ const IGNORE_DIRS = new Set(['node_modules', 'test-results', 'og', '.git', 'samp
 const CHECK = process.argv.includes('--check');
 
 const KICKERS = [
+  ['work/index', 'WORK', 'İŞ'],
   ['work/', 'CASE STUDY', 'VAKA ÇALIŞMASI'],
   ['notes/index', 'FIELD NOTES', 'SAHA NOTLARI'],
   ['notes/', 'FIELD NOTE', 'SAHA NOTU'],

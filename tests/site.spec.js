@@ -19,6 +19,7 @@ const BILINGUAL_PAIRS = [
   ['/logs/canary/', '/tr/logs/canary/'],
   ['/logs/jetson-orin-pytorch-opencv/', '/tr/logs/jetson-orin-pytorch-opencv/'],
   ['/live/', '/tr/live/'],
+  ['/work/', '/tr/work/'],
   ['/work/slow-llm-prefill', '/tr/work/slow-llm-prefill'],
   ['/work/gpu-node-nvme-hang', '/tr/work/gpu-node-nvme-hang'],
   ['/work/agentless-monitoring-bridge', '/tr/work/agentless-monitoring-bridge'],
@@ -148,11 +149,11 @@ test.describe('2. Clean URLs, redirects, 404 & security headers', () => {
 
     const r3 = await request.get('/work', { maxRedirects: 0 });
     expect([301, 302, 308]).toContain(r3.status());
-    expect(r3.headers()['location']).toBe('/#work');
+    expect(r3.headers()['location']).toBe('/work/');
 
     const r4 = await request.get('/tr/work', { maxRedirects: 0 });
     expect([301, 302, 308]).toContain(r4.status());
-    expect(r4.headers()['location']).toBe('/tr/#work');
+    expect(r4.headers()['location']).toBe('/tr/work/');
   });
 
   test('security headers and X-Robots-Tag on repo files', async ({ request }) => {
@@ -377,7 +378,7 @@ test.describe('5. Accessibility (axe-core WCAG AA) & responsive layout', () => {
 });
 
 
-test('Retired service URLs redirect away and home pages avoid employment-seeking language', async ({ page, request }) => {
+test('Retired service URLs redirect away and the work pages avoid employment-seeking language', async ({ page, request }) => {
   for (const [oldPath, destination] of [
     ['/red-team-check', 'https://check.tahabagatur.com/'],
     ['/red-team-check/', 'https://check.tahabagatur.com/'],
@@ -388,13 +389,13 @@ test('Retired service URLs redirect away and home pages avoid employment-seeking
     expect(res.status()).toBe(302);
     expect(res.headers()['location']).toBe(destination);
   }
-  for (const p of ['/', '/tr/']) {
+  for (const p of ['/', '/tr/', '/work/', '/tr/work/']) {
     await page.goto(p);
     const text = (await page.locator('body').innerText()).toLowerCase();
     for (const phrase of ['open to work', 'available for', 'hire me', 'taking engagements', 'fixed-price red-team', 'ai red-team check']) {
       expect(text).not.toContain(phrase);
     }
-    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(7);
+    if (p === '/' || p === '/tr/') continue;
     await expect(page.locator('#ask a[href^="mailto:"]')).toHaveCount(6);
     const questions = await page.locator('#ask a[href^="mailto:"]').evaluateAll(links => links.map(link => link.getAttribute('href')));
     expect(questions.every(href => href.includes('subject='))).toBe(true);
@@ -403,10 +404,49 @@ test('Retired service URLs redirect away and home pages avoid employment-seeking
   }
 });
 
-test('home page title and structured data carry the same role in both languages', async ({ page }) => {
+test('the home pages are about the person: no work sections, and the work page is one quiet link away', async ({ page }) => {
   for (const p of ['/', '/tr/']) {
     await page.goto(p);
-    await expect(page).toHaveTitle('Taha Bagatur · Platform Engineer (DevOps / MLOps)');
+    await expect(page).toHaveTitle('Taha Bagatur');
+    expect(await page.locator('main section').evaluateAll((els) => els.map((e) => e.id))).toEqual(['curiosity', 'breath', 'contact']);
+    const body = await page.locator('main').innerText();
+    expect(body).not.toMatch(/engineer|mühendis|devops|mlops|kubernetes|LLM|\bRAG\b|\bCV\b/i);
+    await expect(page.locator('main a[href*="/work/"], main a[href*="/notes/"], a[href="/cv.pdf"]')).toHaveCount(0);
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(1);
+    await expect(page.locator(`header nav a.work[href="${p}work/"]`)).toHaveCount(1);
+    // Search keeps a thread to the work while the page itself stays personal.
+    expect(await page.locator('meta[name="description"]').getAttribute('content')).toMatch(p === '/' ? /engineer.*tahabagatur\.com\/work\// : /mühendis.*tahabagatur\.com\/tr\/work\//);
+    const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
+    expect(ld).toContain('"jobTitle":"Engineer"');
+    expect(ld).toContain(`"url":"${BASE_ORIGIN}${p}work/"`);
+  }
+});
+
+test('the film and the game are shown on the home pages, not tucked into the footer', async ({ page }) => {
+  for (const p of ['/', '/tr/']) {
+    await page.goto(p);
+    await expect(page.locator(`#curiosity a[href="${p}film/algorithm/"]`)).toHaveCount(1);
+    await expect(page.locator('#breath a.btn[href="/kiris/"]')).toHaveCount(1);
+    await expect(page.locator('footer a')).toHaveCount(0);
+    for (const img of await page.locator('main .still img').all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
+    }
+  }
+});
+
+test('an old /#work bookmark lands on the link to the work page', async ({ page }) => {
+  for (const p of ['/', '/tr/']) {
+    await page.goto(p + '#work');
+    await expect(page.locator('#work')).toHaveAttribute('href', `${p}work/`);
+    await expect(page.locator('#work')).toBeInViewport();
+  }
+});
+
+test('work page title and structured data carry the same role in both languages', async ({ page }) => {
+  for (const p of ['/work/', '/tr/work/']) {
+    await page.goto(p);
+    await expect(page).toHaveTitle('Platform Engineer (DevOps / MLOps) · Taha Bagatur');
     const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
     expect(ld).toContain('"jobTitle":"Platform Engineer (DevOps / MLOps)"');
   }
@@ -469,23 +509,10 @@ test.describe('7. Touch feedback and wide tables', () => {
     expect(css).toMatch(/\.case-card:active[^{]*\{opacity:\.7\}/);
   });
 
-  test('home page links the Ulak product page in both languages', async ({ page }) => {
-    for (const p of ['/', '/tr/']) {
+  test('work page links the Ulak product page in both languages', async ({ page }) => {
+    for (const p of ['/work/', '/tr/work/']) {
       await page.goto(p);
       await expect(page.locator('#agents a[href="https://ulak.tahabagatur.com/"]')).toHaveCount(1);
-    }
-  });
-
-  test('home footer keeps the comma tight against the Kiriş link', async ({ page }) => {
-    for (const p of ['/', '/tr/']) {
-      await page.goto(p);
-      const gap = await page.locator('footer a[href="/kiris/"]').evaluate((a) => {
-        const comma = document.createRange();
-        comma.setStart(a.nextSibling, 0);
-        comma.setEnd(a.nextSibling, 1);
-        return comma.getBoundingClientRect().left - a.getBoundingClientRect().right;
-      });
-      expect(gap, `space between the link and its comma on ${p}`).toBeLessThan(1);
     }
   });
 });
@@ -521,26 +548,6 @@ test.describe('8. Day / night theme on every page', () => {
       await page.locator('button.tema').click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     });
-  });
-});
-
-test.describe('9. Home footer separators', () => {
-  test('no separator dot starts a footer line or stands alone on one', async ({ page }) => {
-    for (const [width, shown] of [[320, 0], [375, 0], [700, 3], [1280, 3]]) {
-      await page.setViewportSize({ width, height: 740 });
-      for (const p of ['/', '/tr/']) {
-        await page.goto(p);
-        const { bare, visible, atLineStart } = await page.locator('footer .wrap').evaluate((wrap) => {
-          const bare = [...wrap.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue.trim() === '·').length;
-          const left = wrap.getBoundingClientRect().left + parseFloat(getComputedStyle(wrap).paddingLeft);
-          const seps = [...wrap.querySelectorAll('.sep')].filter((s) => s.getClientRects().length);
-          return { bare, visible: seps.length, atLineStart: seps.filter((s) => s.getBoundingClientRect().left - left < 2).length };
-        });
-        expect(bare, `separators that are their own flex item on ${p}`).toBe(0);
-        expect(visible, `visible separators on ${p} at ${width}px`).toBe(shown);
-        expect(atLineStart, `separators that start a line on ${p} at ${width}px`).toBe(0);
-      }
-    }
   });
 });
 
@@ -618,10 +625,14 @@ test.describe('10. Inline code keeps short commands whole', () => {
 test.describe('11. Top bar is the same on every page', () => {
   // The audit-01 pages once kept an older menu (Code, Talks, Contact) and a text-only brand.
   const MENU = {
-    en: ['Cases→/#work', 'Notes→/notes/', 'Agents→/#agents', 'Ask me→/#ask'],
-    tr: ['Vakalar→/tr/#work', 'Notlar→/tr/notes/', 'Ajanlar→/tr/#agents', 'Danış bana→/tr/#ask'],
+    en: ['Cases→/work/#cases', 'Notes→/notes/', 'Agents→/work/#agents', 'Ask me→/work/#ask'],
+    tr: ['Vakalar→/tr/work/#cases', 'Notlar→/tr/notes/', 'Ajanlar→/tr/work/#agents', 'Danış bana→/tr/work/#ask'],
   };
-  const HOME_EXTRA = { en: 'Talks→/#speaking', tr: 'Konuşmalar→/tr/#speaking' };
+  const WORK_EXTRA = { en: 'Talks→/work/#speaking', tr: 'Konuşmalar→/tr/work/#speaking' };
+  const HOME_MENU = {
+    en: ['Curiosity→/#curiosity', 'Breath→/#breath', 'Hello→/#contact', 'Work→/work/'],
+    tr: ['Merak→/tr/#curiosity', 'Nefes→/tr/#breath', 'Selam→/tr/#contact', 'İş→/tr/work/'],
+  };
 
   test('every page carries the M mark and the shared section menu', async ({ page }) => {
     test.setTimeout(60000);
@@ -635,7 +646,8 @@ test.describe('11. Top bar is the same on every page', () => {
       }));
       const lang = p.startsWith('/tr/') ? 'tr' : 'en';
       const isHome = p === '/' || p === '/tr/';
-      const want = isHome ? [...MENU[lang].slice(0, 3), HOME_EXTRA[lang], MENU[lang][3]] : MENU[lang];
+      const isWork = p === '/work/' || p === '/tr/work/';
+      const want = isHome ? HOME_MENU[lang] : isWork ? [...MENU[lang].slice(0, 3), WORK_EXTRA[lang], MENU[lang][3]] : MENU[lang];
       if (bar.brand !== 'Taha Bagatur' || !bar.mark || JSON.stringify(bar.menu) !== JSON.stringify(want)) {
         odd.push(`${p}: ${bar.brand} | ${bar.menu.join(', ')}`);
       }
@@ -651,7 +663,7 @@ test.describe('12. Section menu on phones', () => {
     const stray = [];
     for (const width of [320, 360, 375, 414]) {
       await page.setViewportSize({ width, height: 800 });
-      for (const p of ['/', '/tr/', '/notes/', '/tr/notes/', '/tr/logs/canary/', '/404']) {
+      for (const p of ['/', '/tr/', '/work/', '/tr/work/', '/notes/', '/tr/notes/', '/tr/logs/canary/', '/404']) {
         await page.goto(p);
         await page.evaluate(() => document.fonts.ready);
         const rows = await page.evaluate(() => {
@@ -668,7 +680,7 @@ test.describe('12. Section menu on phones', () => {
 test.describe('13. Touch targets', () => {
   // A finger needs about 44px. Checked the way a finger meets the page: the points 21px above,
   // below, left and right of a control's centre must still land on that control.
-  const TOUCH_PAGES = ['/', '/tr/', '/notes/gpu-persistence-mode', '/tr/work/slow-llm-prefill', '/tr/logs/canary/', '/404', '/live/'];
+  const TOUCH_PAGES = ['/', '/tr/', '/work/', '/tr/work/', '/notes/gpu-persistence-mode', '/tr/work/slow-llm-prefill', '/tr/logs/canary/', '/404', '/live/'];
   const touchPage = async (browser, baseURL, width) => {
     const context = await browser.newContext({ baseURL, viewport: { width, height: 800 }, hasTouch: true, isMobile: true });
     const page = await context.newPage();
@@ -770,7 +782,7 @@ test.describe('14. Last lines', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     const lopsided = [];
     let wrapped = 0;
-    for (const p of ['/', '/tr/', '/notes/', '/tr/notes/']) {
+    for (const p of ['/work/', '/tr/work/', '/notes/', '/tr/notes/']) {
       await page.goto(p);
       await page.evaluate(() => document.fonts.ready);
       for (const t of await lineWidths(page, '.item-title')) {
@@ -805,7 +817,7 @@ test.describe("15. A visitor's path through the site", () => {
     test.describe(device.name, () => {
       test.use(device.use);
 
-      test('home, cases, notes, Türkçe, contact, night, the game, a missing page', async ({ page, context }) => {
+      test('home, work, cases, notes, Türkçe, contact, night, the game, a missing page', async ({ page, context }) => {
         test.setTimeout(60000);
         const press = (target) => (device.use.hasTouch ? target.tap() : target.click());
         const noise = [];
@@ -827,11 +839,18 @@ test.describe("15. A visitor's path through the site", () => {
         await expect(page.locator('h1')).toBeInViewport();
         await fits('home');
 
-        await press(menu('Cases'));
-        await expect(page).toHaveURL(/\/#work$/);
-        await expect(page.locator('#work h2').first()).toBeInViewport();
+        await press(menu('Work'));
+        await expect(page).toHaveURL(/\/work\/$/);
+        await fits('work');
+        const cv = await context.request.get(await page.locator('#ask .cv a').getAttribute('href'));
+        expect(cv.status()).toBe(200);
+        expect(cv.headers()['content-type']).toContain('pdf');
 
-        const firstCase = page.locator('#work a.case-card').first();
+        await press(menu('Cases'));
+        await expect(page).toHaveURL(/\/work\/#cases$/);
+        await expect(page.locator('#cases h2').first()).toBeInViewport();
+
+        const firstCase = page.locator('#cases a.case-card').first();
         const caseHref = await firstCase.getAttribute('href');
         await press(firstCase);
         await expect(page).toHaveURL(new RegExp(`${caseHref}$`));
@@ -863,11 +882,12 @@ test.describe("15. A visitor's path through the site", () => {
         await expect(page).toHaveURL(/\/tr\/notes\/$/);
         await expect(page.locator('.dated-list li')).toHaveCount(noteCount);
 
+        await press(menu('Danış bana'));
+        await expect(page).toHaveURL(/\/tr\/work\/#ask$/);
+        expect(await page.locator('#ask a[href^="mailto:"]').count()).toBeGreaterThan(0);
+
         await press(page.locator('header a.brand'));
         await expect(page).toHaveURL(/\/tr\/$/);
-        await press(menu('Danış bana'));
-        await expect(page).toHaveURL(/\/tr\/#ask$/);
-        expect(await page.locator('#ask a[href^="mailto:"]').count()).toBeGreaterThan(0);
 
         // Contact: the address a reader sees is the address the link opens, in both languages.
         const address = page.locator('#contact a.mailbig');
@@ -882,9 +902,6 @@ test.describe("15. A visitor's path through the site", () => {
         await press(page.locator('header a.lang'));
         await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
         await addressIsHonest('contact');
-        const cv = await context.request.get(await page.locator('#contact .cv a').getAttribute('href'));
-        expect(cv.status()).toBe(200);
-        expect(cv.headers()['content-type']).toContain('pdf');
 
         // Night view: chosen once, kept on the next page, and it can be switched back.
         await page.evaluate(() => window.scrollTo(0, 0));
@@ -894,8 +911,8 @@ test.describe("15. A visitor's path through the site", () => {
         await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
         const night = await paper();
         expect(night).not.toBe(day);
-        await press(menu('Notes'));
-        await expect(page).toHaveURL(/\/notes\/$/);
+        await press(menu('Work'));
+        await expect(page).toHaveURL(/\/work\/$/);
         expect(await paper()).toBe(night);
         await press(page.locator('header button.tema'));
         expect(await paper()).toBe(day);

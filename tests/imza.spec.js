@@ -1,5 +1,5 @@
 // @ts-check
-// Home signature: the day ruler in the hero and the Bekci figure in the proof ledger.
+// Home signature: the day ruler in the hero. The Bekci figure stands in the proof ledger of the work page.
 const { test, expect } = require('@playwright/test');
 
 // Bursa is UTC+3 all year.
@@ -61,17 +61,11 @@ for (const home of HOMES) {
       await expect(page.getByRole('img', { name: home.live('15:30'), exact: true })).toBeVisible();
     });
 
-    test('the ruler is its own block between the call to action and the proof ledger', async ({ page }) => {
+    test('the time label clears the introduction above it', async ({ page }) => {
       await openAt(page, home.path, '13:00');
-      const box = async (sel) => page.locator(sel).first().boundingBox();
-      const cta = await box('.home-hero .cta');
-      const ruler = await box('.home-hero .gun');
-      const label = await box('.gun-mark.now i');
-      const ledger = await box('.home-hero .ledger');
-      expect(label.y, 'the time label clears the call to action').toBeGreaterThanOrEqual(cta.y + cta.height + 16);
-      // Kept apart from the three-column ledger, so it cannot be read as a time axis for the figures.
-      expect(ledger.y - (ruler.y + ruler.height)).toBeGreaterThanOrEqual(32);
-      expect(Math.round(ruler.width)).toBe(Math.round(ledger.width));
+      const lede = await page.locator('.home-hero .lede').boundingBox();
+      const label = await page.locator('.gun-mark.now i').boundingBox();
+      expect(label.y).toBeGreaterThanOrEqual(lede.y + lede.height + 16);
     });
 
     for (const width of [375, 900, 1440]) {
@@ -141,7 +135,7 @@ for (const home of HOMES) {
       await openAt(page, home.path, '13:00');
       await page.emulateMedia({ media: 'print' });
       await expect(page.locator('.home-hero .gun')).toBeHidden();
-      await expect(page.locator('.home-hero .ledger')).toBeVisible();
+      await expect(page.locator('.home-hero h1')).toBeVisible();
     });
 
     test('the ruler script runs without console noise under the site security policy', async ({ page }) => {
@@ -157,7 +151,7 @@ for (const home of HOMES) {
     });
 
     test('the proof ledger carries the Bekci figure and links to its source', async ({ page }) => {
-      await page.goto(home.path);
+      await page.goto(`${home.path}work/`);
       const entries = page.locator('.home-hero .ledger a');
       await expect(entries).toHaveCount(3);
       const bekci = entries.nth(1);
@@ -174,7 +168,7 @@ for (const home of HOMES) {
 }
 
 test('the ruler script is first-party and loads only on the two home pages', async ({ page }) => {
-  for (const [path, expected] of [['/', 1], ['/tr/', 1], ['/notes/', 0], ['/work/slow-llm-prefill', 0], ['/logs/canary/', 0]]) {
+  for (const [path, expected] of [['/', 1], ['/tr/', 1], ['/work/', 0], ['/notes/', 0], ['/work/slow-llm-prefill', 0], ['/logs/canary/', 0]]) {
     await page.goto(path);
     await expect(page.locator('script[src^="/assets/vakit.js"]'), path).toHaveCount(expected);
   }

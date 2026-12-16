@@ -6,7 +6,9 @@ Plain static HTML and CSS with no build step and no cookies. Four small first-pa
 
 ## Layout
 
-- `index.html`, `tr/index.html`: home pages (EN / TR)
+- `index.html`, `tr/index.html`: home pages (EN / TR), about the person: the film, the game, contact. No work content; only a small menu link to `/work/`. Text marked `data-placeholder` is not final
+- `work/index.html`, `tr/work/index.html`: the work page (cases, notes, agents, tools, talks, questions, CV)
+- `assets/img/`: stills on the home pages, captured from the film and the game themselves
 - `assets/vakit.js`: the time in Bursa on the home pages' day ruler (first-party, no network, no storage); without it the ruler still shows the 05:30 mark
 - `work/*.html`, `tr/work/*.html`: case studies (`/work/<slug>`)
 - `notes/index.html`, `tr/notes/index.html`: notes index (`/notes/`)

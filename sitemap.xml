@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tahabagatur.com/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tahabagatur.com/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tahabagatur.com/tr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tahabagatur.com/"/>
   </url>
   <url>
     <loc>https://tahabagatur.com/tr/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tahabagatur.com/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tahabagatur.com/tr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tahabagatur.com/"/>
@@ -221,5 +221,19 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tahabagatur.com/film/algorithm/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tahabagatur.com/tr/film/algorithm/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tahabagatur.com/film/algorithm/"/>
+  </url>
+  <url>
+    <loc>https://tahabagatur.com/work/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tahabagatur.com/work/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tahabagatur.com/tr/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tahabagatur.com/work/"/>
+  </url>
+  <url>
+    <loc>https://tahabagatur.com/tr/work/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tahabagatur.com/work/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tahabagatur.com/tr/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tahabagatur.com/work/"/>
   </url>
 </urlset>
