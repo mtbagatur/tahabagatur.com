@@ -435,6 +435,50 @@ test('the film and the game are shown on the home pages, not tucked into the foo
   }
 });
 
+test('the whole film block is one link, named by its title', async ({ page }) => {
+  for (const p of ['/', '/tr/']) {
+    await page.goto(p);
+    await expect(page.locator('#curiosity a')).toHaveCount(1);
+    const title = await page.locator('.film-title a').innerText();
+    await expect(page.getByRole('link', { name: title, exact: true })).toHaveCount(1);
+    for (const frame of await page.locator('.frames .still').all()) {
+      await frame.scrollIntoViewIfNeeded();
+      const hit = await frame.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).closest('a')?.getAttribute('href');
+      });
+      expect(hit).toBe(`${p}film/algorithm/`);
+    }
+  }
+});
+
+test('on phones the compass rose stays above the headline', async ({ page }) => {
+  for (const width of [320, 360, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const p of ['/', '/tr/']) {
+      await page.goto(p);
+      const gap = await page.evaluate(() => {
+        // The ink of the headline's first line against the drawn star (the rose without its thin outer rings).
+        const r = document.createRange(); r.selectNodeContents(document.querySelector('h1 span'));
+        const line = r.getClientRects()[0], star = document.querySelector('.rose .pt').getBoundingClientRect();
+        return Math.max(line.top + line.height * .2 - star.bottom, star.left - line.right);
+      });
+      expect(gap, `${p} at ${width}px`).toBeGreaterThanOrEqual(0);
+    }
+  }
+});
+
+test('Turkish pages load the small Turkish letter files, not the whole Latin Extended set', async ({ page }) => {
+  const fonts = [];
+  page.on('request', (r) => { if (r.url().endsWith('.woff2')) fonts.push(r.url().split('/').pop()); });
+  for (const p of ['/tr/', '/tr/work/']) {
+    await page.goto(p);
+    await page.evaluate(() => document.fonts.ready);
+  }
+  expect(fonts.some((f) => f.endsWith('-tr.woff2'))).toBe(true);
+  expect(fonts.filter((f) => f.includes('latin-ext'))).toEqual([]);
+});
+
 test('an old /#work bookmark lands on the link to the work page', async ({ page }) => {
   for (const p of ['/', '/tr/']) {
     await page.goto(p + '#work');
@@ -544,6 +588,8 @@ test.describe('8. Day / night theme on every page', () => {
         const bg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
         expect(bg, `page background token on ${p}`).toBe('#040e2a');
         await expect(page.locator('button.tema')).toHaveAttribute('aria-pressed', 'true');
+        // The name stays put; only the pressed state changes (a name that flips as well says the opposite).
+        await expect(page.locator('button.tema')).toHaveAttribute('aria-label', p.startsWith('/tr/') ? 'Gece teması' : 'Night theme');
       }
       await page.locator('button.tema').click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');

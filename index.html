@@ -32,7 +32,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=20261216a">
+<link rel="stylesheet" href="/assets/site.css?v=20261217a">
 <script src="/assets/tema.js"></script>
 <script src="/assets/vakit.js" defer></script>
 <script type="application/ld+json">
@@ -52,7 +52,7 @@
         <a href="/#contact">Hello</a>
         <a class="work" id="work" href="/work/">Work</a>
       </nav>
-      <button class="tema" type="button" aria-label="Switch to night" aria-pressed="false" title="Day / night"><svg class="semse" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></g><circle class="ic" cx="12" cy="12" r="3.2"/></svg><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path class="y" d="M15.5 3.2A9 9 0 1 0 20.8 16 7.2 7.2 0 0 1 15.5 3.2Z"/></svg></button>
+      <button class="tema" type="button" aria-label="Night theme" aria-pressed="false" title="Day / night"><svg class="semse" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></g><circle class="ic" cx="12" cy="12" r="3.2"/></svg><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path class="y" d="M15.5 3.2A9 9 0 1 0 20.8 16 7.2 7.2 0 0 1 15.5 3.2Z"/></svg></button>
       <a class="lang" href="/tr/" hreflang="tr" lang="tr">Türkçe</a>
     </div>
   </div>
@@ -68,8 +68,8 @@
     </svg>
     <div class="wrap">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Bursa, Türkiye · UTC+3</p>
-      <h1 data-placeholder>I like to find where things come from, and then tell people about it.</h1>
-      <p class="lede" data-placeholder>I’m Taha, in Bursa. This is where I keep what I’m curious about and what I’ve made.</p>
+      <h1 data-placeholder><span>There’s an order to things.</span> I look for it, then explain it plainly.</h1>
+      <p class="lede" data-placeholder>Sometimes in the rules of a game, sometimes in the hours of a day.</p>
       <div class="gun" role="img" aria-label="A ruler of the day in Bursa, 00 to 24. My day starts at 05:30.">
         <div class="gun-rule"><svg class="gun-ticks" viewBox="0 0 96 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="q" d="M1 15v5M2 15v5M3 15v5M5 15v5M6 15v5M7 15v5M9 15v5M10 15v5M11 15v5M13 15v5M14 15v5M15 15v5M17 15v5M18 15v5M19 15v5M21 15v5M22 15v5M23 15v5M25 15v5M26 15v5M27 15v5M29 15v5M30 15v5M31 15v5M33 15v5M34 15v5M35 15v5M37 15v5M38 15v5M39 15v5M41 15v5M42 15v5M43 15v5M45 15v5M46 15v5M47 15v5M49 15v5M50 15v5M51 15v5M53 15v5M54 15v5M55 15v5M57 15v5M58 15v5M59 15v5M61 15v5M62 15v5M63 15v5M65 15v5M66 15v5M67 15v5M69 15v5M70 15v5M71 15v5M73 15v5M74 15v5M75 15v5M77 15v5M78 15v5M79 15v5M81 15v5M82 15v5M83 15v5M85 15v5M86 15v5M87 15v5M89 15v5M90 15v5M91 15v5M93 15v5M94 15v5M95 15v5"/><path d="M0 0v20M4 10v10M8 10v10M12 10v10M16 10v10M20 10v10M24 0v20M28 10v10M32 10v10M36 10v10M40 10v10M44 10v10M48 0v20M52 10v10M56 10v10M60 10v10M64 10v10M68 10v10M72 0v20M76 10v10M80 10v10M84 10v10M88 10v10M92 10v10M96 0v20"/></svg><span class="gun-mark start"></span><span class="gun-mark now" hidden><i></i></span></div>
         <div class="gun-hours"><span>00</span><span class="gun-start">05:30<em> day starts</em></span><span>12</span><span>18</span><span>24</span></div>
@@ -80,17 +80,24 @@
   <section id="curiosity">
     <div class="wrap">
       <div class="part"><h2>Curiosity</h2><p class="lead">Basic mathematics, logic, game theory. I’m explaining these as I learn them.</p></div>
-      <a class="film" href="/film/algorithm/">
-        <span class="still"><img src="/assets/img/film-algorithm-en.webp" width="1920" height="880" alt="A frame from the film: al-Khwarizmi’s name in Arabic script above the word algorithm."></span>
-        <span class="film-text"><span class="film-title">Algorithm was a man’s name</span><span class="film-desc">Where a word we use every day came from, starting in Baghdad about 1,200 years ago.</span><span class="film-go">Watch the film <span aria-hidden="true">→</span><small>78-second film, with sound</small></span></span>
-      </a>
+      <article class="film">
+        <div class="frames">
+          <span class="still"><img src="/assets/img/film-word-en-1360.webp" srcset="/assets/img/film-word-en-720.webp 720w, /assets/img/film-word-en-1360.webp 1360w" sizes="(max-width:720px) 100vw, 650px" width="1360" height="765" alt="A frame from the film: al-Khwarizmi’s name in Arabic script above the word algorithm."><svg class="play" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27"/><path d="M23 18.5v19l15-9.5z"/></svg></span>
+          <span class="still"><img src="/assets/img/film-route-680.webp" srcset="/assets/img/film-route-360.webp 360w, /assets/img/film-route-680.webp 680w" sizes="(max-width:720px) 50vw, 318px" width="680" height="383" alt="A frame from the film: a dotted route across a line map of the Mediterranean to Baghdad." loading="lazy" decoding="async"></span>
+          <span class="still"><img src="/assets/img/film-sum-680.webp" srcset="/assets/img/film-sum-360.webp 360w, /assets/img/film-sum-680.webp 680w" sizes="(max-width:720px) 50vw, 318px" width="680" height="383" alt="A frame from the film: 478 plus 356 added in Arabic numerals." loading="lazy" decoding="async"></span>
+        </div>
+        <div class="film-text"><h3 class="film-title"><a href="/film/algorithm/" aria-describedby="film-about">Algorithm was a man’s name</a></h3><div id="film-about"><p class="film-desc">Where a word we use every day came from, starting in Baghdad about 1,200 years ago.</p><p class="film-go"><b>Watch the film <span aria-hidden="true">→</span></b> 78-second film, with sound</p></div></div>
+      </article>
     </div>
   </section>
 
   <section id="breath" class="breath">
+    <picture class="scene" aria-hidden="true">
+      <source media="(max-width:720px)" srcset="/assets/img/kiris-tall-430.webp 430w, /assets/img/kiris-tall-860.webp 860w" sizes="100vw" width="860" height="1360">
+      <img src="/assets/img/kiris-wide-1440.webp" srcset="/assets/img/kiris-wide-1440.webp 1440w, /assets/img/kiris-wide-2400.webp 2400w" sizes="100vw" width="2400" height="1050" alt="" loading="lazy" decoding="async">
+    </picture>
     <div class="wrap">
       <div class="breath-text"><h2>Breath</h2><p>A five-minute breathing game. Breathe in as you draw the bow, hold, and let go as you breathe out.</p><a class="btn" href="/kiris/">Play Kiriş <span aria-hidden="true">→</span></a></div>
-      <a class="still" href="/kiris/" tabindex="-1" aria-hidden="true"><img src="/assets/img/kiris.webp" width="1280" height="800" alt="" loading="lazy"></a>
     </div>
   </section>
 

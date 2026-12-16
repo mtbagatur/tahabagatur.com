@@ -87,14 +87,15 @@ for (const [name, system, stored, look] of SCHEMES) {
       const cs = (sel, pseudo) => getComputedStyle(document.querySelector(sel), pseudo || null);
       return {
         zemin: cs('body').backgroundColor, metin: cs('body').color, vurgu: cs('#contact .big em').color,
-        button: [cs('.btn').backgroundColor, cs('.btn').color],
+        night: [cs('#breath .btn').backgroundColor, cs('#breath .btn').color, cs('#breath h2').color],
         mark: document.querySelector('header .brand svg.mark') ? [cs('header .brand svg.mark .m-ust').fill, cs('header .brand svg.mark .m-alt').fill] : null,
         stripe: cs('header', '::after').backgroundImage, stripeHeight: cs('header', '::after').height,
       };
     });
     const c = COLOURS[look];
     expect({ zemin: got.zemin, metin: got.metin, vurgu: got.vurgu }).toEqual({ zemin: c.zemin, metin: c.metin, vurgu: c.vurgu });
-    expect(got.button, 'button: accent ground, its own text colour').toEqual([c.vurgu, c.dugme]);
+    // Breath is a night scene in both themes, so its button and words always wear the night colours.
+    expect(got.night, 'breath: night colours in every theme').toEqual([COLOURS.dark.vurgu, COLOURS.dark.dugme, COLOURS.dark.metin]);
     expect(got.mark, 'mark: upper part, lower part').toEqual([c.ana, c.vurgu]);
     expect(got.stripeHeight).toBe('3px');
     expect(got.stripe).toContain('rgb(172, 67, 8)');
@@ -102,6 +103,9 @@ for (const [name, system, stored, look] of SCHEMES) {
     // On light ground the warm stripe stops at gold; the pale sunrise stop would melt into the ground.
     if (look === 'dark') expect(got.stripe).toContain('rgb(250, 226, 176)');
     else expect(got.stripe).not.toContain('rgb(250, 226, 176)');
+    await page.goto('/work/');
+    const button = await page.evaluate(() => { const b = getComputedStyle(document.querySelector('.btn')); return [b.backgroundColor, b.color]; });
+    expect(button, 'button: accent ground, its own text colour').toEqual([c.vurgu, c.dugme]);
     await context.close();
   });
 }
