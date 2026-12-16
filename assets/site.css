@@ -514,10 +514,9 @@ nav.me .work{color:var(--muted);font-size:12px;margin-left:10px}
 @media (pointer:coarse) and (max-width:640px){
   header .wrap{padding-bottom:0;row-gap:0}
 }
-/* Telefonda gül ortadan kırpılınca ekran dışında kalıyordu: sabit ölçek, gül başlığın sağında */
+/* Telefonda gül ortadan kırpılınca ekran dışında kalıyordu: sabit ölçek, gül başlığın üstünde, sağda */
 @media (max-width:640px){
-  .rhumb{top:-52px;right:auto;bottom:auto;left:calc(100% - 892px);width:1080px;height:480px;overflow:visible}
-  .home-hero:not(:has(.ledger)) .rhumb{top:-134px;left:calc(100% - 880px)}
+  .rhumb{top:-134px;right:auto;bottom:auto;left:calc(100% - 880px);width:1080px;height:480px;overflow:visible}
 }
 pre{font-family:var(--mono);font-size:13.5px;line-height:1.5;background:var(--paper-2);padding:12px 14px;border-radius:3px;overflow-x:auto;margin:14px 0}
 pre code{background:none;padding:0;font-size:inherit}

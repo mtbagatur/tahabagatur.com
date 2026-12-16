@@ -455,11 +455,11 @@ test('the whole film block is one link, named by its title', async ({ page }) =>
 test('on phones the compass rose stays above the headline', async ({ page }) => {
   for (const width of [320, 360, 390, 430]) {
     await page.setViewportSize({ width, height: 844 });
-    for (const p of ['/', '/tr/']) {
+    for (const p of ['/', '/tr/', '/work/', '/tr/work/']) {
       await page.goto(p);
       const gap = await page.evaluate(() => {
         // The ink of the headline's first line against the drawn star (the rose without its thin outer rings).
-        const r = document.createRange(); r.selectNodeContents(document.querySelector('h1 span'));
+        const r = document.createRange(); r.selectNodeContents(document.querySelector('h1'));
         const line = r.getClientRects()[0], star = document.querySelector('.rose .pt').getBoundingClientRect();
         return Math.max(line.top + line.height * .2 - star.bottom, star.left - line.right);
       });
