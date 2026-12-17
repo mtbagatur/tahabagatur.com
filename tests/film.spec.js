@@ -11,7 +11,8 @@ for (const [lang, path, home, locale, start] of [
     const noise = [];
     page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) noise.push(m.text()); });
     page.on('pageerror', (e) => noise.push(e.message));
-    page.on('requestfailed', (r) => noise.push(`failed ${r.url()}`));
+    // Leaving the home page cuts off a picture still on its way; that is the browser tidying up, not a fault.
+    page.on('requestfailed', (r) => { if (r.failure()?.errorText !== 'net::ERR_ABORTED') noise.push(`failed ${r.url()} ${r.failure()?.errorText}`); });
 
     const res = await page.goto(path);
     expect(res.status()).toBe(200);

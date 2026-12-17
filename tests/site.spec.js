@@ -410,6 +410,7 @@ test('the home pages are about the person: no work sections, and the work page i
     await expect(page).toHaveTitle('Taha Bagatur');
     expect(await page.locator('main section').evaluateAll((els) => els.map((e) => e.id))).toEqual(['curiosity', 'breath', 'letter', 'contact']);
     await expect(page.locator('h1')).toHaveText(p === '/' ? 'I’m Taha. An engineer who thinks in stories.' : 'Ben Taha. Hikâyelerle düşünen bir mühendis.');
+    await expect(page.locator('.home-hero .lede')).toHaveText(p === '/' ? 'I look for the math in stories, and the story in math.' : 'Hikâyede matematiği, matematikte hikâyeyi ararım.');
     // The headline says who; below it nothing talks about the job.
     const body = (await page.locator('main').innerText()).replace(await page.locator('h1').innerText(), '');
     expect(body).not.toMatch(/engineer|mühendis|devops|mlops|kubernetes|LLM|\bRAG\b|\bCV\b/i);
