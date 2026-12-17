@@ -311,8 +311,6 @@ nav.me a{color:var(--ink)}
 nav.me .work{color:var(--muted);font-size:12px;margin-left:10px}
 .home-hero:not(:has(.ledger)) h1{font-size:clamp(36px,5.4vw,72px);line-height:1.08;max-width:18.5ch}
 .home .lede{color:var(--ink);font-size:20px}
-/* The promise: one quiet line in the voice of the ruler. No count until one is really kept. */
-.soz{margin:14px 0 0;text-wrap:balance;color:var(--muted);font:400 13.5px/1.6 var(--mono)}
 .home-hero .cta{margin:32px 0 0}
 .home-hero h1 span{display:block}
 /* The chart stays a drawing behind the words: its lines are fainter under the text column. */
@@ -474,7 +472,6 @@ nav.me .work{color:var(--muted);font-size:12px;margin-left:10px}
   .case dd,.sed dd{margin-bottom:10px}
   .social{grid-template-columns:1fr}
   .home-hero .lede{font-size:18px}
-  .soz{font-size:13px}
 }
 @media (max-width:560px){
   .stack-table,.stack-table tbody,.stack-table tr,.stack-table td{display:block}

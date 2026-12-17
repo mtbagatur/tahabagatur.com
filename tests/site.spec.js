@@ -409,7 +409,9 @@ test('the home pages are about the person: no work sections, and the work page i
     await page.goto(p);
     await expect(page).toHaveTitle('Taha Bagatur');
     expect(await page.locator('main section').evaluateAll((els) => els.map((e) => e.id))).toEqual(['curiosity', 'breath', 'letter', 'contact']);
-    const body = await page.locator('main').innerText();
+    await expect(page.locator('h1')).toHaveText(p === '/' ? 'I’m Taha. An engineer who thinks in stories.' : 'Ben Taha. Hikâyelerle düşünen bir mühendis.');
+    // The headline says who; below it nothing talks about the job.
+    const body = (await page.locator('main').innerText()).replace(await page.locator('h1').innerText(), '');
     expect(body).not.toMatch(/engineer|mühendis|devops|mlops|kubernetes|LLM|\bRAG\b|\bCV\b/i);
     await expect(page.locator('main a[href*="/work/"], main a[href*="/notes/"], a[href="/cv.pdf"]')).toHaveCount(0);
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(2); // the letter and the plain address
@@ -561,11 +563,6 @@ test.describe('6b. The letter: an invitation that works without a form or a cook
       await expect(page.locator('form, input')).toHaveCount(0);
       // One column on a phone: the sentence sits below the heading, not beside it.
       expect(await page.evaluate(() => document.querySelector('.letter-text').getBoundingClientRect().top - document.querySelector('.letter-head').getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(0);
-    });
-
-    test(`${p}: the promise line shows no count that nobody keeps`, async ({ page }) => {
-      await page.goto(p);
-      await expect(page.locator('.soz')).not.toHaveText(/\d+\s*\/\s*\d+|Toplam|Total/);
     });
 
     test(`${p}: the time on the ruler stays clear of the button above it`, async ({ page }) => {
