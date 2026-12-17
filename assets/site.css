@@ -309,7 +309,11 @@ code{font-family:var(--mono);font-size:14px;background:var(--paper-2);padding:1p
 /* ---------- Home: the person. Work has its own page (/work/) and only a quiet link in the menu. ---------- */
 nav.me a{color:var(--ink)}
 nav.me .work{color:var(--muted);font-size:12px;margin-left:10px}
-.home-hero:not(:has(.ledger)) h1{font-size:clamp(34px,5vw,60px);line-height:1.1;max-width:21ch}
+.home-hero:not(:has(.ledger)) h1{font-size:clamp(36px,5.4vw,72px);line-height:1.08;max-width:18.5ch}
+.home .lede{color:var(--ink);font-size:20px}
+/* The promise: one quiet line in the voice of the ruler. No count until one is really kept. */
+.soz{margin:14px 0 0;text-wrap:balance;color:var(--muted);font:400 13.5px/1.6 var(--mono)}
+.home-hero .cta{margin:32px 0 0}
 .home-hero h1 span{display:block}
 /* The chart stays a drawing behind the words: its lines are fainter under the text column. */
 .rhumb>g:first-child{-webkit-mask-image:linear-gradient(to right,rgb(0 0 0/.35) 35%,#000 70%);mask-image:linear-gradient(to right,rgb(0 0 0/.35) 35%,#000 70%)}
@@ -354,6 +358,22 @@ nav.me .work{color:var(--muted);font-size:12px;margin-left:10px}
   /* The picture starts below the sentence, so the bright star never lands on a word. */
   .home .breath{min-height:calc(158vw + 170px)}
   .scene{top:auto;height:158vw;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+}
+/* Travel with me: two roads meet and go on as one, drawn with the chart's own lines. */
+.letter .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px 48px}
+.letter h2{font-size:clamp(36px,4.8vw,56px);line-height:1.04;letter-spacing:-.02em;margin:0;font-variation-settings:"opsz" 60}
+.meet{display:block;width:min(100%,380px);height:auto;margin-top:36px;fill:none;stroke:var(--zer);stroke-width:1.4}
+.meet .road{stroke-dasharray:3 6}
+.meet .one{stroke:var(--lal);stroke-width:2}
+.meet circle{fill:var(--bg)}
+.meet .port{fill:var(--lal);stroke:none}
+.letter-text p{margin:0;max-width:50ch;color:var(--muted);font-size:18px}
+.letter-text .want{font:400 clamp(22px,2.3vw,28px)/1.3 var(--serif);color:var(--ink);letter-spacing:-.01em;margin-bottom:18px;max-width:26ch;text-wrap:balance}
+.letter-text .btn{margin-top:28px}
+.letter-text .fine{margin-top:16px;font-size:14px}
+@media (max-width:720px){
+  .letter .wrap{grid-template-columns:minmax(0,1fr)}
+  .meet{width:min(72%,260px);margin-top:24px}
 }
 /* Work page: heading left, one line right, the list below at full width. Same grid as the home page. */
 .sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 48px;align-items:baseline;margin-bottom:clamp(24px,3vw,36px)}
@@ -453,7 +473,8 @@ nav.me .work{color:var(--muted);font-size:12px;margin-left:10px}
   .case dl,.sed{grid-template-columns:1fr;gap:2px}
   .case dd,.sed dd{margin-bottom:10px}
   .social{grid-template-columns:1fr}
-  .home-hero .lede{font-size:17px}
+  .home-hero .lede{font-size:18px}
+  .soz{font-size:13px}
 }
 @media (max-width:560px){
   .stack-table,.stack-table tbody,.stack-table tr,.stack-table td{display:block}

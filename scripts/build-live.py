@@ -80,7 +80,7 @@ def build(tr=False):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=20261217a">
+<link rel="stylesheet" href="/assets/site.css?v=20261217b">
 <script src="/assets/tema.js"></script>
 <script type="application/ld+json">{structured}</script>
 <meta property="og:type" content="website">
@@ -116,7 +116,7 @@ def build(tr=False):
 <main id="main">
   <div class="wrap article">
     <p class="crumbs">{crumb}</p>
-    <h1>{escape(title)}</h1>
+    <h1>{escape(title).replace(" · ", "&nbsp;· ")}</h1>
     <p class="lead">{escape(intro)}</p>
     {sample_badge}
     <p class="meta">{escape(source)}<br>{('Son üretim zamanı' if tr else 'Last generated')}: <time>{escape(str(generated))}</time></p>

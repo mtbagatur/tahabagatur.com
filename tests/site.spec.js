@@ -408,11 +408,11 @@ test('the home pages are about the person: no work sections, and the work page i
   for (const p of ['/', '/tr/']) {
     await page.goto(p);
     await expect(page).toHaveTitle('Taha Bagatur');
-    expect(await page.locator('main section').evaluateAll((els) => els.map((e) => e.id))).toEqual(['curiosity', 'breath', 'contact']);
+    expect(await page.locator('main section').evaluateAll((els) => els.map((e) => e.id))).toEqual(['curiosity', 'breath', 'letter', 'contact']);
     const body = await page.locator('main').innerText();
     expect(body).not.toMatch(/engineer|mühendis|devops|mlops|kubernetes|LLM|\bRAG\b|\bCV\b/i);
     await expect(page.locator('main a[href*="/work/"], main a[href*="/notes/"], a[href="/cv.pdf"]')).toHaveCount(0);
-    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(1);
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(2); // the letter and the plain address
     await expect(page.locator(`header nav a.work[href="${p}work/"]`)).toHaveCount(1);
     // Search keeps a thread to the work while the page itself stays personal.
     expect(await page.locator('meta[name="description"]').getAttribute('content')).toMatch(p === '/' ? /engineer.*tahabagatur\.com\/work\// : /mühendis.*tahabagatur\.com\/tr\/work\//);
@@ -514,24 +514,71 @@ test.describe('6. Bottom-of-page account links open in a new tab', () => {
         }
       }
       if (p === '/' || p === '/tr/') {
-        const external = links.filter(l => /^https?:\/\//.test(l.href)).map(l => l.href);
-        expect(external).toEqual(['https://github.com/mtbagatur', 'https://www.linkedin.com/in/mtbagatur', 'https://x.com/mtbagatur', 'https://medium.com/@mtbagatur', 'https://huggingface.co/mtbagatur', 'https://www.kaggle.com/mtbagatur']);
-        await expect(page.locator('#newtab-hint')).toHaveText(p === '/' ? '(opens in a new tab)' : '(yeni sekmede açılır)');
+        expect(links.filter(l => /^https?:\/\//.test(l.href)), 'the work accounts live on /work/, not on the home page').toEqual([]);
       }
     });
   }
 
-  test('clicking an account link opens a new tab and keeps the home page', async ({ page, context }) => {
+  for (const [p, label, hint] of [['/work/', 'Work accounts', '(opens in a new tab)'], ['/tr/work/', 'İş hesapları', '(yeni sekmede açılır)']]) {
+    test(`the six work accounts are listed once on ${p} and open in a new tab`, async ({ page }) => {
+      await page.goto(p);
+      const links = page.getByRole('list', { name: label }).getByRole('link');
+      expect(await links.evaluateAll(els => els.map(a => a.getAttribute('href')))).toEqual(['https://github.com/mtbagatur', 'https://www.linkedin.com/in/mtbagatur', 'https://x.com/mtbagatur', 'https://medium.com/@mtbagatur', 'https://huggingface.co/mtbagatur', 'https://www.kaggle.com/mtbagatur']);
+      for (const a of await links.all()) {
+        await expect(a).toHaveAttribute('target', '_blank');
+        await expect(a).toHaveAttribute('rel', 'noopener noreferrer me');
+        await expect(a).toHaveAccessibleDescription(hint);
+      }
+    });
+  }
+
+  test('clicking an account link opens a new tab and keeps the work page', async ({ page, context }) => {
     await context.route(/^https:\/\/github\.com\//, route => route.fulfill({ status: 200, contentType: 'text/html', body: '<title>stub</title>' }));
-    await page.goto('/');
+    await page.goto('/work/');
     const [popup] = await Promise.all([
       context.waitForEvent('page'),
-      page.locator('#contact .social a[href="https://github.com/mtbagatur"]').click(),
+      page.locator('.social a[href="https://github.com/mtbagatur"]').click(),
     ]);
     await popup.waitForLoadState();
     expect(popup.url()).toBe('https://github.com/mtbagatur');
-    expect(new URL(page.url()).pathname).toBe('/');
+    expect(new URL(page.url()).pathname).toBe('/work/');
   });
+});
+
+test.describe('6b. The letter: an invitation that works without a form or a cookie', () => {
+  for (const [p, name, subject] of [['/', 'Travel with me', 'Travel with me'], ['/tr/', 'Yol arkadaşım ol', 'Yol arkadaşım ol']]) {
+    test(`${p}: the first button leads to the letter, and the letter opens a ready e-mail`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(p);
+      const first = page.locator('.home-hero .btn');
+      await expect(first).toBeInViewport({ ratio: 1 });
+      await first.click();
+      await expect(page.getByRole('heading', { name, level: 2 })).toBeInViewport();
+      const mail = new URL(await page.locator('#letter .btn').getAttribute('href') || '');
+      expect(mail.protocol + mail.pathname).toBe('mailto:taha@tahabagatur.com');
+      expect(mail.searchParams.get('subject')).toBe(subject);
+      expect((mail.searchParams.get('body') || '').length).toBeGreaterThan(20);
+      await expect(page.locator('form, input')).toHaveCount(0);
+      // One column on a phone: the sentence sits below the heading, not beside it.
+      expect(await page.evaluate(() => document.querySelector('.letter-text').getBoundingClientRect().top - document.querySelector('.letter-head').getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(0);
+    });
+
+    test(`${p}: the promise line shows no count that nobody keeps`, async ({ page }) => {
+      await page.goto(p);
+      await expect(page.locator('.soz')).not.toHaveText(/\d+\s*\/\s*\d+|Toplam|Total/);
+    });
+
+    test(`${p}: the time on the ruler stays clear of the button above it`, async ({ page }) => {
+      await page.clock.install({ time: new Date('2026-12-17T02:00:00+03:00') });
+      for (const width of [320, 375, 768, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(p);
+        await page.evaluate(() => document.fonts.ready);
+        const b = await page.locator('.home-hero .btn').boundingBox(); const t = await page.locator('.gun-mark.now i').boundingBox();
+        expect(t.y - (b.y + b.height), `at ${width}px`).toBeGreaterThanOrEqual(12);
+      }
+    });
+  }
 });
 
 test.describe('7. Touch feedback and wide tables', () => {
