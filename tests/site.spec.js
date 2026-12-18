@@ -432,7 +432,7 @@ test('the film and the game are shown on the home pages, not tucked into the foo
     await page.goto(p);
     await expect(page.locator(`#curiosity a[href="${p}film/algorithm/"]`)).toHaveCount(1);
     await expect(page.locator(`#breath a.btn[href="https://kiris.tahabagatur.com/${p === '/' ? 'en/' : ''}"]`)).toHaveCount(1);
-    await expect(page.locator('#agents h2 .gloss')).toHaveText(p === '/' ? 'my AI agents' : 'yapay zekâ ajanlarım');
+    await expect(page.locator('#agents h2 .gloss')).toHaveText('Divan');
     await expect(page.locator('footer a')).toHaveCount(0);
     for (const img of await page.locator('main .still img').all()) {
       await img.scrollIntoViewIfNeeded();
@@ -621,13 +621,14 @@ test.describe('7. Touch feedback and wide tables', () => {
     }
   });
 
-  test('an old /work/#agents bookmark lands on the link to the Divan', async ({ page }) => {
+  test('the work page no longer points at the Divan: no menu item, no element with that id', async ({ page }) => {
     for (const p of ['/', '/tr/']) {
-      await page.goto(`${p}work/#agents`);
-      await expect(page.locator('#agents')).toHaveAttribute('href', `${p}#agents`);
-      await expect(page.locator('#agents')).toBeInViewport();
-      await page.locator('#agents').click();
-      await expect(page.getByRole('heading', { name: 'Divan', level: 2 })).toBeInViewport();
+      // An old /work/#agents bookmark still opens the work page, at its top.
+      const res = await page.goto(`${p}work/#agents`);
+      expect(res.status()).toBe(200);
+      await expect(page.locator('#agents')).toHaveCount(0);
+      await expect(page.locator('header nav a[href$="#agents"]')).toHaveCount(0);
+      await expect(page.locator('h1')).toBeInViewport();
     }
   });
 
@@ -755,13 +756,13 @@ test.describe('10. Inline code keeps short commands whole', () => {
 test.describe('11. Top bar is the same on every page', () => {
   // The audit-01 pages once kept an older menu (Code, Talks, Contact) and a text-only brand.
   const MENU = {
-    en: ['Cases→/work/#cases', 'Notes→/notes/', 'Agents→/#agents', 'Ask me→/work/#ask'],
-    tr: ['Vakalar→/tr/work/#cases', 'Notlar→/tr/notes/', 'Ajanlar→/tr/#agents', 'Danış bana→/tr/work/#ask'],
+    en: ['Cases→/work/#cases', 'Notes→/notes/', 'Ask me→/work/#ask'],
+    tr: ['Vakalar→/tr/work/#cases', 'Notlar→/tr/notes/', 'Danış bana→/tr/work/#ask'],
   };
   const WORK_EXTRA = { en: 'Talks→/work/#speaking', tr: 'Konuşmalar→/tr/work/#speaking' };
   const HOME_MENU = {
-    en: ['Curiosity→/#curiosity', 'Divan→/#agents', 'Breath→/#breath', 'Hello→/#contact', 'Work→/work/'],
-    tr: ['Merak→/tr/#curiosity', 'Divan→/tr/#agents', 'Nefes→/tr/#breath', 'Selam→/tr/#contact', 'İş→/tr/work/'],
+    en: ['Curiosity→/#curiosity', 'Agents→/#agents', 'Breath→/#breath', 'Hello→/#contact', 'Work→/work/'],
+    tr: ['Merak→/tr/#curiosity', 'Ajanlar→/tr/#agents', 'Nefes→/tr/#breath', 'Selam→/tr/#contact', 'İş→/tr/work/'],
   };
 
   test('every page carries the M mark and the shared section menu', async ({ page }) => {
@@ -777,7 +778,7 @@ test.describe('11. Top bar is the same on every page', () => {
       const lang = p.startsWith('/tr/') ? 'tr' : 'en';
       const isHome = p === '/' || p === '/tr/';
       const isWork = p === '/work/' || p === '/tr/work/';
-      const want = isHome ? HOME_MENU[lang] : isWork ? [...MENU[lang].slice(0, 3), WORK_EXTRA[lang], MENU[lang][3]] : MENU[lang];
+      const want = isHome ? HOME_MENU[lang] : isWork ? [...MENU[lang].slice(0, 2), WORK_EXTRA[lang], MENU[lang][2]] : MENU[lang];
       if (bar.brand !== 'Taha Bagatur' || !bar.mark || JSON.stringify(bar.menu) !== JSON.stringify(want)) {
         odd.push(`${p}: ${bar.brand} | ${bar.menu.join(', ')}`);
       }
