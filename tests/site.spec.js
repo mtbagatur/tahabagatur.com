@@ -404,7 +404,7 @@ test('Retired service URLs redirect away and the work pages avoid employment-see
   }
 });
 
-test('the home pages are about the person: no work sections, and the work page is one quiet link away', async ({ page }) => {
+test('the home pages are about the person: no work sections, and the work page is easy to find: in the menu and beside the main button', async ({ page }) => {
   for (const p of ['/', '/tr/']) {
     await page.goto(p);
     await expect(page).toHaveTitle('Taha Bagatur');
@@ -414,7 +414,13 @@ test('the home pages are about the person: no work sections, and the work page i
     // The headline says who; below it nothing talks about the job.
     const body = (await page.locator('main').innerText()).replace(await page.locator('h1').innerText(), '');
     expect(body).not.toMatch(/engineer|mühendis|devops|mlops|kubernetes|LLM|\bRAG\b|\bCV\b/i);
-    await expect(page.locator('main a[href*="/work/"], a[href="/cv.pdf"]')).toHaveCount(0);
+    await expect(page.locator('a[href="/cv.pdf"]')).toHaveCount(0);
+    // The only way to the work page from the body sits beside the main button.
+    await expect(page.locator('main a[href*="/work/"]')).toHaveCount(1);
+    await expect(page.locator(`.home-hero .cta a.btn + a.cta-alt[href="${p}work/"]`)).toHaveText(p === '/' ? 'or see my work →' : 'ya da işlerime bak →');
+    // In the menu it reads like the other items: same size, same colour.
+    const menu = await page.locator('header nav a').evaluateAll((els) => els.map((a) => { const c = getComputedStyle(a); return c.fontSize + ' ' + c.color; }));
+    expect(new Set(menu).size).toBe(1);
     // One note is linked: how the agents stay safe, from the Divan.
     expect(await page.locator('main a[href*="/notes/"]').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual([`${p}notes/bekci-agent-security`]);
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(2); // the letter and the plain address
@@ -819,6 +825,31 @@ test.describe('13. Touch targets', () => {
     expect(await page.evaluate(() => matchMedia('(pointer:coarse)').matches), 'the test browser reports a touch pointer').toBe(true);
     return page;
   };
+
+  test('the way to the work page beside the main button is finger-sized and fits a 320px screen', async ({ browser, baseURL }) => {
+    for (const width of [320, 375]) {
+      const page = await touchPage(browser, baseURL, width);
+      for (const p of ['/', '/tr/']) {
+        await page.goto(p);
+        await page.evaluate(() => document.fonts.ready);
+        const m = await page.evaluate(() => {
+          const box = (q) => document.querySelector(q).getBoundingClientRect();
+          const alt = box('.home-hero .cta .cta-alt');
+          const btn = box('.home-hero .cta .btn');
+          const apart = alt.left >= btn.right || alt.top >= btn.bottom;
+          return { h: alt.height, right: alt.right, apart, toRuler: box('.home-hero .gun').top - alt.bottom, wide: document.documentElement.scrollWidth, vw: innerWidth };
+        });
+        expect(m.h, `${p} at ${width}px: height`).toBeGreaterThanOrEqual(44);
+        expect(m.right, `${p} at ${width}px: inside the screen`).toBeLessThanOrEqual(width);
+        expect(m.apart, `${p} at ${width}px: clear of the main button`).toBe(true);
+        expect(m.toRuler, `${p} at ${width}px: clear of the day ruler`).toBeGreaterThanOrEqual(0);
+        expect(m.wide, `${p} at ${width}px: no sideways scroll`).toBeLessThanOrEqual(m.vw);
+        await page.locator('.home-hero .cta .cta-alt').tap();
+        await expect(page).toHaveURL(new RegExp(`${p}work/$`));
+      }
+      await page.context().close();
+    }
+  });
 
   for (const width of [320, 375]) {
     test(`top bar controls are finger-sized on a touch screen at ${width}px`, async ({ browser, baseURL }) => {

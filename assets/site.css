@@ -306,9 +306,9 @@ code{font-family:var(--mono);font-size:14px;background:var(--paper-2);padding:1p
   @keyframes gun-in{from{opacity:0;transform:translateY(-6px)}}
 }
 @media print{.gun{display:none}}
-/* ---------- Home: the person. Work has its own page (/work/) and only a quiet link in the menu. ---------- */
+/* ---------- Home: the person. Work has its own page (/work/): one menu item like the rest, and a second way beside the main button. ---------- */
 nav.me a{color:var(--ink)}
-nav.me .work{color:var(--muted);font-size:12px;margin-left:10px}
+.home-hero .cta .cta-alt{color:var(--ink);text-decoration:underline;text-decoration-color:var(--lal);text-underline-offset:4px}
 .home-hero:not(:has(.ledger)) h1{font-size:clamp(36px,5.4vw,72px);line-height:1.08;max-width:18.5ch}
 .home .lede{color:var(--ink);font-size:20px}
 .home-hero .cta{margin:32px 0 0}
@@ -535,7 +535,8 @@ nav.me .work{color:var(--muted);font-size:12px;margin-left:10px}
 @media (pointer:coarse){
   header .brand{min-height:44px}
   nav a{padding-top:14px;padding-bottom:14px}
-  nav.me .work{min-width:44px;margin-left:0;text-align:center}
+  nav.me .work{min-width:44px;text-align:center}
+  .home-hero .cta .cta-alt{padding-top:14px;padding-bottom:14px}
   .lang{position:relative}
   .lang::after,.tema::after{content:"";position:absolute}
   .lang::after{left:-1px;right:-1px;top:-7.6px;bottom:-7.6px}
