@@ -386,7 +386,19 @@ nav.me .work{color:var(--muted);font-size:12px;margin-left:10px}
 .case-card .go{display:inline-block;margin-top:12px;color:var(--lal);font:400 13px var(--mono)}
 .agents{background:var(--paper-2)}
 .agent-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px}
-.agent-list li{border-top:1px solid var(--zer);padding:16px 0 20px}
+.agent-list li{position:relative;border-top:1px solid var(--zer);padding:18px 0 20px}
+/* Each seat is a point on the same drawn line as the chart's ports; the first one routes the rest. */
+.agent-list li::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--zer)}
+.agent-list li:first-child::before{background:var(--lal);border-color:var(--lal)}
+.priv{margin-top:14px;font-size:14px;color:var(--muted);max-width:50ch}
+.priv summary{display:inline-block;cursor:pointer;padding:5px 0;text-decoration:underline;text-decoration-color:var(--zer);text-decoration-thickness:1px;text-underline-offset:3px;list-style:none}
+.priv summary::-webkit-details-marker{display:none}
+.priv summary::after{content:"+";display:inline-block;margin-left:8px;color:var(--lal)}
+.priv[open] summary::after{content:"−"}
+.priv summary:focus-visible{outline:2px solid var(--lal);outline-offset:3px;border-radius:3px}
+.priv ul{list-style:none;margin:8px 0 0;padding:0}
+.priv li{padding:6px 0;border-top:1px solid var(--line)}
+.priv b{font-weight:500;color:var(--ink)}
 .agent-list .name{display:block;font:400 26px/1 var(--serif);letter-spacing:-.01em}
 .agent-list .gloss{display:block;color:var(--faint);margin-top:8px}
 .agent-list p{margin:10px 0 0;font-size:15px;color:var(--muted)}

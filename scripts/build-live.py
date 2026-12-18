@@ -51,13 +51,13 @@ def build(tr=False):
     structured = json.dumps({"@context":"https://schema.org","@type":"WebPage","name":title,"description":intro,"inLanguage":lang,"url":"https://tahabagatur.com"+path}, ensure_ascii=False, separators=(",", ":"))
     marker = '<!-- Cloudflare Web Analytics insertion point: token supplied by Taha. -->\n<!-- <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;TOKEN_FROM_TAHA&quot;}"></script> -->'
     if tr:
-        nav = '<nav aria-label="Bölümler"><a href="/tr/work/#cases">Vakalar</a><a href="/tr/notes/">Notlar</a><a href="/tr/work/#agents">Ajanlar</a><a href="/tr/work/#ask">Danış bana</a></nav>'
+        nav = '<nav aria-label="Bölümler"><a href="/tr/work/#cases">Vakalar</a><a href="/tr/notes/">Notlar</a><a href="/tr/#agents">Ajanlar</a><a href="/tr/work/#ask">Danış bana</a></nav>'
         crumb = '<a href="/tr/">Ana sayfa</a> › Canlı durum'
         tema = '<button class="tema" type="button" aria-label="Gece teması" aria-pressed="false" title="Gündüz / gece"><svg class="semse" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></g><circle class="ic" cx="12" cy="12" r="3.2"/></svg><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path class="y" d="M15.5 3.2A9 9 0 1 0 20.8 16 7.2 7.2 0 0 1 15.5 3.2Z"/></svg></button>'
         feed_link = '<a href="/tr/feed.xml">Atom akışı</a>'
         footer_text = f'© 2026 Taha Bagatur · Çerez yok. · {feed_link}'
     else:
-        nav = '<nav aria-label="Sections"><a href="/work/#cases">Cases</a><a href="/notes/">Notes</a><a href="/work/#agents">Agents</a><a href="/work/#ask">Ask me</a></nav>'
+        nav = '<nav aria-label="Sections"><a href="/work/#cases">Cases</a><a href="/notes/">Notes</a><a href="/#agents">Agents</a><a href="/work/#ask">Ask me</a></nav>'
         crumb = '<a href="/">Home</a> › Live'
         tema = '<button class="tema" type="button" aria-label="Night theme" aria-pressed="false" title="Day / night"><svg class="semse" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></g><circle class="ic" cx="12" cy="12" r="3.2"/></svg><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path class="y" d="M15.5 3.2A9 9 0 1 0 20.8 16 7.2 7.2 0 0 1 15.5 3.2Z"/></svg></button>'
         feed_link = '<a href="/feed.xml">Atom feed</a>'
@@ -80,7 +80,7 @@ def build(tr=False):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=20261217b">
+<link rel="stylesheet" href="/assets/site.css?v=20261218a">
 <script src="/assets/tema.js"></script>
 <script type="application/ld+json">{structured}</script>
 <meta property="og:type" content="website">

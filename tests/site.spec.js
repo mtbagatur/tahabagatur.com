@@ -408,13 +408,15 @@ test('the home pages are about the person: no work sections, and the work page i
   for (const p of ['/', '/tr/']) {
     await page.goto(p);
     await expect(page).toHaveTitle('Taha Bagatur');
-    expect(await page.locator('main section').evaluateAll((els) => els.map((e) => e.id))).toEqual(['curiosity', 'breath', 'letter', 'contact']);
+    expect(await page.locator('main section').evaluateAll((els) => els.map((e) => e.id))).toEqual(['curiosity', 'agents', 'breath', 'letter', 'contact']);
     await expect(page.locator('h1')).toHaveText(p === '/' ? 'I’m Taha. An engineer who thinks in stories.' : 'Ben Taha. Hikâyelerle düşünen bir mühendis.');
     await expect(page.locator('.home-hero .lede')).toHaveText(p === '/' ? 'I look for the math in stories, and the story in math.' : 'Hikâyede matematiği, matematikte hikâyeyi ararım.');
     // The headline says who; below it nothing talks about the job.
     const body = (await page.locator('main').innerText()).replace(await page.locator('h1').innerText(), '');
     expect(body).not.toMatch(/engineer|mühendis|devops|mlops|kubernetes|LLM|\bRAG\b|\bCV\b/i);
-    await expect(page.locator('main a[href*="/work/"], main a[href*="/notes/"], a[href="/cv.pdf"]')).toHaveCount(0);
+    await expect(page.locator('main a[href*="/work/"], a[href="/cv.pdf"]')).toHaveCount(0);
+    // One note is linked: how the agents stay safe, from the Divan.
+    expect(await page.locator('main a[href*="/notes/"]').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual([`${p}notes/bekci-agent-security`]);
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(2); // the letter and the plain address
     await expect(page.locator(`header nav a.work[href="${p}work/"]`)).toHaveCount(1);
     // Search keeps a thread to the work while the page itself stays personal.
@@ -598,10 +600,46 @@ test.describe('7. Touch feedback and wide tables', () => {
     expect(css).toMatch(/\.case-card:active[^{]*\{opacity:\.7\}/);
   });
 
-  test('work page links the Ulak product page in both languages', async ({ page }) => {
+  test('the Divan lives on the home pages: five public seats, no private ones, and its links say they leave the site', async ({ page }) => {
+    for (const p of ['/', '/tr/']) {
+      await page.goto(p);
+      await expect(page.locator('#agents .agent-list .name')).toHaveText(['Lala', 'Kurmay', 'Bekçi', 'Ulak', 'Tuğra']);
+      for (const href of ['https://ulak.tahabagatur.com/', 'https://github.com/mtbagatur/bekci']) {
+        const a = page.locator(`#agents a[href="${href}"]`);
+        await expect(a).toHaveAttribute('target', '_blank');
+        await expect(a).toHaveAttribute('rel', 'noopener noreferrer');
+        await expect(a).toHaveAccessibleDescription(p === '/' ? '(opens in a new tab)' : '(yeni sekmede açılır)');
+      }
+      // Agents that handle private matters are never named, anywhere on the page or in its source.
+      expect(await page.content()).not.toMatch(/Gönül|Gonul|Hekim|Ocak|Defterdar|Rütbe|Rutbe|Akıncı|Akinci|Kalyon/i);
+    }
     for (const p of ['/work/', '/tr/work/']) {
       await page.goto(p);
-      await expect(page.locator('#agents a[href="https://ulak.tahabagatur.com/"]')).toHaveCount(1);
+      await expect(page.locator('main .agent-list')).toHaveCount(0);
+      expect(await page.content()).not.toMatch(/Gönül|Gonul|Hekim|Defterdar|Rütbe|Rutbe|Akıncı|Akinci|Kalyon/i);
+    }
+  });
+
+  test('an old /work/#agents bookmark lands on the link to the Divan', async ({ page }) => {
+    for (const p of ['/', '/tr/']) {
+      await page.goto(`${p}work/#agents`);
+      await expect(page.locator('#agents')).toHaveAttribute('href', `${p}#agents`);
+      await expect(page.locator('#agents')).toBeInViewport();
+      await page.locator('#agents').click();
+      await expect(page.getByRole('heading', { name: 'Divan', level: 2 })).toBeInViewport();
+    }
+  });
+
+  test('the privacy note opens in place and names where the address is kept', async ({ page }) => {
+    for (const [p, name] of [['/', 'Privacy note'], ['/tr/', 'Kişisel veri notu']]) {
+      await page.goto(p);
+      const note = page.locator('#letter details');
+      await expect(note.locator('li').first()).toBeHidden();
+      await page.getByText(name, { exact: true }).focus();
+      await page.keyboard.press('Enter');
+      await expect(note.locator('li')).toHaveCount(7);
+      await expect(note).toContainText('Zoho');
+      await expect(note).toContainText('taha@tahabagatur.com');
     }
   });
 });
@@ -716,13 +754,13 @@ test.describe('10. Inline code keeps short commands whole', () => {
 test.describe('11. Top bar is the same on every page', () => {
   // The audit-01 pages once kept an older menu (Code, Talks, Contact) and a text-only brand.
   const MENU = {
-    en: ['Cases→/work/#cases', 'Notes→/notes/', 'Agents→/work/#agents', 'Ask me→/work/#ask'],
-    tr: ['Vakalar→/tr/work/#cases', 'Notlar→/tr/notes/', 'Ajanlar→/tr/work/#agents', 'Danış bana→/tr/work/#ask'],
+    en: ['Cases→/work/#cases', 'Notes→/notes/', 'Agents→/#agents', 'Ask me→/work/#ask'],
+    tr: ['Vakalar→/tr/work/#cases', 'Notlar→/tr/notes/', 'Ajanlar→/tr/#agents', 'Danış bana→/tr/work/#ask'],
   };
   const WORK_EXTRA = { en: 'Talks→/work/#speaking', tr: 'Konuşmalar→/tr/work/#speaking' };
   const HOME_MENU = {
-    en: ['Curiosity→/#curiosity', 'Breath→/#breath', 'Hello→/#contact', 'Work→/work/'],
-    tr: ['Merak→/tr/#curiosity', 'Nefes→/tr/#breath', 'Selam→/tr/#contact', 'İş→/tr/work/'],
+    en: ['Curiosity→/#curiosity', 'Divan→/#agents', 'Breath→/#breath', 'Hello→/#contact', 'Work→/work/'],
+    tr: ['Merak→/tr/#curiosity', 'Divan→/tr/#agents', 'Nefes→/tr/#breath', 'Selam→/tr/#contact', 'İş→/tr/work/'],
   };
 
   test('every page carries the M mark and the shared section menu', async ({ page }) => {
