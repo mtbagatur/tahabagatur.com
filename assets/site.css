@@ -318,6 +318,7 @@ nav.me .work{color:var(--muted);font-size:12px;margin-left:10px}
 .part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px 48px;align-items:end;margin-bottom:clamp(28px,4vw,44px)}
 :is(.part,.breath-text) h2{font-size:clamp(36px,4.8vw,56px);line-height:1.04;letter-spacing:-.02em;margin:0;font-variation-settings:"opsz" 60}
 .part .lead{margin:0;font-size:18px;max-width:44ch}
+.part h2 .gloss{display:block;margin-top:12px;font-weight:400;line-height:1.4;color:var(--faint);font-variation-settings:normal}
 .still{display:block;position:relative;overflow:hidden;border-radius:4px;background:#040e2a}
 .still::after{content:"";position:absolute;inset:0;border:1px solid rgb(115 169 225/.2);border-radius:inherit;pointer-events:none}
 .still img{display:block;width:100%;height:auto;transition:transform 420ms var(--ease-out)}

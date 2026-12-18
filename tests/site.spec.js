@@ -431,7 +431,8 @@ test('the film and the game are shown on the home pages, not tucked into the foo
   for (const p of ['/', '/tr/']) {
     await page.goto(p);
     await expect(page.locator(`#curiosity a[href="${p}film/algorithm/"]`)).toHaveCount(1);
-    await expect(page.locator('#breath a.btn[href="/kiris/"]')).toHaveCount(1);
+    await expect(page.locator(`#breath a.btn[href="https://kiris.tahabagatur.com/${p === '/' ? 'en/' : ''}"]`)).toHaveCount(1);
+    await expect(page.locator('#agents h2 .gloss')).toHaveText(p === '/' ? 'my AI agents' : 'yapay zekâ ajanlarım');
     await expect(page.locator('footer a')).toHaveCount(0);
     for (const img of await page.locator('main .still img').all()) {
       await img.scrollIntoViewIfNeeded();
@@ -1046,12 +1047,10 @@ test.describe("15. A visitor's path through the site", () => {
         await press(page.locator('header button.tema'));
         expect(await paper()).toBe(day);
 
-        // The game opens from the home page and the back button returns to it.
+        // The game opens and the back button returns to the home page.
         await press(page.locator('header a.brand'));
         await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
-        const game = page.locator('a[href="/kiris/"]').first();
-        await game.scrollIntoViewIfNeeded();
-        await press(game);
+        await page.goto('/kiris/');
         await expect(page).toHaveURL(/\/kiris\/$/);
         await expect(page.locator('#gameCanvas')).toBeVisible();
         await expect(page.locator('#arrowCountText')).toHaveText('1 / 10');
