@@ -63,8 +63,8 @@ test.describe('1. Sitemap, robots.txt & Atom feeds', () => {
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
 
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-    expect(locs.length).toBe(SITEMAP_PAGES.length + 1 + FILM_PAIR.length); // + the game, + the film
-    expect(locs).toContain(BASE_ORIGIN + '/kiris/');
+    expect(locs.length).toBe(SITEMAP_PAGES.length + FILM_PAIR.length); // + the film
+    expect(locs.some(l => l.includes('/kiris'))).toBe(false);
     expect(new Set(locs).size).toBe(locs.length);
     for (const p of SITEMAP_PAGES) {
       expect(locs).toContain(BASE_ORIGIN + p);
@@ -73,7 +73,7 @@ test.describe('1. Sitemap, robots.txt & Atom feeds', () => {
     }
 
     const lastmods = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
-    expect(lastmods.length).toBe(SITEMAP_PAGES.length + 1 + FILM_PAIR.length); // + the game, + the film
+    expect(lastmods.length).toBe(SITEMAP_PAGES.length + FILM_PAIR.length); // + the film
     for (const lm of lastmods) {
       expect(lm).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
@@ -246,41 +246,12 @@ test.describe('3. SEO, JSON-LD, OpenGraph & email_off across all pages', () => {
   }
 });
 
-// The bilingual game has its own markup outside /tr/, so it is not in ALL_PAGES.
-test('Game page /kiris/ has the same sharing metadata as the other pages', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('kiris_dil_v1', 'tr'));
-  const res = await page.goto('/kiris/');
-  expect(res && res.status()).toBe(200);
-  await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
-  const content = sel => page.locator(sel).getAttribute('content');
-
-  const title = await page.title();
-  expect(title.length).toBeGreaterThanOrEqual(10);
-  const desc = await content('meta[name="description"]');
-  expect(desc && desc.length).toBeGreaterThan(30);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', BASE_ORIGIN + '/kiris/');
-
-  expect(await content('meta[property="og:title"]')).toBe(title);
-  expect(await content('meta[property="og:description"]')).toBe(desc);
-  expect(await content('meta[property="og:url"]')).toBe(BASE_ORIGIN + '/kiris/');
-  expect(await content('meta[property="og:type"]')).toBe('website');
-  expect(await content('meta[property="og:site_name"]')).toBe('Taha Bagatur');
-  expect(await content('meta[property="og:locale"]')).toBe('tr_TR');
-  expect(await content('meta[name="twitter:card"]')).toBe('summary_large_image');
-
-  const ogImg = await content('meta[property="og:image"]');
-  expect(ogImg).toMatch(/^https:\/\/tahabagatur\.com\/og\/kiris\.png\?v=\d+$/);
-  expect(await content('meta[name="twitter:image"]')).toBe(ogImg);
-  const imgRes = await page.request.get(ogImg.replace(BASE_ORIGIN, ''));
-  expect(imgRes.status()).toBe(200);
-  expect(imgRes.headers()['content-type']).toContain('image/png');
-
-  // Same tab and home-screen icons as the rest of the site.
-  const icons = () => page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll((ls) => ls.map((l) => `${l.getAttribute('rel')} ${l.getAttribute('href')}`));
-  const gameIcons = await icons();
-  expect(gameIcons.length).toBeGreaterThan(0);
-  await page.goto('/');
-  expect(gameIcons).toEqual(await icons());
+test('The Kiriş game source is not in this repo', async () => {
+  const fs = require('fs');
+  const path = require('path');
+  const root = path.join(__dirname, '..');
+  expect(fs.existsSync(path.join(root, 'kiris', 'kiris.js'))).toBe(false);
+  expect(fs.existsSync(path.join(root, 'kiris', 'index.html'))).toBe(false);
 });
 
 test.describe('4. Bilingual EN <-> TR navigation and hreflang symmetry', () => {
@@ -365,7 +336,7 @@ test.describe('5. Accessibility (axe-core WCAG AA) & responsive layout', () => {
       test.setTimeout(45000);
       await page.setViewportSize({ width: vp.width, height: vp.height });
       const wide = [];
-      for (const p of [...ALL_PAGES, '/notes/audit-01-claude-code-vs-hermes/', '/kiris/', ...FILM_PAIR, '/404']) {
+      for (const p of [...ALL_PAGES, '/notes/audit-01-claude-code-vs-hermes/', ...FILM_PAIR, '/404']) {
         await page.goto(p);
         const extra = await page.evaluate(() => {
           return document.documentElement.scrollWidth - document.documentElement.clientWidth;
@@ -1079,14 +1050,7 @@ test.describe("15. A visitor's path through the site", () => {
         await press(page.locator('header button.tema'));
         expect(await paper()).toBe(day);
 
-        // The game opens and the back button returns to the home page.
         await press(page.locator('header a.brand'));
-        await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
-        await page.goto('/kiris/');
-        await expect(page).toHaveURL(/\/kiris\/$/);
-        await expect(page.locator('#gameCanvas')).toBeVisible();
-        await expect(page.locator('#arrowCountText')).toHaveText('1 / 10');
-        await page.goBack();
         await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
 
         // A mistyped address still offers a way home.
@@ -1101,34 +1065,4 @@ test.describe("15. A visitor's path through the site", () => {
       });
     });
   }
-
-  test('the game starts and takes input under the site security policy', async ({ page }) => {
-    // The game ships as one file with inline code; the site copy splits the script out because the
-    // policy forbids inline scripts. A port that leaves anything inline shows up here as a console error.
-    const noise = [];
-    page.on('console', (m) => {
-      if (['error', 'warning'].includes(m.type())) noise.push(`${m.type()}: ${m.text()}`);
-    });
-    page.on('pageerror', (e) => noise.push(`page error: ${e.message}`));
-    await page.addInitScript(() => localStorage.setItem('kiris_dil_v1', 'tr'));
-    const res = await page.goto('/kiris/');
-    expect(res.headers()['content-security-policy']).toContain("default-src 'self'");
-    await expect(page.locator('#gameCanvas')).toBeVisible();
-    await expect(page.locator('#arrowCountText')).toHaveText('1 / 10');
-    await expect(page.locator('#rangeCanvas')).toBeVisible();
-    const bow = await page.evaluate(() => {
-      const x = innerWidth < 600 ? Math.min(148, Math.max(100, innerWidth * 0.38)) : Math.min(134, Math.max(70, innerWidth * 0.125));
-      const y = innerHeight * (innerHeight < 520 ? 0.735 : 0.795) - (innerHeight < 520 ? 26 : 40) + Math.sin(x * 0.0042) * 8 + Math.cos(x * 0.0105) * 4;
-      return { x: x + 18, y: y - 52 };
-    });
-    await page.mouse.move(bow.x, bow.y);
-    await page.mouse.down();
-    await page.mouse.move(bow.x - 60, bow.y + 30, { steps: 5 });
-    await expect(page.locator('#guideMain')).toContainText('Çekiş %');
-    await page.keyboard.press('Escape');
-    await expect(page.locator('#guideMain')).toContainText('Yay indirildi');
-    await page.mouse.up();
-    await expect(page.locator('#arrowCountText')).toHaveText('1 / 10');
-    expect(noise, 'console messages on the game page').toEqual([]);
-  });
 });

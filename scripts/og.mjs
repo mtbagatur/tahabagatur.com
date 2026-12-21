@@ -27,7 +27,6 @@ const KICKERS = [
   ['logs/canary/', 'PROMPT-INJECTION CANARY', 'PROMPT INJECTION KANARYASI'],
   ['logs/jetson-', 'BUILD LOG', 'KURULUM KAYDI'],
   ['logs/', 'LOG', 'KAYIT'],
-  ['kiris/', 'BREATHING GAME', 'NEFES OYUNU'],
   ['film/', 'SHORT FILM IN CODE', 'KODLA KISA FİLM'],
 ];
 
