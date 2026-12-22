@@ -418,10 +418,26 @@ test('the film and the game are shown on the home pages, not tucked into the foo
   }
 });
 
+test('the bookshelf line under the film links to the book and the shop, in a new tab', async ({ page }) => {
+  for (const p of ['/', '/tr/']) {
+    await page.goto(p);
+    const links = page.locator('#curiosity .shelf a');
+    await expect(links).toHaveCount(2);
+    expect(await links.evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual([
+      'https://mtbagatur.gumroad.com/l/algebra-al-khwarizmi',
+      'https://mtbagatur.gumroad.com/',
+    ]);
+    for (const a of await links.all()) {
+      await expect(a).toHaveAttribute('target', '_blank');
+      await expect(a).toHaveAttribute('rel', /noopener/);
+    }
+  }
+});
+
 test('the whole film block is one link, named by its title', async ({ page }) => {
   for (const p of ['/', '/tr/']) {
     await page.goto(p);
-    await expect(page.locator('#curiosity a')).toHaveCount(1);
+    await expect(page.locator('#curiosity .film a')).toHaveCount(1);
     const title = await page.locator('.film-title a').innerText();
     await expect(page.getByRole('link', { name: title, exact: true })).toHaveCount(1);
     for (const frame of await page.locator('.frames .still').all()) {
