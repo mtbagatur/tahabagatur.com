@@ -434,12 +434,14 @@ test('the bookshelf line under the film links to the book and the shop, in a new
   }
 });
 
-test('the whole film block is one link, named by its title', async ({ page }) => {
+test('the whole film block is one link, named by its title and the words that invite you to watch', async ({ page }) => {
   for (const p of ['/', '/tr/']) {
     await page.goto(p);
     await expect(page.locator('#curiosity .film a')).toHaveCount(1);
     const title = await page.locator('.film-title a').innerText();
-    await expect(page.getByRole('link', { name: title, exact: true })).toHaveCount(1);
+    // Voice control users say what they see: "Watch the film" belongs to the link's name, the arrow does not.
+    const cta = (await page.locator('#film-cta').innerText()).replace('→', '').trim();
+    await expect(page.getByRole('link', { name: `${title} ${cta}`, exact: true })).toHaveCount(1);
     for (const frame of await page.locator('.frames .still').all()) {
       await frame.scrollIntoViewIfNeeded();
       const hit = await frame.evaluate((el) => {

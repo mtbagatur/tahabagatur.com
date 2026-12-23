@@ -12,6 +12,8 @@ function tick(){
   m.hidden=false;
   g.setAttribute("aria-label",base+(tr?" Şu an Bursa'da saat "+p+".":" It is "+p+" in Bursa now."));
 }
-tick();setInterval(tick,30000);
+// Wake on each new minute, so the clock never lags behind Bursa by up to half a minute.
+function next(){setTimeout(function(){tick();next()},60000-Date.now()%60000+50)}
+tick();next();
 document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()});
 })();

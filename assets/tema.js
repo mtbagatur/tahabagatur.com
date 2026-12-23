@@ -1,5 +1,5 @@
 (function(){
-var r=document.documentElement,k="tb-tema",m=matchMedia("(prefers-color-scheme: dark)");
+var r=document.documentElement;r.classList.add("js");var k="tb-tema",m=matchMedia("(prefers-color-scheme: dark)");
 function get(){try{return localStorage.getItem(k)}catch(e){return null}}
 function dark(){var t=r.getAttribute("data-theme");return t?t==="dark":m.matches}
 function sync(){r.classList.toggle("is-dark",dark());var b=document.querySelector(".tema");if(b){var d=dark();b.setAttribute("aria-pressed",String(d));}var c=getComputedStyle(r).getPropertyValue("--bg").trim();document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){x.setAttribute("content",c)})}

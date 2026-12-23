@@ -248,7 +248,6 @@ code{font-family:var(--mono);font-size:14px;background:var(--paper-2);padding:1p
 .rhumb .route{stroke:var(--lal);stroke-width:1.2;stroke-dasharray:3 5;fill:none;opacity:.55}
 .rhumb .port{fill:var(--lal);opacity:.8}
 .home-hero .wrap{position:relative}
-.home-hero .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--yesil);display:inline-block;margin-right:8px;vertical-align:1px}
 .home-hero h1{font-size:clamp(40px,6.2vw,72px);line-height:1.04;letter-spacing:-.018em;margin:22px 0 0;max-width:14ch;font-variation-settings:"opsz" 60}
 .home-hero .lede{max-width:56ch;color:var(--muted);margin:24px 0 0;font-size:18px}
 .cta{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:32px}
@@ -259,7 +258,7 @@ code{font-family:var(--mono);font-size:14px;background:var(--paper-2);padding:1p
 }
 .btn span{display:inline-block;transition:transform 200ms var(--ease-out)}
 .btn:active{transform:scale(.97)}
-.cta .cta-alt{font:400 13px var(--mono);color:var(--muted)}
+.cta .cta-alt{font:400 15px var(--sans);color:var(--muted)}
 .ledger{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr);border-top:1px solid var(--zer);border-bottom:1px solid var(--line);margin-top:clamp(48px,7vw,80px)}
 .ledger a{display:block;text-decoration:none;padding:20px 20px 22px 0;min-width:0}
 .ledger a+a{padding-left:20px;border-left:1px solid var(--line)}
@@ -300,7 +299,8 @@ code{font-family:var(--mono);font-size:14px;background:var(--paper-2);padding:1p
   /* Home: no ledger under the ruler, so only the ruler itself is taken off the chart's box. */
   .home-hero:has(.gun):not(:has(.ledger)) .rhumb{height:calc(100% - var(--gun-gap) - 42px)}
 }
-@media (max-width:560px){.gun-hours em,.gun-ticks .q{display:none}}
+/* Phones: the reason 05:30 is marked moves to its own line under the hour, instead of disappearing. */
+@media (max-width:560px){.gun-ticks .q{display:none}.gun-hours{height:29px}.gun-hours em{position:absolute;left:0;top:17px;color:var(--faint)}}
 @media (prefers-reduced-motion:no-preference){
   .gun-mark.now{animation:gun-in 260ms var(--ease-out) both}
   @keyframes gun-in{from{opacity:0;transform:translateY(-6px)}}
@@ -321,6 +321,8 @@ nav.me a{color:var(--ink)}
 .part h2 .gloss{display:block;margin-top:12px;font-weight:400;line-height:1.4;color:var(--faint);font-variation-settings:normal}
 .still{display:block;position:relative;overflow:hidden;border-radius:4px;background:#040e2a}
 .still::after{content:"";position:absolute;inset:0;border:1px solid rgb(115 169 225/.2);border-radius:inherit;pointer-events:none}
+/* At night the frames sit on almost their own colour; the edge carries a little more light. */
+.is-dark .still::after{border-color:rgb(115 169 225/.34)}
 .still img{display:block;width:100%;height:auto;transition:transform 420ms var(--ease-out)}
 /* The film, told by its own frames: the word large, the route and the sum beside it. Everything is
    16:9, so two small frames and the gap between them are exactly as tall as the large one. */
@@ -335,8 +337,11 @@ nav.me a{color:var(--ink)}
 .film-title{margin:0;font:400 clamp(24px,2.6vw,32px)/1.15 var(--serif);letter-spacing:-.01em;text-wrap:balance}
 .film-title a{text-decoration-color:transparent;text-underline-offset:5px}
 .film-title a::after{content:"";position:absolute;inset:0} /* the whole film block opens the film */
-.film-title a:focus-visible{outline:none}
-.film:has(a:focus-visible){outline:2px solid var(--lal);outline-offset:8px;border-radius:4px}
+/* The ring goes round the whole film block, where :has() exists; elsewhere the link keeps its own. */
+@supports selector(:has(*)){
+  .film-title a:focus-visible{outline:none}
+  .film:has(a:focus-visible){outline:2px solid var(--lal);outline-offset:8px;border-radius:4px}
+}
 .film-desc{margin:0;color:var(--muted);max-width:48ch}
 .film-go{margin:8px 0 0;color:var(--muted)}
 .film-go b{color:var(--lal);font-weight:500;margin-right:12px;white-space:nowrap}
@@ -505,8 +510,11 @@ nav.me a{color:var(--ink)}
   button:active,.lang:active,.btn:active{transform:none}
 }
 @media print{
-  header nav,.lang,.skip,.rhumb{display:none}
-  body{background:#fff;color:#000}
+  /* Paper is always light: night colours (and the night scene of Breath) print as dark ink on white. */
+  :root,:root[data-theme="dark"],.home .breath{--zemin:#fff;--yuzey:#fff;--metin:#000;--ikincil:#333;--vurgu:#8a3608;--cizgi:#bbb;--suslu:#245a73;--paper-2:#fff;
+    --bg:#fff;--ink:#000;--muted:#333;--faint:#333;--lal:#8a3608;color-scheme:light}
+  header nav,.lang,.tema,.skip,.rhumb,.breath .scene{display:none}
+  body,.breath{background:#fff;color:#000}
   a{color:#000}
 }
 .background{margin:28px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;max-width:var(--measure)}
@@ -517,6 +525,8 @@ nav.me a{color:var(--ink)}
 .rhumb .rose .pt{fill:var(--zer);stroke:none;opacity:.5}
 
 /* Gece/gündüz düğmesi: gündüz şemse (tezhip güneşi), gece ay */
+/* Without the script the toggle could not work, so it is not shown (tema.js adds .js at once, in the head). */
+html:not(.js) .tema{display:none}
 .tema{position:relative;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid var(--zer);background:transparent;color:var(--zer);display:inline-grid;place-items:center;flex-shrink:0}
 .tema svg{position:absolute;width:22px;height:22px;transition:opacity 220ms var(--ease-out),transform 240ms var(--ease-out)}
 .tema .semse .ic{fill:var(--lal)}
