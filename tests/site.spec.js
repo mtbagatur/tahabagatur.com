@@ -1084,3 +1084,33 @@ test.describe("15. A visitor's path through the site", () => {
     });
   }
 });
+
+test.describe('16. Printing', () => {
+  // Paper is light whatever the screen was: system night, chosen night, and the night scene of Breath.
+  for (const scheme of ['light', 'dark']) for (const chosen of [null, 'dark']) for (const p of ['/', '/tr/']) {
+    test(`prints dark ink on white: ${p}, system ${scheme}, chosen ${chosen || 'none'}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      if (chosen) await page.addInitScript((t) => localStorage.setItem('tb-tema', t), chosen);
+      await page.goto(p);
+      await page.emulateMedia({ media: 'print', colorScheme: scheme });
+      const got = await page.evaluate(() => {
+        const css = (sel, prop) => getComputedStyle(document.querySelector(sel))[prop];
+        return {
+          body: css('body', 'backgroundColor'), lead: css('#agents .lead', 'color'), agents: css('#agents', 'backgroundColor'),
+          breath: css('#breath', 'backgroundColor'), breathText: css('#breath p', 'color'), btn: css('#breath .btn', 'color'),
+          tema: css('header .tema', 'display'), breathHeight: document.querySelector('#breath').getBoundingClientRect().height,
+        };
+      });
+      const white = ['rgb(255, 255, 255)', 'rgba(0, 0, 0, 0)'];
+      expect(white).toContain(got.body);
+      expect(white).toContain(got.agents);
+      expect(white).toContain(got.breath);
+      for (const c of [got.lead, got.breathText, got.btn]) {
+        const [r, g, b] = c.match(/\d+/g).map(Number);
+        expect(r + g + b, `ink ${c} is dark`).toBeLessThan(3 * 90);
+      }
+      expect(got.tema).toBe('none');
+      expect(got.breathHeight).toBeLessThan(400);
+    });
+  }
+});
