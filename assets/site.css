@@ -146,7 +146,7 @@ nav a{
 nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--lal)}
 .lang{
   font:500 12.5px/1.35 var(--mono);color:var(--ink);text-decoration:none;
-  border:1px solid var(--line);border-radius:999px;padding:9.5px 14px;white-space:nowrap;flex-shrink:0;
+  border:1px solid var(--zer);border-radius:999px;padding:9.5px 14px;white-space:nowrap;flex-shrink:0;
   user-select:none;-webkit-user-select:none;
   transition:transform 140ms var(--ease-out),border-color 150ms ease,background-color 150ms ease;
 }
@@ -264,7 +264,7 @@ code{font-family:var(--mono);font-size:14px;background:var(--paper-2);padding:1p
 .ledger a+a{padding-left:20px;border-left:1px solid var(--line)}
 .ledger b{display:block;white-space:nowrap;font:400 clamp(28px,3vw,38px)/1 var(--serif);letter-spacing:-.01em;font-variation-settings:"opsz" 48;font-variant-numeric:lining-nums tabular-nums}
 .ledger span{display:block;margin-top:10px;color:var(--muted);font-size:14px;line-height:1.45}
-.ledger i{font-style:normal;color:var(--lal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px} /* the link is not told by colour alone */
+.ledger i{font-style:normal;white-space:nowrap;color:var(--lal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px} /* the link is not told by colour alone */
 /* ---------- Day ruler (home hero) ----------
    The chart's scale bar, in time: 24 hours in Bursa, the 05:30 start of my day and the time now
    (assets/vakit.js). Zer draws the chart and lal marks what is measured, as in the rest of the hero.
@@ -422,8 +422,8 @@ nav.me a{color:var(--ink)}
 .asks a:active{opacity:.7}
 .case-card:active,.ledger a:active,.social a:active,.dated-list .item-title a:active,nav a:active,.cta-alt:active{opacity:.7}
 .contact .big{font-size:clamp(44px,6.6vw,80px);line-height:1.02;letter-spacing:-.015em;margin:0;font-variation-settings:"opsz" 60}
-.contact .mailbig{display:inline-block;max-width:100%;overflow-wrap:anywhere;margin-top:24px;font:400 clamp(20px,2.4vw,26px) var(--serif);text-decoration-color:var(--lal)}
-.cv{margin:14px 0 0;font:400 13px var(--mono)}
+.contact .mailbig{text-decoration-skip-ink:auto;text-underline-offset:.2em;display:inline-block;max-width:100%;overflow-wrap:anywhere;margin-top:24px;font:400 clamp(20px,2.4vw,26px) var(--serif);text-decoration-color:var(--lal)}
+.cv{margin:24px 0 0;padding-top:14px;border-top:1px solid var(--line);font:400 13px var(--mono)} /* the CV is its own line, not a seventh question */
 .social{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
 .social li{border-top:1px solid var(--line);min-width:0}
 .social a{display:flex;align-items:baseline;gap:8px;padding:14px 0;text-decoration:none;white-space:nowrap}
@@ -510,7 +510,8 @@ nav.me a{color:var(--ink)}
   .section-foot a span[aria-hidden="true"]{transition:none}
   button:active,.lang:active,.btn:active{transform:none}
 }
-.background{margin:28px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;max-width:var(--measure)}
+/* The rule runs the full width like the talks above it; the words keep their measure through the right padding. */
+.background{margin:28px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;max-width:none;padding-right:max(0px,calc(100% - var(--measure)))}
 .background .k{display:block;font-size:12.5px;color:var(--faint);margin-bottom:4px}
 
 /* Rüzgâr gülü ve gece/gündüz düğmesi (F, 24.11) */
@@ -570,7 +571,7 @@ pre code{background:none;padding:0;font-size:inherit}
 /* Print, last so nothing later overrides it. Paper is always light: night colours, the night scene of
    Breath and filled buttons print as dark ink on white; controls that do nothing on paper are left out. */
 @media print{
-  :root,:root[data-theme="dark"],.home .breath{--zemin:#fff;--yuzey:#fff;--metin:#000;--ikincil:#333;--vurgu:#8a3608;--cizgi:#bbb;--suslu:#245a73;--paper-2:#fff;--dugme-ustu:#000;
+  :root,:root[data-theme="dark"],.home .breath{--zemin:#fff;--yuzey:#fff;--metin:#000;--ana:#023560;--ikincil:#333;--vurgu:#8a3608;--cizgi:#bbb;--suslu:#245a73;--paper-2:#fff;--dugme-ustu:#000;
     --bg:#fff;--ink:#000;--muted:#333;--faint:#333;--lal:#8a3608;color-scheme:light}
   header nav,header .lang,header .tema,.skip,.rhumb,.home .breath .scene{display:none}
   body,.home .breath,.home .agents{background:#fff;color:#000}

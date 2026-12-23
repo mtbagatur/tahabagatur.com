@@ -1098,7 +1098,7 @@ test.describe('16. Printing', () => {
         return {
           body: css('body', 'backgroundColor'), lead: css('#agents .lead', 'color'), agents: css('#agents', 'backgroundColor'),
           breath: css('#breath', 'backgroundColor'), breathText: css('#breath p', 'color'), btn: css('#breath .btn', 'color'),
-          tema: css('header .tema', 'display'), breathHeight: document.querySelector('#breath').getBoundingClientRect().height,
+          tema: css('header .tema', 'display'), mark: getComputedStyle(document.querySelector('.mark .m-ust')).fill, breathHeight: document.querySelector('#breath').getBoundingClientRect().height,
         };
       });
       const white = ['rgb(255, 255, 255)', 'rgba(0, 0, 0, 0)'];
@@ -1110,6 +1110,7 @@ test.describe('16. Printing', () => {
         expect(r + g + b, `ink ${c} is dark`).toBeLessThan(3 * 90);
       }
       expect(got.tema).toBe('none');
+      expect(got.mark, 'the logo prints in its day ink').toBe('rgb(2, 53, 96)');
       expect(got.breathHeight).toBeLessThan(400);
     });
   }
