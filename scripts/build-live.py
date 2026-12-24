@@ -51,7 +51,7 @@ def build(tr=False):
     structured = json.dumps({"@context":"https://schema.org","@type":"WebPage","name":title,"description":intro,"inLanguage":lang,"url":"https://tahabagatur.com"+path}, ensure_ascii=False, separators=(",", ":"))
     marker = '<!-- Cloudflare Web Analytics insertion point: token supplied by Taha. -->\n<!-- <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;TOKEN_FROM_TAHA&quot;}"></script> -->'
     if tr:
-        nav = '<nav aria-label="Bölümler"><a href="/tr/work/#cases">Vakalar</a><a href="/tr/notes/">Notlar</a><a href="/tr/work/#ask">Danış bana</a></nav>'
+        nav = '<nav aria-label="Bölümler"><a href="/tr/work/#cases">Vakalar</a><a href="/tr/notes/">Notlar</a><a href="/tr/work/#ask">Bana danış</a></nav>'
         crumb = '<a href="/tr/">Ana sayfa</a> › Canlı durum'
         tema = '<button class="tema" type="button" aria-label="Gece teması" aria-pressed="false" title="Gündüz / gece"><svg class="semse" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></g><circle class="ic" cx="12" cy="12" r="3.2"/></svg><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path class="y" d="M15.5 3.2A9 9 0 1 0 20.8 16 7.2 7.2 0 0 1 15.5 3.2Z"/></svg></button>'
         feed_link = '<a href="/tr/feed.xml">Atom akışı</a>'
