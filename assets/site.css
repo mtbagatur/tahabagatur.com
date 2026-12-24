@@ -568,6 +568,32 @@ pre code{background:none;padding:0;font-size:inherit}
 .damga-meta{width:11px;height:11px;margin:0 8px 0 0;vertical-align:-1px}
 .damga-404{width:56px;height:56px;display:block;margin:0 0 22px}
 
+/* The monthly letter: a plain form (POST /api/abone), no script needed. Fields sit on the page's own
+   surface with a hairline; the focus ring is the site's copper. */
+button.btn{border:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.abone{margin-top:28px;max-width:560px}
+.abone .alanlar{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px 16px}
+.abone .alan{margin:0;display:flex;flex-direction:column;gap:6px;max-width:none}
+.abone label{font:500 14px var(--sans);color:var(--ink)}
+.abone label .ist{font-weight:400;color:var(--muted)}
+.abone input{font:400 17px/1.3 var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--zer);border-radius:8px;padding:11px 14px;min-height:48px;width:100%;
+  transition:border-color 150ms ease,box-shadow 150ms ease;caret-color:var(--lal)}
+.abone input:focus{outline:none;border-color:var(--lal);box-shadow:0 0 0 3px color-mix(in oklch,var(--lal) 22%,transparent)}
+.abone input:user-invalid{border-color:var(--lal)}
+.abone .btn{margin-top:18px}
+/* Honeypot: off-screen for people and screen readers (aria-hidden), still in the form for bots. */
+.abone .bal{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media (max-width:560px){.abone .alanlar{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.abone input{transition:none}}
+/* Answer pages of the list (/api/abone, /api/onay, /api/cik). */
+.mektup-cevap{padding:clamp(56px,10vw,120px) 0}
+.mektup-cevap h1{font:400 clamp(36px,5vw,56px)/1.06 var(--serif);letter-spacing:-.02em;margin:0 0 20px;max-width:18ch}
+.mektup-cevap p{max-width:52ch;color:var(--muted);font-size:18px;margin:0 0 14px}
+.mektup-cevap p b{color:var(--ink);font-weight:500;overflow-wrap:anywhere}
+.mektup-cevap .fine{font-size:15px}
+.mektup-cevap form{margin:24px 0 8px}
+.mektup-cevap .geri{margin-top:36px;font-size:15px}
+
 /* Print, last so nothing later overrides it. Paper is always light: night colours, the night scene of
    Breath and filled buttons print as dark ink on white; controls that do nothing on paper are left out. */
 @media print{

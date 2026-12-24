@@ -370,7 +370,7 @@ test('Retired service URLs redirect away and the work pages avoid employment-see
     await expect(page.locator('#ask a[href^="mailto:"]')).toHaveCount(6);
     const questions = await page.locator('#ask a[href^="mailto:"]').evaluateAll(links => links.map(link => link.getAttribute('href')));
     expect(questions.every(href => href.includes('subject='))).toBe(true);
-    await expect(page.locator('#ask h2')).toHaveText(p.startsWith('/tr/') ? 'Danış bana' : 'Ask me');
+    await expect(page.locator('#ask h2')).toHaveText(p.startsWith('/tr/') ? 'Bana danış' : 'Ask me');
     await expect(page.locator('a[href="/cv.pdf"]')).toHaveCount(1);
   }
 });
@@ -394,7 +394,7 @@ test('the home pages are about the person: no work sections, and the work page i
     expect(new Set(menu).size).toBe(1);
     // One note is linked: how the agents stay safe, from the Divan.
     expect(await page.locator('main a[href*="/notes/"]').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual([`${p}notes/bekci-agent-security`]);
-    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(2); // the letter and the plain address
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(1); // the plain address; the letter is a form now
     await expect(page.locator(`header nav a.work[href="${p}work/"]`)).toHaveCount(1);
     // Search keeps a thread to the work while the page itself stays personal.
     expect(await page.locator('meta[name="description"]').getAttribute('content')).toMatch(p === '/' ? /engineer.*tahabagatur\.com\/work\// : /mühendis.*tahabagatur\.com\/tr\/work\//);
@@ -546,22 +546,54 @@ test.describe('6. Bottom-of-page account links open in a new tab', () => {
   });
 });
 
-test.describe('6b. The letter: an invitation that works without a form or a cookie', () => {
-  for (const [p, name, subject] of [['/', 'Travel with me', 'Travel with me'], ['/tr/', 'Yol arkadaşım ol', 'Yol arkadaşım ol']]) {
-    test(`${p}: the first button leads to the letter, and the letter opens a ready e-mail`, async ({ page }) => {
+test.describe('6b. The letter: a plain form, no script and no cookie', () => {
+  for (const [p, name, dil, email, ad, btn] of [['/', 'Travel with me', 'en', 'E-mail', 'Name (optional)', 'Join by e-mail'], ['/tr/', 'Yol arkadaşım ol', 'tr', 'E-posta', 'Ad (isteğe bağlı)', 'E-postayla katıl']]) {
+    test(`${p}: the first button leads to the letter, and the letter is a labelled form that posts to the list`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(p);
       const first = page.locator('.home-hero .btn');
       await expect(first).toBeInViewport({ ratio: 1 });
       await first.click();
       await expect(page.getByRole('heading', { name, level: 2 })).toBeInViewport();
-      const mail = new URL(await page.locator('#letter .btn').getAttribute('href') || '');
-      expect(mail.protocol + mail.pathname).toBe('mailto:taha@tahabagatur.com');
-      expect(mail.searchParams.get('subject')).toBe(subject);
-      expect((mail.searchParams.get('body') || '').length).toBeGreaterThan(20);
-      await expect(page.locator('form, input')).toHaveCount(0);
-      // One column on a phone: the sentence sits below the heading, not beside it.
+      const form = page.locator('#letter form.abone');
+      await expect(form).toHaveAttribute('method', 'post');
+      await expect(form).toHaveAttribute('action', '/api/abone');
+      await expect(form.locator('input[name="dil"]')).toHaveValue(dil);
+      // Found by their visible labels; the address is required and typed as e-mail, the name is not.
+      const adres = page.getByLabel(email, { exact: true });
+      await expect(adres).toHaveAttribute('type', 'email');
+      await expect(adres).toHaveAttribute('required', '');
+      await expect(adres).toHaveAttribute('autocomplete', 'email');
+      await expect(page.getByLabel(ad, { exact: true })).not.toHaveAttribute('required', '');
+      await expect(page.getByRole('button', { name: btn })).toBeVisible();
+      // The honeypot is in the form but out of sight, out of the tab order and hidden from screen readers.
+      const bal = form.locator('input[name="web"]');
+      await expect(bal).toHaveAttribute('tabindex', '-1');
+      await expect(form.locator('.bal')).toHaveAttribute('aria-hidden', 'true');
+      expect(await bal.evaluate((el) => { const r = el.getBoundingClientRect(); return r.right < 0 || r.width <= 1; })).toBe(true);
+      // An empty address is stopped by the browser; nothing is sent.
+      let sent = false;
+      page.on('request', (r) => { if (r.url().includes('/api/abone')) sent = true; });
+      await page.getByRole('button', { name: btn }).click();
+      expect(sent).toBe(false);
+      expect(await adres.evaluate((el) => el.validity.valueMissing)).toBe(true);
+      // No mailto draft any more, and no cookie.
+      await expect(page.locator('#letter a[href^="mailto:"][href*="subject="]')).toHaveCount(0);
+      expect(await page.context().cookies()).toEqual([]);
+      // One column on a phone: the sentence sits below the heading, and the two fields stack.
       expect(await page.evaluate(() => document.querySelector('.letter-text').getBoundingClientRect().top - document.querySelector('.letter-head').getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(0);
+      const [e1, e2] = await form.locator('.alan').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
+      expect(e2).toBeGreaterThan(e1);
+    });
+
+    test(`${p}: the privacy note says where the list lives and how long`, async ({ page }) => {
+      await page.goto(p);
+      const note = page.locator('#letter .priv');
+      await note.locator('summary').click();
+      await expect(note).toContainText('Cloudflare D1');
+      await expect(note).toContainText(dil === 'tr' ? '7 gün' : '7 days');
+      await expect(note).toContainText('6698');
+      await expect(note).not.toContainText(dil === 'tr' ? 'iletin' : 'message if');
     });
 
     test(`${p}: the time on the ruler stays clear of the button above it`, async ({ page }) => {
@@ -607,7 +639,7 @@ test.describe('7. Touch feedback and wide tables', () => {
         await expect(a).toHaveAccessibleDescription(p === '/' ? '(opens in a new tab)' : '(yeni sekmede açılır)');
       }
       // Agents that handle private matters are never named, anywhere on the page or in its source.
-      expect(await page.content()).not.toMatch(/Gönül|Gonul|Hekim|Ocak|Defterdar|Rütbe|Rutbe|Akıncı|Akinci|Kalyon/i);
+      expect(await page.content()).not.toMatch(/Gönül|Gonul|Hekim|Ocak(?! 20\d\d)|Defterdar|Rütbe|Rutbe|Akıncı|Akinci|Kalyon/i);
     }
     for (const p of ['/work/', '/tr/work/']) {
       await page.goto(p);
@@ -634,7 +666,8 @@ test.describe('7. Touch feedback and wide tables', () => {
       await expect(note.locator('li').first()).toBeHidden();
       await page.getByText(name, { exact: true }).focus();
       await page.keyboard.press('Enter');
-      await expect(note.locator('li')).toHaveCount(7);
+      // Who, what, why, basis, where, against abuse, how long, rights.
+      await expect(note.locator('li')).toHaveCount(8);
       await expect(note).toContainText('Zoho');
       await expect(note).toContainText('taha@tahabagatur.com');
     }
@@ -752,7 +785,7 @@ test.describe('11. Top bar is the same on every page', () => {
   // The audit-01 pages once kept an older menu (Code, Talks, Contact) and a text-only brand.
   const MENU = {
     en: ['Cases→/work/#cases', 'Notes→/notes/', 'Ask me→/work/#ask'],
-    tr: ['Vakalar→/tr/work/#cases', 'Notlar→/tr/notes/', 'Danış bana→/tr/work/#ask'],
+    tr: ['Vakalar→/tr/work/#cases', 'Notlar→/tr/notes/', 'Bana danış→/tr/work/#ask'],
   };
   const WORK_EXTRA = { en: 'Talks→/work/#speaking', tr: 'Konuşmalar→/tr/work/#speaking' };
   const HOME_MENU = {
@@ -1033,7 +1066,7 @@ test.describe("15. A visitor's path through the site", () => {
         await expect(page).toHaveURL(/\/tr\/notes\/$/);
         await expect(page.locator('.dated-list li')).toHaveCount(noteCount);
 
-        await press(menu('Danış bana'));
+        await press(menu('Bana danış'));
         await expect(page).toHaveURL(/\/tr\/work\/#ask$/);
         expect(await page.locator('#ask a[href^="mailto:"]').count()).toBeGreaterThan(0);
 
