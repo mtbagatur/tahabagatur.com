@@ -1,0 +1,13 @@
+# Cloudflare Pages settings for tahabagatur.com (source of truth; the dashboard shows these read-only).
+name = "tahabagatur"
+pages_build_output_dir = "."
+compatibility_date = "2026-10-19"
+
+[vars]
+SITE_URL = "https://tahabagatur.com"
+
+# Monthly letter sign-ups (EU jurisdiction). Schema: db/abone.sql
+[[d1_databases]]
+binding = "DB"
+database_name = "abone"
+database_id = "ede9a653-9aa5-49d6-a8f3-f5cffd9b8206"
