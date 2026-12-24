@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
+import { chromium } from '@playwright/test';
 
 // A leave link as scripts/mektup-gonder.py makes it (same token format as functions/_lib/ortak.js).
 const b64u = (b) => Buffer.from(b).toString('base64url');
@@ -26,7 +27,7 @@ const WRANGLER = process.argv[2] || 'npx';
 const KEY = 'yerel-deneme-anahtari-en-az-otuz-iki-karakter';
 var KEY_ = KEY;
 let gecti = 0;
-const ok = (ad) => { gecti++; console.log('  ✓ ' + ad); };
+const bosPort = () => new Promise((r) => { const s = createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => r(port)); }); });
 
 function smtpSahte() {
   const gelen = [];
@@ -54,19 +55,22 @@ function smtpSahte() {
 }
 
 async function calistir(mod) {
-  console.log(`\n== ${mod} ==`);
+  const ok = (ad) => { gecti++; console.log(`  ✓ [${mod}] ${ad}`); };
   const durum = mkdtempSync(join(tmpdir(), 'abone-'));
-  const port = 8900 + Math.floor(Math.random() * 90);
+  const port = await bosPort();
   let smtp;
-  const b = ['--binding', `HMAC_ANAHTARI=${KEY}`];
-  if (mod === 'sahte') b.push('--binding', 'POSTA_SAHTE=1');
+  const b = ['--binding', `HMAC_ANAHTARI=${KEY}`, '--binding', `SITE_URL=http://127.0.0.1:${port}`];
+  // wrangler.toml names the real mail server; blank it here so nothing leaves the machine.
+  if (mod === 'sahte') b.push('--binding', 'SMTP_HOST=', '--binding', 'POSTA_SAHTE=1');
   else { smtp = await smtpSahte(); b.push('--binding', 'SMTP_HOST=127.0.0.1', '--binding', `SMTP_PORT=${smtp.port}`, '--binding', 'SMTP_TLS=off', '--binding', 'SMTP_SIFRE=deneme'); }
-  const args = [...(WRANGLER === 'npx' ? ['wrangler'] : []), 'pages', 'dev', '.', '--port', String(port), '--ip', '127.0.0.1', '--d1', 'DB=abone', '--persist-to', durum, '--compatibility-date=2026-12-01', ...b];
-  const p = spawn(WRANGLER, args, { stdio: ['ignore', 'pipe', 'pipe'] });
+  const args = [...(WRANGLER === 'npx' ? ['wrangler'] : []), 'pages', 'dev', '.', '--port', String(port), '--ip', '127.0.0.1', '--inspector-port', String(await bosPort()), '--d1', 'DB=abone', '--persist-to', durum, '--compatibility-date=2026-12-01', ...b];
+  const p = spawn(WRANGLER, args, { stdio: ['ignore', 'pipe', 'pipe'], detached: true });
   let log = '';
   p.stdout.on('data', (d) => (log += d)); p.stderr.on('data', (d) => (log += d));
   const B = `http://127.0.0.1:${port}`;
-  for (let i = 0; i < 60; i++) { try { await fetch(B + '/'); break; } catch { await new Promise((r) => setTimeout(r, 1000)); } }
+  let acik = false;
+  for (let i = 0; i < 120 && !acik && p.exitCode === null; i++) { try { await fetch(B + '/'); acik = true; } catch { await new Promise((r) => setTimeout(r, 250)); } }
+  if (!acik) { try { process.kill(-p.pid, 'SIGTERM'); } catch {} throw new Error(`[${mod}] wrangler did not start:\n` + log.slice(-1500)); }
   const postaSayisi = () => (mod === 'sahte' ? (log.match(/POSTA_SAHTE /g) || []).length : smtp.gelen.length);
   // The confirmation e-mail leaves after the answer (waitUntil), so wait for a link not seen before.
   const gorulen = new Set();
@@ -139,14 +143,30 @@ async function calistir(mod) {
     assert.equal(db().prepare("SELECT COUNT(*) n FROM abone WHERE email='x@ornek.com'").get().n, 1); ok('eski mektubun çıkış bağlantısı sonraki aboneliği silmez');
     r = await fetch(B + '/api/abone?tamam=1&dil=en'); assert.equal(r.headers.get('x-frame-options'), 'DENY'); assert.match(r.headers.get('content-security-policy') || '', /frame-ancestors 'none'/); ok('fonksiyon sayfaları güvenlik başlıklarını taşır');
 
+    // The two buttons in a real browser: it decides the Origin header itself, from the page's Referrer-Policy.
+    r = await post('/api/abone', form({ dil: 'tr', email: 'tarayici@ornek.com' })); assert.equal(r.status, 303);
+    const tb = await chromium.launch();
+    try {
+      const sf = await tb.newPage();
+      await sf.goto(B + '/api/onay?j=' + encodeURIComponent(await sonLink()));
+      await Promise.all([sf.waitForNavigation(), sf.click('button[type=submit]')]);
+      assert.match(await sf.content(), /Listedesin/);
+      const kim = db().prepare("SELECT kimlik, durum FROM abone WHERE email='tarayici@ornek.com'").get(); assert.equal(kim.durum, 'onayli'); ok('gerçek tarayıcıda onay düğmesi çalışır');
+      await sf.goto(B + '/api/cik?j=' + encodeURIComponent(cikJetonu(kim.kimlik, 'tr')));
+      await Promise.all([sf.waitForNavigation(), sf.click('button[type=submit]')]);
+      assert.equal(db().prepare("SELECT COUNT(*) n FROM abone WHERE email='tarayici@ornek.com'").get().n, 0); ok('gerçek tarayıcıda çıkış düğmesi siler');
+    } finally { await tb.close(); }
+
     let son;
     for (let i = 0; i < 10; i++) { son = await post('/api/abone', form({ dil: 'en', email: `z${i}@ornek.com` })); }
     assert.equal(son.status, 429); ok('aynı IP bir saatte 8 denemeden sonra 429');
   } finally {
-    p.kill('SIGTERM'); smtp?.srv.close();
+    try { process.kill(-p.pid, 'SIGTERM'); } catch {} // the whole group: wrangler leaves workerd behind otherwise
+    smtp?.srv.close();
   }
 }
 
-await calistir('sahte');
-await calistir('smtp');
+const sonuc = await Promise.allSettled([calistir('sahte'), calistir('smtp')]);
+for (const x of sonuc) if (x.status === 'rejected') console.error(x.reason);
 console.log(`\n${gecti} kontrol geçti.`);
+process.exit(sonuc.some((x) => x.status === 'rejected') ? 1 : 0);

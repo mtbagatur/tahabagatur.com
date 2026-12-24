@@ -68,10 +68,12 @@ export async function sinirda(env, tur, deger, [limit, pencere]) {
   return r.sayac <= limit;
 }
 
+// same-origin, not no-referrer: with no-referrer browsers send "Origin: null" with our own buttons and the
+// origin check refuses them. The link's token still never leaves the site.
 // _headers does not reach Functions responses, so they carry the site's rules themselves.
 export const GUVENLIK = {
   'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
-  'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer',
+  'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'same-origin',
   'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex',
 };
 export const yonlendir = (url) => new Response(null, { status: 303, headers: { Location: url, ...GUVENLIK } });
