@@ -72,7 +72,7 @@
       <h1>I run AI in production, and keep it <em>honest</em>.</h1>
       <p class="lede">Platform engineer. I build and operate the systems under production AI: LLM serving, RAG pipelines, Kubernetes, observability and edge GPU fleets. These pages are my field log: cases traced to root cause, short notes, small tools.</p>
       <div class="cta"><a class="btn" href="#ask">Ask me <span aria-hidden="true">→</span></a><a class="cta-alt" href="#cases">or read the cases ↓</a></div>
-      <div class="ledger"><a href="/work/slow-llm-prefill"><b>180 / 0</b><span>requests / errors in an approved load test that found the real <i>LLM latency</i> cause</span></a><a href="https://github.com/mtbagatur/bekci#readme" target="_blank" rel="noopener" aria-describedby="newtab-hint"><b>7,565 / 123 / 6</b><span>shell commands replayed / would have asked / would have denied: <i>Bekci</i>'s audit of 7 days of my coding agents</span></a><a href="/notes/red-team-my-own-rag-bot"><b>7 / 10</b><span>attacks that worked on my own <i>RAG bot</i>, and what stopped them</span></a></div>
+      <div class="ledger"><a href="/work/slow-llm-prefill"><b>180 requests, 0 errors</b><span>an approved load test that found the real <i>LLM latency</i> cause</span></a><a href="https://github.com/mtbagatur/bekci#readme" target="_blank" rel="noopener" aria-describedby="newtab-hint"><b>7,565 commands audited</b><span><i>Bekci</i> replayed 7 days of my coding agents: 123 would have asked, 6 would have been denied</span></a><a href="/notes/red-team-my-own-rag-bot"><b>7 of 10 attacks got through</b><span>on my own <i>RAG bot</i>, and what stopped them</span></a></div>
     </div>
   </div>
 
@@ -80,7 +80,7 @@
     <div class="wrap">
       <div class="sh"><h2>Cases</h2><p class="lead">Production failures and trade-offs, traced from symptom to measured evidence.</p></div>
       <div class="case-grid body">
-        <a class="case-card" href="/work/slow-llm-prefill"><h3>Slow LLM responses: the vendor's fix targeted the wrong component</h3><p>Long-prompt prefill on a single GPU, not auth replicas. 180 requests, 0 errors.</p><span class="go">Read case →</span></a>
+        <a class="case-card" href="/work/slow-llm-prefill"><h3>Slow LLM responses: the vendor's fix targeted the wrong component</h3><p>Long-prompt prefill on a single GPU, not auth replicas.</p><span class="go">Read case →</span></a>
         <a class="case-card" href="/work/gpu-node-nvme-hang"><h3>A recurring GPU-node outage traced to a silent NVMe hang</h3><p>Prometheus, kernel journal and BMC logs, minute by minute.</p><span class="go">Read case →</span></a>
         <a class="case-card" href="/work/agentless-monitoring-bridge"><h3>Monitoring a vendor-managed AI platform without installing agents</h3><p>A read-only federation bridge over SSH. ~25,000 → ~1,900 series.</p><span class="go">Read case →</span></a>
         <a class="case-card" href="/work/dns-migration-decision"><h3>A domain-wide DNS move, decided on evidence</h3><p>Three paths, explicit trade-offs, zero downtime.</p><span class="go">Read case →</span></a>
@@ -105,7 +105,7 @@
       <div class="sh"><h2>Small tools</h2><p class="lead">Open-source tools I built and use, with the numbers in each README.</p></div>
       <ul class="repos body">
         <li><a href="https://github.com/mtbagatur/ulak" rel="noopener">ulak</a><p>Answer your coding agents from your phone without handing over the machine. A tap is refused if the question changed while you read it. More than 700 tests run on every push.</p></li>
-        <li><a href="https://github.com/mtbagatur/bekci" rel="noopener">bekci</a><p>Asks before a coding agent runs a risky command. Replaying one week of my own agents: 7,565 commands, 123 it would have asked about, 6 it would have stopped.</p></li>
+        <li><a href="https://github.com/mtbagatur/bekci" rel="noopener">bekci</a><p>Asks before a coding agent runs a risky command. Tested on a week of my own agents.</p></li>
         <li><a href="https://github.com/mtbagatur/redteam-check" rel="noopener">redteam-check</a><p>Attacks a staging chatbot 40 ways before real users do. A report a product owner can read, and a test file CI can block a release on.</p></li>
         <li><a href="https://github.com/mtbagatur/open-ops-lab" rel="noopener">open-ops-lab</a><p>A Kubernetes lab that turns a burst of alerts into one incident with a suggested next step. In the verified run, 3 alerts became 1 incident.</p></li>
         <li><a href="https://github.com/mtbagatur/llm-serving-loadlab" rel="noopener">llm-serving-loadlab</a><p>Tells whether slow LLM answers come from long prompts or from load. A second replica gave 1.49× throughput at 8 parallel requests.</p></li>
@@ -119,7 +119,13 @@
     <div class="wrap">
       <div class="sh"><h2>Talks &amp; papers</h2><p class="lead">Three conference papers on real-time computer vision. I presented two of them on stage and chaired the sessions at ICOLES 2023.</p></div>
       <ul class="talklist body"><li><span class="when mono">Nov 2024</span><div><p class="ttl"><a href="https://www.researchgate.net/publication/387802832_Preprocessing_Optimization_for_Enhanced_Real-Time_Detection_and_Tracking_in_Vision_Systems" rel="noopener">Preprocessing Optimization for Enhanced Real-Time Detection and Tracking in Vision Systems</a></p><p class="where"><a href="https://doi.org/10.61150/gedikyay.2401" rel="noopener">ICAIS 2024</a> · Istanbul · speaker</p></div></li><li><span class="when mono">Nov 2023</span><div><p class="ttl"><a href="https://www.researchgate.net/publication/376237600_An_Efficient_Framework_for_Real-Time_Age_and_Gender_Detection_Using_Deep_Learning_Techniques" rel="noopener">An Efficient Framework for Real-Time Age and Gender Detection Using Deep Learning Techniques</a></p><p class="where">ICOLES 2023 · Antalya · co-author</p></div></li><li><span class="when mono">Nov 2023</span><div><p class="ttl"><a href="https://www.researchgate.net/publication/374166581_Design_and_Performance_Analysis_of_Deep_Learning-Based_People_Detection_from_Top-View_Images" rel="noopener">Design and Performance Analysis of Deep Learning-Based People Detection from Top-View Images</a></p><p class="where">ICOLES 2023 · Antalya · speaker</p></div></li></ul>
-      <p class="background body"><span class="k mono">Background</span> B.Sc. Electrical and Electronics Engineering, Bursa Uludağ University. M.Sc. in Computer Engineering, in progress: started at Yıldız Technical University, now continuing at Bursa Uludağ University. In production: DevOps, MLOps and computer vision at the edge.</p>
+    </div>
+  </section>
+
+  <section id="background">
+    <div class="wrap">
+      <div class="sh"><h2>Background</h2></div>
+      <p class="background body">B.Sc. Electrical and Electronics Engineering, Bursa Uludağ University. M.Sc. in Computer Engineering, in progress: started at Yıldız Technical University, now continuing at Bursa Uludağ University. In production: DevOps, MLOps and computer vision at the edge.</p>
     </div>
   </section>
 

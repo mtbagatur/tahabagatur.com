@@ -13,13 +13,13 @@ const HOMES = [
     path: '/', lang: 'en', start: '05:30 day starts',
     still: 'A ruler of the day in Bursa, 00 to 24. My day starts at 05:30.',
     live: (t) => `A ruler of the day in Bursa, 00 to 24. My day starts at 05:30. It is ${t} in Bursa now.`,
-    figure: '7,565 / 123 / 6', words: /would have asked.*would have denied/,
+    figure: '7,565 commands audited', words: /123 would have asked, 6 would have been denied/,
   },
   {
     path: '/tr/', lang: 'tr', start: '05:30 gün başlar',
     still: "Bursa'da günün cetveli, 00'dan 24'e. Günüm 05:30'da başlar.",
     live: (t) => `Bursa'da günün cetveli, 00'dan 24'e. Günüm 05:30'da başlar. Şu an Bursa'da saat ${t}.`,
-    figure: '7.565 / 123 / 6', words: /sorulurdu.*engellenirdi/,
+    figure: '7.565 komut denetlendi', words: /123 komutta sorulurdu, 6 komut engellenirdi/,
   },
 ];
 

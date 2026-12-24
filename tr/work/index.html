@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Platform Engineer (DevOps / MLOps) · Taha Bagatur</title>
-<meta name="description" content="Taha Bagatur. Üretimdeki yapay zekâ sistemlerini ve altındaki altyapıyı kuruyor ve işletiyorum — LLM sunumu, RAG hatları, Kubernetes kümeleri, gözlemlenebilirlik ve uç GPU filoları.">
+<meta name="description" content="Taha Bagatur. Üretimdeki yapay zekâ sistemlerini ve altındaki altyapıyı kuruyor ve işletiyorum — LLM sunumu, RAG hatları, Kubernetes kümeleri, gözlemlenebilirlik ve sahadaki GPU cihazları.">
 <meta name="author" content="Taha Bagatur">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#edf8fb" media="(prefers-color-scheme: light)">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Taha Bagatur">
 <meta property="og:title" content="Platform Engineer (DevOps / MLOps) · Taha Bagatur">
-<meta property="og:description" content="Üretimdeki yapay zekâ sistemlerini ve altındaki altyapıyı kuruyor ve işletiyorum — LLM sunumu, RAG hatları, Kubernetes kümeleri, gözlemlenebilirlik ve uç GPU filoları.">
+<meta property="og:description" content="Üretimdeki yapay zekâ sistemlerini ve altındaki altyapıyı kuruyor ve işletiyorum — LLM sunumu, RAG hatları, Kubernetes kümeleri, gözlemlenebilirlik ve sahadaki GPU cihazları.">
 <meta property="og:url" content="https://tahabagatur.com/tr/work/">
 <meta property="og:image" content="https://tahabagatur.com/og/tr/work.png?v=6">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Platform Engineer (DevOps / MLOps)">
-<meta name="twitter:description" content="Üretimdeki yapay zekâ sistemlerini ve altındaki altyapıyı kuruyor ve işletiyorum — LLM sunumu, RAG hatları, Kubernetes kümeleri, gözlemlenebilirlik ve uç GPU filoları.">
+<meta name="twitter:description" content="Üretimdeki yapay zekâ sistemlerini ve altındaki altyapıyı kuruyor ve işletiyorum — LLM sunumu, RAG hatları, Kubernetes kümeleri, gözlemlenebilirlik ve sahadaki GPU cihazları.">
 <meta name="twitter:image" content="https://tahabagatur.com/og/tr/work.png?v=6">
 <meta name="twitter:image:alt" content="Platform Engineer (DevOps / MLOps)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -70,9 +70,9 @@
     <div class="wrap">
       <p class="eyebrow">Bursa · UTC+3</p>
       <h1>Yapay zekâyı üretimde çalıştırır, <em>dürüst</em> tutarım.</h1>
-      <p class="lede">Platform mühendisiyim. Üretimdeki yapay zekânın altındaki sistemleri kurup işletiyorum: LLM sunumu, RAG hatları, Kubernetes, gözlemlenebilirlik ve uç GPU filoları. Bu sayfalar saha defterim: kök nedenine indiğim vakalar, kısa notlar, küçük araçlar.</p>
+      <p class="lede">Platform mühendisiyim. Üretimdeki yapay zekânın altındaki sistemleri kurup işletiyorum: LLM sunumu, RAG hatları, Kubernetes, gözlemlenebilirlik ve sahadaki GPU cihazları. Bu sayfalar saha defterim: kök nedenine indiğim vakalar, kısa notlar, küçük araçlar.</p>
       <div class="cta"><a class="btn" href="#ask">Bana danış <span aria-hidden="true">→</span></a><a class="cta-alt" href="#cases">ya da vakaları oku ↓</a></div>
-      <div class="ledger"><a href="/tr/work/slow-llm-prefill"><b>180 / 0</b><span>onaylı yük testinde istek / hata; <i>LLM gecikmesinin</i> gerçek nedenini buldu</span></a><a href="https://github.com/mtbagatur/bekci#readme" target="_blank" rel="noopener" aria-describedby="newtab-hint"><b>7.565 / 123 / 6</b><span>yeniden oynatılan kabuk komutu / sorulurdu / engellenirdi: <i>Bekçi</i>, kodlama ajanlarımın 7 gününü denetledi</span></a><a href="/tr/notes/red-team-my-own-rag-bot"><b>7 / 10</b><span>kendi <i>RAG botumda</i> işe yarayan saldırı ve onları durduran</span></a></div>
+      <div class="ledger"><a href="/tr/work/slow-llm-prefill"><b>180 istek, 0 hata</b><span>onaylı yük testi; <i>LLM gecikmesinin</i> gerçek nedenini buldu</span></a><a href="https://github.com/mtbagatur/bekci#readme" target="_blank" rel="noopener" aria-describedby="newtab-hint"><b>7.565 komut denetlendi</b><span><i>Bekçi</i>, kodlama ajanlarımın 7 gününü yeniden oynattı: 123 komutta sorulurdu, 6 komut engellenirdi</span></a><a href="/tr/notes/red-team-my-own-rag-bot"><b>10 saldırıdan 7'si geçti</b><span>kendi <i>RAG botumda</i>; onları neyin durdurduğu da yazıyor</span></a></div>
     </div>
   </div>
 
@@ -80,7 +80,7 @@
     <div class="wrap">
       <div class="sh"><h2>Üretim vakaları</h2><p class="lead">Belirtiden ölçülmüş kanıta giden üretim arızaları ve ödünleşimler.</p></div>
       <div class="case-grid body">
-        <a class="case-card" href="/tr/work/slow-llm-prefill"><h3>Yavaş LLM yanıtları: tedarikçinin çözümü yanlış bileşeni hedefliyordu</h3><p>Gecikme yetkilendirme replikalarından değil, tek GPU'daki uzun prompt prefill'den. 180 istek, 0 hata.</p><span class="go">Vakayı oku →</span></a>
+        <a class="case-card" href="/tr/work/slow-llm-prefill"><h3>Yavaş LLM yanıtları: tedarikçinin çözümü yanlış bileşeni hedefliyordu</h3><p>Gecikme yetkilendirme replikalarından değil, tek GPU'daki uzun prompt prefill'den.</p><span class="go">Vakayı oku →</span></a>
         <a class="case-card" href="/tr/work/gpu-node-nvme-hang"><h3>Tekrarlayan GPU düğümü kesintisinin kaynağı: sessizce takılan bir NVMe diski</h3><p>Prometheus, çekirdek ve BMC logları, dakika dakika.</p><span class="go">Vakayı oku →</span></a>
         <a class="case-card" href="/tr/work/agentless-monitoring-bridge"><h3>Tedarikçinin yönettiği bir yapay zekâ platformunu ajan kurmadan izlemek</h3><p>SSH üzerinden salt okunur federation köprüsü. ~25.000 → ~1.900 seri.</p><span class="go">Vakayı oku →</span></a>
         <a class="case-card" href="/tr/work/dns-migration-decision"><h3>Alan adı genelinde DNS taşıması, kanıta dayanarak kararlaştırıldı</h3><p>Üç yol, açık ödünleşimler, sıfır kesinti.</p><span class="go">Vakayı oku →</span></a>
@@ -105,7 +105,7 @@
       <div class="sh"><h2>Küçük araçlar</h2><p class="lead">Kendi yazıp kullandığım açık kaynak araçlar; rakamlar her birinin README'sinde.</p></div>
       <ul class="repos body">
         <li><a href="https://github.com/mtbagatur/ulak" rel="noopener">ulak</a><p>Kodlama ajanlarına telefondan yanıt verirsin, makineni teslim etmeden. Sen okurken soru değiştiyse dokunuşun reddedilir. Her gönderimde 700'den fazla test koşar.</p></li>
-        <li><a href="https://github.com/mtbagatur/bekci" rel="noopener">bekci</a><p>Kodlama ajanı riskli bir komut çalıştırmadan önce sorar. Kendi ajanlarımın bir haftası yeniden oynatıldı: 7.565 komut, 123'ünde soracaktı, 6'sını durduracaktı.</p></li>
+        <li><a href="https://github.com/mtbagatur/bekci" rel="noopener">bekci</a><p>Kodlama ajanı riskli bir komut çalıştırmadan önce sorar. Kendi ajanlarımın bir haftasında denendi.</p></li>
         <li><a href="https://github.com/mtbagatur/redteam-check" rel="noopener">redteam-check</a><p>Test ortamındaki bir sohbet botuna, gerçek kullanıcılardan önce 40 farklı saldırı dener. Ürün sahibinin okuyabileceği bir rapor ve CI'ın sürümü durdurabileceği bir test dosyası verir.</p></li>
         <li><a href="https://github.com/mtbagatur/open-ops-lab" rel="noopener">open-ops-lab</a><p>Bir alarm yağmurunu tek olaya ve önerilen bir sonraki adıma çeviren Kubernetes laboratuvarı. Doğrulanan koşuda 3 alarm tek olay oldu.</p></li>
         <li><a href="https://github.com/mtbagatur/llm-serving-loadlab" rel="noopener">llm-serving-loadlab</a><p>Yavaş LLM yanıtlarının uzun istemden mi yoksa yükten mi geldiğini ayırır. İkinci kopya, 8 paralel istekte işlem hacmini 1,49 kat artırdı.</p></li>
@@ -119,7 +119,13 @@
     <div class="wrap">
       <div class="sh"><h2>Konuşmalar ve bildiriler</h2><p class="lead">Gerçek zamanlı bilgisayarlı görü üzerine üç konferans bildirisi. İkisini kürsüde kendim sundum. ICOLES 2023'te oturumları yönettim.</p></div>
       <ul class="talklist body"><li><span class="when mono">Kas 2024</span><div><p class="ttl" lang="en"><a href="https://www.researchgate.net/publication/387802832_Preprocessing_Optimization_for_Enhanced_Real-Time_Detection_and_Tracking_in_Vision_Systems" rel="noopener">Preprocessing Optimization for Enhanced Real-Time Detection and Tracking in Vision Systems</a></p><p class="where"><a href="https://doi.org/10.61150/gedikyay.2401" rel="noopener">ICAIS 2024</a> · İstanbul · konuşmacı</p></div></li><li><span class="when mono">Kas 2023</span><div><p class="ttl" lang="en"><a href="https://www.researchgate.net/publication/376237600_An_Efficient_Framework_for_Real-Time_Age_and_Gender_Detection_Using_Deep_Learning_Techniques" rel="noopener">An Efficient Framework for Real-Time Age and Gender Detection Using Deep Learning Techniques</a></p><p class="where">ICOLES 2023 · Antalya · ortak yazar</p></div></li><li><span class="when mono">Kas 2023</span><div><p class="ttl" lang="en"><a href="https://www.researchgate.net/publication/374166581_Design_and_Performance_Analysis_of_Deep_Learning-Based_People_Detection_from_Top-View_Images" rel="noopener">Design and Performance Analysis of Deep Learning-Based People Detection from Top-View Images</a></p><p class="where">ICOLES 2023 · Antalya · konuşmacı</p></div></li></ul>
-      <p class="background body"><span class="k mono">Eğitim</span> Elektrik-Elektronik Mühendisliği lisans, Bursa Uludağ Üniversitesi. Bilgisayar Mühendisliği yüksek lisans: Yıldız Teknik Üniversitesi'nde başladı, Bursa Uludağ Üniversitesi'nde devam ediyor. Sahada: DevOps, MLOps ve uçta bilgisayarlı görü.</p>
+    </div>
+  </section>
+
+  <section id="background">
+    <div class="wrap">
+      <div class="sh"><h2>Geçmiş</h2></div>
+      <p class="background body">Elektrik-Elektronik Mühendisliği lisans, Bursa Uludağ Üniversitesi. Bilgisayar Mühendisliği yüksek lisans: Yıldız Teknik Üniversitesi'nde başladı, Bursa Uludağ Üniversitesi'nde devam ediyor. Sahada: DevOps, MLOps ve uçta bilgisayarlı görü.</p>
     </div>
   </section>
 

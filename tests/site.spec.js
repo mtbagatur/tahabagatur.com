@@ -382,13 +382,13 @@ test('the home pages are about the person: no work sections, and the work page i
     expect(await page.locator('main section').evaluateAll((els) => els.map((e) => e.id))).toEqual(['curiosity', 'agents', 'breath', 'letter', 'contact']);
     await expect(page.locator('h1')).toHaveText(p === '/' ? 'I’m Taha. An engineer who thinks in stories.' : 'Ben Taha. Hikâyelerle düşünen bir mühendis.');
     await expect(page.locator('.home-hero .lede')).toHaveText(p === '/' ? 'I look for the math in stories, and the story in math.' : 'Hikâyede matematiği, matematikte hikâyeyi ararım.');
-    // The headline says who; below it nothing talks about the job.
-    const body = (await page.locator('main').innerText()).replace(await page.locator('h1').innerText(), '');
+    // The headline says who; below it nothing talks about the job, except the one link that leads to it.
+    const body = (await page.locator('main').innerText()).replace(await page.locator('h1').innerText(), '').replace(await page.locator('.home-hero .cta-alt').innerText(), '');
     expect(body).not.toMatch(/engineer|mühendis|devops|mlops|kubernetes|LLM|\bRAG\b|\bCV\b/i);
     await expect(page.locator('a[href="/cv.pdf"]')).toHaveCount(0);
     // The only way to the work page from the body sits beside the main button.
     await expect(page.locator('main a[href*="/work/"]')).toHaveCount(1);
-    await expect(page.locator(`.home-hero .cta a.btn + a.cta-alt[href="${p}work/"]`)).toHaveText(p === '/' ? 'or see my work →' : 'ya da işlerime bak →');
+    await expect(page.locator(`.home-hero .cta a.btn + a.cta-alt[href="${p}work/"]`)).toHaveText(p === '/' ? 'or see my engineering work →' : 'ya da mühendislik işlerime bak →');
     // In the menu it reads like the other items: same size, same colour.
     const menu = await page.locator('header nav a').evaluateAll((els) => els.map((a) => { const c = getComputedStyle(a); return c.fontSize + ' ' + c.color; }));
     expect(new Set(menu).size).toBe(1);
@@ -396,8 +396,8 @@ test('the home pages are about the person: no work sections, and the work page i
     expect(await page.locator('main a[href*="/notes/"]').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual([`${p}notes/bekci-agent-security`]);
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(1); // the plain address; the letter is a form now
     await expect(page.locator(`header nav a.work[href="${p}work/"]`)).toHaveCount(1);
-    // Search keeps a thread to the work while the page itself stays personal.
-    expect(await page.locator('meta[name="description"]').getAttribute('content')).toMatch(p === '/' ? /engineer.*tahabagatur\.com\/work\// : /mühendis.*tahabagatur\.com\/tr\/work\//);
+    // The search snippet says what the page says: the headline and the line under it.
+    expect(await page.locator('meta[name="description"]').getAttribute('content')).toBe(p === '/' ? "I'm Taha, an engineer who thinks in stories. I look for the math in stories, and the story in math." : 'Ben Taha, hikâyelerle düşünen bir mühendis. Hikâyede matematiği, matematikte hikâyeyi ararım.');
     const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
     expect(ld).toContain('"jobTitle":"Engineer"');
     expect(ld).toContain(`"url":"${BASE_ORIGIN}${p}work/"`);
