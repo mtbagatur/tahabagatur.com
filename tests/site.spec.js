@@ -9,6 +9,7 @@ const BASE_ORIGIN = 'https://tahabagatur.com';
 
 const BILINGUAL_PAIRS = [
   ['/', '/tr/'],
+  ['/curiosity/', '/tr/curiosity/'],
   ['/notes/', '/tr/notes/'],
   ['/notes/red-team-my-own-rag-bot', '/tr/notes/red-team-my-own-rag-bot'],
   ['/notes/parallel-ai-sessions', '/tr/notes/parallel-ai-sessions'],
@@ -405,24 +406,24 @@ test('the home pages are about the person: no work sections, and the work page i
   }
 });
 
-test('the film and the game are shown on the home pages, not tucked into the footer', async ({ page }) => {
+test('the home pages invite to the curiosity page: its four stories by name, no film frames; the game keeps its own scene', async ({ page }) => {
   for (const p of ['/', '/tr/']) {
     await page.goto(p);
-    await expect(page.locator(`#curiosity a[href="${p}film/algorithm/"]`)).toHaveCount(1);
+    const invite = page.locator('#curiosity');
+    await expect(invite.locator('h2')).toHaveText(p === '/' ? 'Curiosity' : 'Merak');
+    await expect(invite.locator('.lead')).toHaveText(p === '/' ? 'Every story has its math, and all math has its story.' : 'Her hikâyenin bir matematiği, her matematiğin bir hikâyesi var.');
+    expect(await invite.locator('a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual([...['film', 'square', 'bridges', 'again'].map((id) => `${p}curiosity/#${id}`), `${p}curiosity/`]);
+    await expect(invite.locator('img, video, canvas, .shelf')).toHaveCount(0);
     await expect(page.locator(`#breath a.btn[href="https://kiris.tahabagatur.com/${p === '/' ? 'en/' : ''}"]`)).toHaveCount(1);
     await expect(page.locator('#agents h2 .gloss')).toHaveText('Divan');
     await expect(page.locator('footer a')).toHaveCount(0);
-    for (const img of await page.locator('main .still img').all()) {
-      await img.scrollIntoViewIfNeeded();
-      await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
-    }
   }
 });
 
 test('the bookshelf line under the film links to the book and the shop, in a new tab', async ({ page }) => {
   for (const p of ['/', '/tr/']) {
-    await page.goto(p);
-    const links = page.locator('#curiosity .shelf a');
+    await page.goto(`${p}curiosity/`);
+    const links = page.locator('#film .shelf a');
     await expect(links).toHaveCount(2);
     expect(await links.evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual([
       'https://mtbagatur.gumroad.com/l/algebra-al-khwarizmi',
@@ -443,14 +444,15 @@ test('the bookshelf line under the film links to the book and the shop, in a new
 
 test('the whole film block is one link, named by its title and the words that invite you to watch', async ({ page }) => {
   for (const p of ['/', '/tr/']) {
-    await page.goto(p);
-    await expect(page.locator('#curiosity .film a')).toHaveCount(1);
+    await page.goto(`${p}curiosity/`);
+    await expect(page.locator('#film .film a')).toHaveCount(1);
     const title = await page.locator('.film-title a').innerText();
     // Voice control users say what they see: "Watch the film" belongs to the link's name, the arrow does not.
     const cta = (await page.locator('#film-cta').innerText()).replace('→', '').trim();
     await expect(page.getByRole('link', { name: `${title} ${cta}`, exact: true })).toHaveCount(1);
     for (const frame of await page.locator('.frames .still').all()) {
       await frame.scrollIntoViewIfNeeded();
+      await expect.poll(() => frame.locator('img').evaluate((i) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
       const hit = await frame.evaluate((el) => {
         const r = el.getBoundingClientRect();
         return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).closest('a')?.getAttribute('href');
@@ -799,8 +801,8 @@ test.describe('11. Top bar is the same on every page', () => {
   };
   const WORK_EXTRA = { en: 'Talks→/work/#speaking', tr: 'Konuşmalar→/tr/work/#speaking' };
   const HOME_MENU = {
-    en: ['Curiosity→/#curiosity', 'Agents→/#agents', 'Breath→/#breath', 'Hello→/#contact', 'Work→/work/'],
-    tr: ['Merak→/tr/#curiosity', 'Ajanlar→/tr/#agents', 'Nefes→/tr/#breath', 'Selam→/tr/#contact', 'İş→/tr/work/'],
+    en: ['Curiosity→/curiosity/', 'Agents→/#agents', 'Breath→/#breath', 'Hello→/#contact', 'Work→/work/'],
+    tr: ['Merak→/tr/curiosity/', 'Ajanlar→/tr/#agents', 'Nefes→/tr/#breath', 'Selam→/tr/#contact', 'İş→/tr/work/'],
   };
 
   test('every page carries the M mark and the shared section menu', async ({ page }) => {
@@ -814,7 +816,7 @@ test.describe('11. Top bar is the same on every page', () => {
         menu: [...document.querySelectorAll('header nav a')].map((a) => `${a.textContent.trim()}→${a.getAttribute('href')}`),
       }));
       const lang = p.startsWith('/tr/') ? 'tr' : 'en';
-      const isHome = p === '/' || p === '/tr/';
+      const isHome = ['/', '/tr/', '/curiosity/', '/tr/curiosity/'].includes(p); // the personal pages share one menu
       const isWork = p === '/work/' || p === '/tr/work/';
       const want = isHome ? HOME_MENU[lang] : isWork ? [...MENU[lang].slice(0, 2), WORK_EXTRA[lang], MENU[lang][2]] : MENU[lang];
       if (bar.brand !== 'Taha Bagatur' || !bar.mark || JSON.stringify(bar.menu) !== JSON.stringify(want)) {
@@ -832,7 +834,7 @@ test.describe('12. Section menu on phones', () => {
     const stray = [];
     for (const width of [320, 360, 375, 414]) {
       await page.setViewportSize({ width, height: 800 });
-      for (const p of ['/', '/tr/', '/work/', '/tr/work/', '/notes/', '/tr/notes/', '/tr/logs/canary/', '/404']) {
+      for (const p of ['/', '/tr/', '/curiosity/', '/tr/curiosity/', '/work/', '/tr/work/', '/notes/', '/tr/notes/', '/tr/logs/canary/', '/404']) {
         await page.goto(p);
         await page.evaluate(() => document.fonts.ready);
         const rows = await page.evaluate(() => {
@@ -849,7 +851,7 @@ test.describe('12. Section menu on phones', () => {
 test.describe('13. Touch targets', () => {
   // A finger needs about 44px. Checked the way a finger meets the page: the points 21px above,
   // below, left and right of a control's centre must still land on that control.
-  const TOUCH_PAGES = ['/', '/tr/', '/work/', '/tr/work/', '/notes/gpu-persistence-mode', '/tr/work/slow-llm-prefill', '/tr/logs/canary/', '/404', '/live/'];
+  const TOUCH_PAGES = ['/', '/tr/', '/curiosity/', '/tr/curiosity/', '/work/', '/tr/work/', '/notes/gpu-persistence-mode', '/tr/work/slow-llm-prefill', '/tr/logs/canary/', '/404', '/live/'];
   const touchPage = async (browser, baseURL, width) => {
     const context = await browser.newContext({ baseURL, viewport: { width, height: 800 }, hasTouch: true, isMobile: true });
     const page = await context.newPage();

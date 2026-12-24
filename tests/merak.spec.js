@@ -1,0 +1,203 @@
+// @ts-check
+// /curiosity/: the three things to try, by mouse, finger and keyboard, up to the end of each.
+const { test, expect } = require('@playwright/test');
+const AxeBuilder = require('@axe-core/playwright').default;
+
+const PAGES = ['/curiosity/', '/tr/curiosity/'];
+const tr = (p) => p.startsWith('/tr/');
+const bridge = (page, uc, i = 0) => page.locator(`.kopru[data-uc="${uc}"]`).nth(i);
+const land = (page, id) => page.locator(`.kara[data-yer="${id}"]`);
+// SVG groups are pressed with a real click in the middle of what is drawn.
+const press = async (loc) => { await loc.scrollIntoViewIfNeeded(); await loc.click(); };
+
+test.beforeEach(async ({ page }) => {
+  page.on('pageerror', (e) => { throw e; });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+});
+
+for (const p of PAGES) {
+  test(`${p}: every story has its lesson, today, a worked answer and sources`, async ({ page }) => {
+    await page.goto(p);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('main section > .wrap h2')).toHaveCount(4);
+    for (const id of ['square', 'bridges', 'again']) {
+      const s = page.locator(`#${id}`);
+      await expect(s.locator('.ders')).toHaveCount(1);
+      await expect(s.locator('.bugun')).toContainText(tr(p) ? 'Bugün:' : 'Today:');
+      expect(await s.locator('.kaynak a[target="_blank"]').count()).toBeGreaterThan(0);
+      await s.locator('summary').click();
+      await expect(s.locator('details p').first()).toBeVisible();
+    }
+    for (const id of await page.locator('.yol a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))) await expect(page.locator(id)).toHaveCount(1);
+  });
+
+  test(`${p}: the square is completed by tapping, and starts over`, async ({ page }) => {
+    await page.goto(p);
+    const svg = page.locator('.kare'), parts = page.locator('.kare .parca'), say = page.locator('#kare-durum');
+    await expect(svg).toHaveAttribute('data-adim', '0');
+    await expect(parts.nth(2)).toBeHidden();
+    await press(parts.nth(0));
+    await expect(svg).toHaveAttribute('data-adim', '1');
+    await press(parts.nth(1));
+    await expect(say).toContainText('25');
+    await press(parts.nth(2));
+    await expect(svg).toHaveAttribute('data-adim', '3');
+    await expect(say).toContainText(/x\s=\s3/);
+    // What is drawn is the sum: one square, 8 units of 36 on each side.
+    const box = await svg.evaluate((s) => {
+      const r = [...s.querySelectorAll('.yuz')].map((e) => e.getBoundingClientRect()), k = s.getBoundingClientRect().width / 516;
+      return [Math.max(...r.map((b) => b.right)) - Math.min(...r.map((b) => b.left)), Math.max(...r.map((b) => b.bottom)) - Math.min(...r.map((b) => b.top))].map((v) => Math.round(v / k / 36));
+    });
+    expect(box).toEqual([8, 8]);
+    await page.locator('#kare-bastan').click();
+    await expect(svg).toHaveAttribute('data-adim', '0');
+  });
+
+  test(`${p}: the seven bridges end stuck, the numbers say why, the eighth bridge makes the walk`, async ({ page }) => {
+    await page.goto(p);
+    const say = page.locator('#kopru-durum'), why = page.locator('#kopru-neden');
+    await press(bridge(page, 'k a'));
+    await expect(say).toContainText(tr(p) ? 'Önce' : 'first');
+    await press(land(page, 'k'));
+    await press(bridge(page, 'd g'));
+    await expect(say).toContainText(tr(p) ? 'bağlı değil' : 'does not touch');
+    for (const b of [['k a', 0], ['k a', 1], ['k d', 0], ['a d', 0], ['a g', 0], ['a g', 1]]) await press(bridge(page, b[0], b[1]));
+    await expect(say).toContainText(tr(p) ? '6 köprü geçtin, 1 köprü kaldı' : '6 bridges crossed, 1 left');
+    await expect(page.locator('.kopru[aria-pressed="true"]')).toHaveCount(6);
+    await why.click();
+    await expect(page.locator('.derece')).toHaveText(['3', '5', '3', '3']);
+    await expect(page.locator('.derece.tek')).toHaveCount(4);
+    await why.click();
+    await expect(page.locator('.derece')).toHaveText(['4', '5', '4', '3']);
+    await expect(page.locator('.derece.tek')).toHaveText(['5', '3']);
+    await press(land(page, 'a'));
+    for (const b of [['k a', 0], ['k a', 1], ['a d', 0], ['k d', 0], ['k d', 1], ['d g', 0], ['a g', 0], ['a g', 1]]) await press(bridge(page, b[0], b[1]));
+    await expect(say).toContainText(tr(p) ? 'Oldu' : 'Done');
+    await expect(page.locator('.kopru[aria-pressed="true"]')).toHaveCount(8);
+    await why.click();
+    await expect(page.locator('.kopru:visible')).toHaveCount(7);
+  });
+
+  test(`${p}: ten rounds against tit for tat`, async ({ page }) => {
+    await page.goto(p);
+    const say = page.locator('#oyun-durum'), share = page.locator('#oyun-paylas'), keep = page.locator('#oyun-sakla'), again = page.locator('#oyun-bastan');
+    const score = async () => [await page.locator('.toplam-ben').textContent(), await page.locator('.toplam-o').textContent()].map(Number);
+    const play = async (moves) => { for (const m of moves) await (m === 's' ? share : keep).click(); };
+    await play('ssssssssss');
+    expect(await score()).toEqual([30, 30]);
+    await expect(say).toContainText(tr(p) ? 'Kimse kimseyi yenmedi' : 'Nobody beat anybody');
+    await expect(page.locator('.cubuk')).toHaveCount(20);
+    await expect(share).toHaveAttribute('aria-disabled', 'true');
+    await share.click({ force: true });
+    await expect(page.locator('.cubuk')).toHaveCount(20);
+    await again.click();
+    await play('kkkkkkkkkk');
+    expect(await score()).toEqual([14, 9]);
+    await expect(say).toContainText('30–30');
+    await again.click();
+    // It answers a kept move once, then forgets.
+    await play('sksss');
+    expect(await score()).toEqual([3 + 5 + 0 + 3 + 3, 3 + 0 + 5 + 3 + 3]);
+    await again.click();
+    await play('sssssssssk');
+    expect(await score()).toEqual([32, 27]);
+    await expect(say).toContainText(tr(p) ? 'Son elde sakladın' : 'last round');
+  });
+
+  test(`${p}: without the script the stories, the finished square and the answers are there`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto(p);
+    await expect(page.locator('.kare .kose')).toBeVisible();
+    await expect(page.locator('.derece')).toHaveCount(4);
+    await expect(page.locator('main button:visible')).toHaveCount(0);
+    await expect(page.locator('#again .hikaye')).toBeVisible();
+    for (const s of await page.locator('.son summary').all()) await s.click();
+    await expect(page.locator('.son details p:visible')).toHaveCount(12);
+    await context.close();
+  });
+
+  for (const scheme of /** @type {const} */ (['light', 'dark'])) {
+    test(`${p}: no accessibility findings once everything has been played (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+      await page.goto(p);
+      for (const i of [0, 1, 2]) await press(page.locator('.kare .parca').nth(i));
+      await page.locator('#kopru-neden').click();
+      await press(land(page, 'a'));
+      await press(bridge(page, 'a d'));
+      for (let i = 0; i < 10; i++) await page.locator(i % 3 ? '#oyun-paylas' : '#oyun-sakla').click();
+      for (const s of await page.locator('summary').all()) await s.click();
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    });
+  }
+
+  test(`${p}: nothing spills over and the drawings stay finger-sized on a 320px touch screen`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL, viewport: { width: 320, height: 700 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.goto(p);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#kopru-neden').tap();
+    await page.locator('#kopru-neden').tap();
+    const m = await page.evaluate(() => {
+      const w = innerWidth;
+      const spill = [...document.querySelectorAll('main text, main p, main h1, main h2, main button, main a, main .kopru')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.right > w + 0.5 || r.left < -0.5); }).map((e) => e.textContent.trim().slice(0, 30));
+      const small = [...document.querySelectorAll('main .kopru, main .parca, main .dugmeler button')].map((e) => { const r = e.getBoundingClientRect(); return Math.min(r.width, r.height); });
+      const words = [...document.querySelectorAll('main svg text')].map((e) => parseFloat(getComputedStyle(e).fontSize) * e.ownerSVGElement.getScreenCTM().a);
+      return { wide: document.documentElement.scrollWidth, w, spill, small: Math.min(...small), words: Math.min(...words) };
+    });
+    expect(m.wide).toBeLessThanOrEqual(m.w);
+    expect(m.spill).toEqual([]);
+    expect(m.small, 'smallest control in px').toBeGreaterThanOrEqual(36);
+    expect(m.words, 'smallest word in a drawing, in px').toBeGreaterThanOrEqual(11.5);
+    await context.close();
+  });
+}
+
+test('the strips can be dragged: near its place a piece snaps in, elsewhere it goes back', async ({ page }) => {
+  await page.goto('/curiosity/');
+  const svg = page.locator('.kare'), strip = page.locator('.kare .parca').first();
+  await svg.scrollIntoViewIfNeeded();
+  const k = (await svg.boundingBox()).width / 516;
+  const drag = async (dx, dy) => {
+    const b = await strip.locator('.yuz').boundingBox();
+    await page.mouse.move(b.x + 20, b.y + 20);
+    await page.mouse.down();
+    await page.mouse.move(b.x + 20 + dx * k, b.y + 20 + dy * k, { steps: 6 });
+    await page.mouse.up();
+  };
+  const home = await strip.locator('.yuz').boundingBox();
+  await drag(20, 190);
+  await expect(svg).toHaveAttribute('data-adim', '0');
+  expect((await strip.locator('.yuz').boundingBox()).x).toBeCloseTo(home.x, 0);
+  await drag(-190, 25);
+  await expect(svg).toHaveAttribute('data-adim', '1');
+  expect((await strip.locator('.yuz').boundingBox()).x).toBeCloseTo(home.x - 222 * k, 0);
+});
+
+test('everything works from the keyboard, and says what it is', async ({ page }) => {
+  await page.goto('/curiosity/');
+  const parts = page.getByRole('button', { name: /strip|corner/ });
+  for (const i of [0, 1, 2]) { await parts.nth(i).focus(); await page.keyboard.press(i % 2 ? 'Space' : 'Enter'); }
+  await expect(page.locator('#kare-durum')).toContainText(/x\s=\s3/);
+  await expect(parts.nth(2)).toHaveAccessibleName('25: corner, 5 by 5, in place');
+  await page.getByRole('button', { name: 'North', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Bridge, north to east' }).focus();
+  await page.keyboard.press('Space');
+  await expect(page.locator('#kopru-durum')).toContainText('1 bridge crossed');
+  await page.getByRole('button', { name: 'Share', exact: true }).focus();
+  for (let i = 0; i < 10; i++) await page.keyboard.press('Enter');
+  await expect(page.locator('#oyun-durum')).toContainText('30–30');
+  await expect(page.locator('#oyun-paylas')).toBeFocused();
+  await expect(page.locator('.oyun-cizim')).toHaveAccessibleName(/You 30, the other 30/);
+});
+
+test('the page sets no cookie, stores nothing and calls no one else', async ({ page, context }) => {
+  const away = [];
+  page.on('request', (r) => { if (!/^(data:|http:\/\/127\.0\.0\.1)/.test(r.url())) away.push(r.url()); });
+  await page.goto('/curiosity/');
+  await page.locator('#oyun-paylas').click();
+  expect(away).toEqual([]);
+  expect(await context.cookies()).toEqual([]);
+  expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+});

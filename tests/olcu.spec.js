@@ -3,7 +3,7 @@
 // (the comfortable 45-75 range) and 95% of full lines hold 80 or fewer (WCAG 1.4.8).
 const { test, expect } = require('@playwright/test');
 
-const PAGES = ['/', '/tr/', '/notes/', '/tr/notes/',
+const PAGES = ['/', '/tr/', '/curiosity/', '/tr/curiosity/', '/notes/', '/tr/notes/',
   '/notes/bekci-agent-security', '/notes/gpu-persistence-mode', '/notes/mlops-reference-setup', '/notes/parallel-ai-sessions',
   '/notes/red-team-my-own-rag-bot', '/work/slow-llm-prefill', '/work/gpu-node-nvme-hang', '/work/agentless-monitoring-bridge',
   '/work/dns-migration-decision', '/tr/notes/bekci-agent-security', '/tr/work/slow-llm-prefill', '/tr/notes/parallel-ai-sessions'];
