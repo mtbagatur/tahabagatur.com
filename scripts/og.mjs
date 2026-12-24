@@ -28,6 +28,7 @@ const KICKERS = [
   ['logs/jetson-', 'BUILD LOG', 'KURULUM KAYDI'],
   ['logs/', 'LOG', 'KAYIT'],
   ['film/', 'SHORT FILM IN CODE', 'KODLA KISA FİLM'],
+  ['curiosity/', 'STORIES AND THEIR MATH', 'HİKÂYE VE MATEMATİK'],
 ];
 
 function walk(dir, out = []) {

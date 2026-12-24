@@ -1,0 +1,129 @@
+/* /curiosity/: four stories, three of them to try by hand. The drawings are made of their own math:
+   a square cut to scale, a town as lands and bridges, points as bars. Colours are the site's roles. */
+.merak-hero{padding:clamp(48px,7vw,88px) 0 clamp(48px,7vw,80px)}
+.merak-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px 48px;align-items:end}
+.merak-hero h1{font-size:clamp(48px,7.4vw,92px);line-height:1;letter-spacing:-.025em;margin:0;font-variation-settings:"opsz" 60}
+.merak-hero .lede{margin:20px 0 0;max-width:26ch;font-size:20px;color:var(--ink)}
+.merak section{scroll-margin-top:0}
+.merak .film-title{font-size:clamp(28px,3.4vw,42px)}
+.merak .hikaye p{margin:0 0 14px;max-width:50ch;font-size:18px;color:var(--muted)}
+.merak .hikaye p:last-child{margin-bottom:0}
+.merak .part{align-items:start}
+.tint{background:var(--paper-2)}
+
+/* Every drawing: the figure, one line that says what just happened, the controls. */
+.dene{margin:0;min-width:0}
+.dene svg{display:block;width:100%;height:auto;overflow:visible;-webkit-user-select:none;user-select:none}
+.dene text{font-family:var(--serif);fill:var(--ink);pointer-events:none}
+.durum{margin:18px 0 0;min-height:3.3em;font-size:18px;line-height:1.5;color:var(--ink);max-width:46ch}
+.dugmeler{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sec{font:500 15px var(--sans);min-height:46px;padding:11px 20px;border-radius:999px;border:1px solid var(--zer);background:transparent;color:var(--ink)}
+.sec[aria-disabled=true]{opacity:.45;cursor:default}
+.sec.ana{background:var(--vurgu);border-color:var(--vurgu);color:var(--dugme-ustu)}
+html:not(.js) .yalniz-js{display:none}
+.dene [role=button]{cursor:pointer;outline:none}
+.dene .halka{fill:none;stroke:none;pointer-events:none}
+.dene [role=button]:focus-visible .halka{stroke:var(--lal);stroke-width:4}
+
+/* The close of each story: the one lesson, where it meets today, the worked answer, the sources. */
+.son{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 48px;margin-top:clamp(36px,5vw,60px);padding-top:24px;border-top:1px solid var(--line)}
+.son .ders{margin:0;font:400 clamp(22px,2.3vw,28px)/1.3 var(--serif);letter-spacing:-.01em;max-width:24ch;text-wrap:balance}
+.son .bugun{margin:0;max-width:50ch;color:var(--muted);font-size:17px}
+.son .bugun b{font-weight:500;color:var(--ink)}
+.son .kaynak{margin:12px 0 0;font-size:14px;color:var(--faint);max-width:58ch}
+.son .priv{font-size:16px;max-width:52ch;margin-top:10px}
+.son .priv p{margin:8px 0}
+
+/* 1. The square */
+.kare-izgara{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px 48px;align-items:start}
+.kare-izgara h2{font-size:clamp(36px,4.8vw,56px);line-height:1.04;letter-spacing:-.02em;margin:0;font-variation-settings:"opsz" 60}
+.yer{display:block;margin:12px 0 24px;font:400 12.5px/1.4 var(--mono);letter-spacing:.02em;color:var(--faint)}
+.part .yer{margin-bottom:0}
+.kare text{font-size:28px;text-anchor:middle;dominant-baseline:central}
+.kare .olcu-yazi{font-size:22px;fill:var(--muted)}
+.kare .yuva{fill:none;stroke:var(--zer);stroke-width:1.4;stroke-dasharray:4 6}
+.kare .parca rect.yuz{fill:color-mix(in oklch,var(--zer) 20%,var(--bg));stroke:var(--zer);stroke-width:1.4}
+.kare .asil rect.yuz{fill:color-mix(in oklch,var(--zer) 42%,var(--bg))}
+.kare .kose rect.yuz{fill:color-mix(in oklab,var(--lal) 30%,var(--bg));stroke:var(--lal)}
+.kare .kose-yuva{stroke:var(--lal)}
+.kare .birim{stroke:var(--ink);stroke-width:1;opacity:.28;fill:none;pointer-events:none}
+.js .kare .birim,.js .kare .kose,.js .kare .kose-yuva{opacity:0}
+.js .kare .kose{visibility:hidden}
+.js .kare[data-adim="2"] :is(.kose,.kose-yuva),.js .kare[data-adim="3"] :is(.kose,.kose-yuva){opacity:1;visibility:visible}
+.js .kare[data-adim="3"] .birim{opacity:.28}
+.kare .parca[role=button]{touch-action:none;cursor:grab}
+.kare .parca.tasiniyor{cursor:grabbing}
+.kare .parca.yerinde{cursor:default}
+
+/* 2. The bridges */
+.kopru-izgara{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+.harita .yuz{fill:var(--bg)}
+.harita .alan{fill:transparent}
+.harita .sahil{fill:none;stroke:var(--zer);stroke-width:1.4}
+.harita .akis{fill:none;stroke:var(--zer);stroke-width:1;opacity:.4;stroke-dasharray:18 14}
+.harita .kopru line{stroke:var(--ink);stroke-width:12}
+.harita .kopru line.ic{stroke:var(--bg);stroke-width:7}
+.harita .kopru .vurus{fill:transparent}
+.harita .kopru[aria-pressed=true] line.ic{stroke:var(--lal)}
+.harita .kopru[aria-pressed=true] line{stroke:var(--lal)}
+.harita .kopru.yeni line{stroke:var(--lal)}
+.harita .kopru.yeni line.ic{stroke:var(--bg)}
+.harita .kopru.yeni[aria-pressed=true] line.ic{stroke:var(--lal)}
+.harita .iz{fill:none;stroke:var(--lal);stroke-width:2.5;stroke-dasharray:3 7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.harita text{font-size:24px;dominant-baseline:central;paint-order:stroke;stroke:var(--bg);stroke-width:8;stroke-linejoin:round}
+.harita .derece{font-size:44px;fill:var(--muted)}
+.harita .derece.tek{fill:var(--lal)}
+.js .harita:not(.sayili) .derece{opacity:0}
+.harita .yuru{fill:var(--lal);pointer-events:none}
+html:not(.js) .harita .yuru,.harita .yuru[hidden],.harita .kopru[hidden]{display:none}
+.harita .nokta{fill:var(--bg);stroke:var(--zer);stroke-width:1.6}
+
+/* 3. Meeting again */
+.oyun{margin-top:clamp(28px,4vw,44px)}
+.oyun .eksen{stroke:var(--zer);stroke-width:1.4}
+.oyun .bekler{fill:var(--bg);stroke:var(--zer);stroke-width:1.4}
+.oyun .cubuk{stroke-width:2}
+.oyun .ben{fill:var(--lal);stroke:var(--lal)}
+.oyun .o{fill:var(--zer);stroke:var(--zer)}
+.oyun .cubuk.sakla{fill:var(--bg)}
+.oyun text{font-size:20px;text-anchor:end}
+.oyun .toplam{font-size:46px}
+.oyun .kim{fill:var(--muted)}
+.oyun-alt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 48px;align-items:start;margin-top:8px}
+.oyun-alt .lejant{margin:22px 0 0;font-size:14px;color:var(--faint);max-width:36ch}
+.home .veda-bolum{padding:clamp(28px,4vw,44px) 0}
+.merak .veda{margin:0;font-size:18px}
+.merak .veda a{display:inline-block;padding:10px 0;text-decoration-color:var(--lal);text-underline-offset:4px}
+
+@media (max-width:900px){
+  .kopru-izgara{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .merak-hero .wrap,.kare-izgara,.son,.oyun-alt{grid-template-columns:minmax(0,1fr)}
+  .oyun-alt .lejant{order:2;margin-top:4px}
+  .part .yer{margin-bottom:12px}
+  /* The drawings shrink with the screen; their words must not. */
+  .kare text{font-size:36px}
+  .kare .olcu-yazi{font-size:32px}
+  .harita text{font-size:34px}
+  .harita .derece{font-size:56px}
+  .oyun text{font-size:30px}
+  .oyun .toplam{font-size:54px}
+}
+@media (hover:hover) and (pointer:fine){
+  .harita .kopru:hover line.ic{stroke:color-mix(in oklch,var(--lal) 45%,var(--bg))}
+  .harita .kopru[aria-pressed=true]:hover line.ic{stroke:var(--lal)}
+  .sec.ana:hover{background:var(--vurgu)}
+  .sec[aria-disabled=true]:hover{background:transparent;border-color:var(--zer)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .kare .parca:not(.tasiniyor){transition:transform 300ms cubic-bezier(.77,0,.175,1),opacity 200ms ease}
+  .js .kare .birim{transition:opacity 500ms ease 250ms}
+  .js .harita .yuru{transition:transform 320ms cubic-bezier(.77,0,.175,1)}
+  .js .harita .derece{transition:opacity 200ms ease}
+  .oyun .cubuk{animation:cubuk 220ms var(--ease-out)}
+  @keyframes cubuk{from{opacity:0;transform:scaleY(.9)}}
+  .oyun .cubuk{transform-box:view-box;transform-origin:0 130px}
+}
+@media (prefers-reduced-motion:reduce){.sec{transition:none}}
+@media print{.yalniz-js,.dugmeler,.durum{display:none}}
