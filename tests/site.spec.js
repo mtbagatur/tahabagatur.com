@@ -1148,3 +1148,32 @@ test.describe('16. Printing', () => {
     });
   }
 });
+
+test('the work page matches the GitHub profile: how I work, six pinned projects, roles on the cases, the same papers', async ({ page }) => {
+  const PINNED = ['bekci', 'redteam-check', 'ulak', 'llm-prod-readiness-kit', 'llm-serving-loadlab', 'open-ops-lab'];
+  for (const [p, role] of [['/work/', 'My role'], ['/tr/work/', 'Benim rolüm']]) {
+    await page.goto(p);
+    const how = page.locator('#how .ilke > li');
+    await expect(how).toHaveCount(3);
+    for (let i = 0; i < 3; i++) await expect(how.nth(i).locator('a[href]')).toHaveCount(1);
+    await expect(page.locator('#how a[href*="bekci#011-9-dec-2026"]')).toHaveCount(1);
+    const cards = page.locator('#projects .proje > li');
+    await expect(cards).toHaveCount(6);
+    expect(await cards.locator('h3 a').allTextContents()).toEqual(PINNED);
+    for (let i = 0; i < 6; i++) {
+      await expect(cards.nth(i).locator('img, .pano table')).toHaveCount(1);
+      await expect(cards.nth(i).locator('.olcu b')).toHaveCount(1);
+    }
+    for (const img of await cards.locator('img').all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate(i => i.complete && i.naturalWidth)).toBeGreaterThan(0);
+      expect(await img.getAttribute('alt')).toBeTruthy();
+    }
+    await expect(page.locator('#projects .trset a[href*="tr-chatbot-redteam"]')).toHaveCount(2);
+    await expect(page.locator('#cases .case-card .rol .k')).toHaveText(Array(4).fill(role), { ignoreCase: true });
+    await expect(page.locator('#speaking .talklist li')).toHaveCount(3);
+    await expect(page.locator('#speaking a[href="https://doi.org/10.61150/gedikyay.2401"]')).toHaveCount(1);
+    const html = await page.content();
+    expect(html).not.toMatch(/pusula|bagatur\.io/i);
+  }
+});
