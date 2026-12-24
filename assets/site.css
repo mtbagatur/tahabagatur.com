@@ -334,6 +334,7 @@ nav.me a{color:var(--ink)}
 .play circle{fill:#040e2a;stroke:#ef9b50;stroke-width:1.5}
 .play path{fill:#ef9b50}
 .film-text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 48px;align-items:baseline;margin-top:24px}
+.aside.shelf{margin-left:calc((100% - 48px) / 2.2 + 48px)}
 .film-title{margin:0;font:400 clamp(24px,2.6vw,32px)/1.15 var(--serif);letter-spacing:-.01em;text-wrap:balance}
 .film-title a{text-decoration-color:transparent;text-underline-offset:5px}
 .film-title a::after{content:"";position:absolute;inset:0} /* the whole film block opens the film */
@@ -356,6 +357,7 @@ nav.me a{color:var(--ink)}
 .breath-text p{margin:16px 0 28px;color:var(--muted);font-size:18px;max-width:34ch}
 @media (max-width:720px){
   .part,.film-text{grid-template-columns:minmax(0,1fr)}
+  .aside.shelf{margin-left:0}
   .frames{--g:10px;grid-template-columns:1fr 1fr;grid-template-rows:auto}
   .frames .still:first-child{grid-row:auto;grid-column:span 2}
   .play{left:14px;bottom:14px;width:48px;height:48px}

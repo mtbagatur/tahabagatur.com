@@ -432,6 +432,12 @@ test('the bookshelf line under the film links to the book and the shop, in a new
       await expect(a).toHaveAttribute('target', '_blank');
       await expect(a).toHaveAttribute('rel', /noopener/);
     }
+    // It sits in the film's text column, under the words about the film, on wide screens and on phones.
+    for (const width of [1440, 1024, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      const [shelf, desc] = await page.evaluate(() => ['.shelf', '.film-desc'].map((q) => Math.round(document.querySelector(q).getBoundingClientRect().left)));
+      expect(shelf, `at ${width}px`).toBe(desc);
+    }
   }
 });
 
