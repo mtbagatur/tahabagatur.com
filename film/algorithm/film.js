@@ -497,7 +497,7 @@ function setMute(m){muted=m;if(ac)AU.out.gain.setTargetAtTime(m?0:.9,ac.currentT
 $('bStart').onclick=play;$('bPlay').onclick=()=>playing?pause():play();
 $('bRe').onclick=$('bAgain').onclick=()=>{seek(0);play()};
 $('bSnd').onclick=()=>setMute(!muted);
-$('bLang').onclick=()=>{lang=lang==='tr'?'en':'tr';history.replaceState(null,'',(lang==='tr'?'/tr':'')+'/film/algorithm/');$('home').href=lang==='tr'?'/tr/':'/';buildText();layout();dirty=true};
+$('bLang').onclick=()=>{lang=lang==='tr'?'en':'tr';history.replaceState(null,'',(lang==='tr'?'/tr':'')+'/film/algorithm/');$('home').href=(lang==='tr'?'/tr':'')+'/curiosity/';buildText();layout();dirty=true};
 const dlg=$('dlg');$('bSrc').onclick=$('bSrc2').onclick=()=>{if(playing)pause();dlg.showModal()};$('bClose').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 cv.onclick=()=>{if(!started)return;playing?pause():play()};
 const pg=$('prog');function pgSeek(e){const r=pg.getBoundingClientRect();started=true;uiState();seek((e.clientX-r.left)/r.width*DUR)}

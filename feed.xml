@@ -5,7 +5,15 @@
   <id>https://tahabagatur.com/notes/</id>
   <link rel="self" type="application/atom+xml" href="https://tahabagatur.com/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://tahabagatur.com/notes/"/>
-  <updated>2026-11-25T00:00:00Z</updated>
+  <updated>2026-12-24T00:00:00Z</updated>
+  <entry>
+    <title>Curiosity: four short stories with the math inside them</title>
+    <id>https://tahabagatur.com/curiosity/</id>
+    <link rel="alternate" type="text/html" href="https://tahabagatur.com/curiosity/"/>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-24T00:00:00Z</updated>
+    <summary>A film, a square with a missing corner, seven bridges, and a game you play again and again. Three of them are yours to try.</summary>
+  </entry>
   <entry>
     <title>NVIDIA persistence mode: what it changes for GPU containers</title>
     <id>https://tahabagatur.com/notes/gpu-persistence-mode</id>

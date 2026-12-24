@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tahabagatur.com/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tahabagatur.com/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tahabagatur.com/tr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tahabagatur.com/"/>
   </url>
   <url>
     <loc>https://tahabagatur.com/tr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tahabagatur.com/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tahabagatur.com/tr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tahabagatur.com/"/>
@@ -205,15 +205,29 @@
     <lastmod>2026-11-23</lastmod>
   </url>
   <url>
+    <loc>https://tahabagatur.com/curiosity/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tahabagatur.com/curiosity/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tahabagatur.com/tr/curiosity/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tahabagatur.com/curiosity/"/>
+  </url>
+  <url>
+    <loc>https://tahabagatur.com/tr/curiosity/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tahabagatur.com/curiosity/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tahabagatur.com/tr/curiosity/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tahabagatur.com/curiosity/"/>
+  </url>
+  <url>
     <loc>https://tahabagatur.com/film/algorithm/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tahabagatur.com/film/algorithm/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tahabagatur.com/tr/film/algorithm/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tahabagatur.com/film/algorithm/"/>
   </url>
   <url>
     <loc>https://tahabagatur.com/tr/film/algorithm/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://tahabagatur.com/film/algorithm/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://tahabagatur.com/tr/film/algorithm/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tahabagatur.com/film/algorithm/"/>
