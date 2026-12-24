@@ -95,7 +95,7 @@ export function sayfa(dil, baslik, govdeHtml, durum = 200) {
 <meta name="color-scheme" content="light dark">
 <title>${kacir(baslik)} · Taha Bagatur</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css?v=20261224b">
+<link rel="stylesheet" href="/assets/site.css?v=20261224c">
 <script src="/assets/tema.js"></script>
 </head>
 <body>

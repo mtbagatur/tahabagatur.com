@@ -2,7 +2,7 @@
 // Home signature: the day ruler in the hero. The Bekci figure stands in the proof ledger of the work page.
 const { test, expect } = require('@playwright/test');
 
-// Bursa is UTC+3 all year.
+// Türkiye is UTC+3 all year.
 const bursa = (hhmm) => {
   const [h, m] = hhmm.split(':').map(Number);
   return new Date(Date.UTC(2026, 11, 7, h - 3, m));
@@ -11,24 +11,24 @@ const bursa = (hhmm) => {
 const HOMES = [
   {
     path: '/', lang: 'en', start: '05:30 day starts',
-    still: 'A ruler of the day in Bursa, 00 to 24. My day starts at 05:30.',
-    live: (t) => `A ruler of the day in Bursa, 00 to 24. My day starts at 05:30. It is ${t} in Bursa now.`,
+    still: 'A ruler of my day, 00 to 24. My day starts at 05:30.',
+    live: (t) => `A ruler of my day, 00 to 24. My day starts at 05:30. It is ${t} now (UTC+3).`, now: 'now',
     figure: '7,565 commands audited', words: /123 would have asked, 6 would have been denied/,
   },
   {
     path: '/tr/', lang: 'tr', start: '05:30 gün başlar',
-    still: "Bursa'da günün cetveli, 00'dan 24'e. Günüm 05:30'da başlar.",
-    live: (t) => `Bursa'da günün cetveli, 00'dan 24'e. Günüm 05:30'da başlar. Şu an Bursa'da saat ${t}.`,
+    still: "Günümün cetveli, 00'dan 24'e. Günüm 05:30'da başlar.",
+    live: (t) => `Günümün cetveli, 00'dan 24'e. Günüm 05:30'da başlar. Şu an saat ${t} (UTC+3).`, now: 'şimdi',
     figure: '7.565 komut denetlendi', words: /123 komutta sorulurdu, 6 komut engellenirdi/,
   },
 ];
 
-/** Opens a home page at a given Bursa time and waits until the now-mark has settled. */
+/** Opens a home page at a given time in Türkiye and waits until the now-mark has settled. */
 async function openAt(page, path, hhmm) {
   await page.clock.setFixedTime(bursa(hhmm));
   await page.goto(path);
   const now = page.locator('.gun-mark.now');
-  await expect(now).toHaveText(`Bursa ${hhmm}`);
+  await expect(now).toHaveText(new RegExp(`^(now|şimdi) ${hhmm}$`));
   await now.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
 }
 
@@ -41,7 +41,7 @@ const shareOfRuler = (page, mark) => page.evaluate((sel) => {
 
 for (const home of HOMES) {
   test.describe(`Home signature (${home.lang})`, () => {
-    test('the day ruler marks 05:30 and the current time in Bursa', async ({ page }) => {
+    test('the day ruler marks 05:30 and the current time', async ({ page }) => {
       await openAt(page, home.path, '13:00');
       await expect(page.locator('.home-hero .gun-rule')).toBeVisible();
       await expect(page.locator('.gun-hours .gun-start')).toHaveText(home.start);
@@ -54,9 +54,9 @@ for (const home of HOMES) {
     test('the now-mark follows the clock', async ({ page }) => {
       await page.clock.install({ time: bursa('13:00') });
       await page.goto(home.path);
-      await expect(page.locator('.gun-mark.now')).toHaveText('Bursa 13:00');
+      await expect(page.locator('.gun-mark.now')).toHaveText(`${home.now} 13:00`);
       await page.clock.fastForward('02:30:00');
-      await expect(page.locator('.gun-mark.now')).toHaveText('Bursa 15:30');
+      await expect(page.locator('.gun-mark.now')).toHaveText(`${home.now} 15:30`);
       expect(await shareOfRuler(page, '.gun-mark.now')).toBeCloseTo(15.5 / 24, 2);
       await expect(page.getByRole('img', { name: home.live('15:30'), exact: true })).toBeVisible();
     });
@@ -127,7 +127,7 @@ for (const home of HOMES) {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.clock.setFixedTime(bursa('13:00'));
       await page.goto(home.path);
-      await expect(page.locator('.gun-mark.now')).toHaveText('Bursa 13:00');
+      await expect(page.locator('.gun-mark.now')).toHaveText(`${home.now} 13:00`);
       expect(await page.locator('.gun-mark.now').evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
     });
 
@@ -144,7 +144,7 @@ for (const home of HOMES) {
       page.on('pageerror', (e) => noise.push(`pageerror: ${e.message}`));
       const response = await page.goto(home.path);
       expect(response.headers()['content-security-policy']).toContain("script-src 'self'");
-      await expect(page.locator('.gun-mark.now')).toHaveText(/^Bursa \d\d:\d\d$/);
+      await expect(page.locator('.gun-mark.now')).toHaveText(new RegExp(`^${home.now} \\d\\d:\\d\\d$`));
       // No inline style attributes in the markup: the ruler works under a stricter style policy too.
       await expect(page.locator('.home-hero .gun [style]:not(.gun-mark.now)')).toHaveCount(0);
       expect(noise).toEqual([]);

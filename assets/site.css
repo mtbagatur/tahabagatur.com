@@ -262,11 +262,11 @@ code{font-family:var(--mono);font-size:14px;background:var(--paper-2);padding:1p
 .ledger{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr);border-top:1px solid var(--zer);border-bottom:1px solid var(--line);margin-top:clamp(48px,7vw,80px)}
 .ledger a{display:block;text-decoration:none;padding:20px 20px 22px 0;min-width:0}
 .ledger a+a{padding-left:20px;border-left:1px solid var(--line)}
-.ledger b{display:block;white-space:nowrap;font:400 clamp(28px,3vw,38px)/1 var(--serif);letter-spacing:-.01em;font-variation-settings:"opsz" 48;font-variant-numeric:lining-nums tabular-nums}
+.ledger b{display:block;text-wrap:balance;overflow-wrap:break-word;font:400 clamp(24px,2.3vw,32px)/1.1 var(--serif);letter-spacing:-.01em;font-variation-settings:"opsz" 48;font-variant-numeric:lining-nums tabular-nums}
 .ledger span{display:block;margin-top:10px;color:var(--muted);font-size:14px;line-height:1.45}
 .ledger i{font-style:normal;white-space:nowrap;color:var(--lal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px} /* the link is not told by colour alone */
 /* ---------- Day ruler (home hero) ----------
-   The chart's scale bar, in time: 24 hours in Bursa, the 05:30 start of my day and the time now
+   The chart's scale bar, in time: 24 hours (UTC+3), the 05:30 start of my day and the time now
    (assets/vakit.js). Zer draws the chart and lal marks what is measured, as in the rest of the hero.
    It stays a block of its own: joined to the ledger it would read as a time axis for the figures. */
 .home-hero{--gun-gap:clamp(64px,5.2vw,76px);--gun-ledger:clamp(36px,3vw,44px)}
