@@ -5,6 +5,9 @@ compatibility_date = "2026-10-19"
 
 [vars]
 SITE_URL = "https://tahabagatur.com"
+SMTP_HOST = "smtp.zoho.eu"
+SMTP_PORT = "465"
+SMTP_KULLANICI = "taha@tahabagatur.com"
 
 # Monthly letter sign-ups (EU jurisdiction). Schema: db/abone.sql
 [[d1_databases]]
