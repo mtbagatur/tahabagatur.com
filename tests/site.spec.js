@@ -394,8 +394,8 @@ test('the home pages are about the person: no work sections, and the work page i
     expect(new Set(menu).size).toBe(1);
     // One note is linked: how the agents stay safe, from the Divan.
     expect(await page.locator('main a[href*="/notes/"]').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual([`${p}notes/bekci-agent-security`]);
-    // The plain address, and the letter's address with its subject (the sign-up form waits for its backend).
-    expect(await page.locator('a[href^="mailto:"]').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual([`mailto:taha@tahabagatur.com?subject=${p === '/' ? 'letter' : 'mektup'}`, 'mailto:taha@tahabagatur.com']);
+    // Two plain addresses: under the sign-up form for those who would rather write, and in the contact part.
+    expect(await page.locator('a[href^="mailto:"]').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual(['mailto:taha@tahabagatur.com', 'mailto:taha@tahabagatur.com']);
     await expect(page.locator(`header nav a.work[href="${p}work/"]`)).toHaveCount(1);
     // The search snippet says what the page says: the headline and the line under it.
     expect(await page.locator('meta[name="description"]').getAttribute('content')).toBe(p === '/' ? "I'm Taha, an engineer who thinks in stories. I look for the math in stories, and the story in math." : 'Ben Taha, hikâyelerle düşünen bir mühendis. Hikâyede matematiği, matematikte hikâyeyi ararım.');
@@ -553,29 +553,57 @@ test.describe('6. Bottom-of-page account links open in a new tab', () => {
   });
 });
 
-test.describe('6b. The letter: an e-mail to write, no form until the list has a backend', () => {
-  // The sign-up form and its privacy note are hidden (not commented out) until D1, the HMAC key and SMTP are set up.
-  // functions/api/ stays, unreachable from the pages; bringing the form back is a revert of this one commit.
-  for (const [p, name, word] of [['/', 'Travel with me', 'letter'], ['/tr/', 'Yol arkadaşım ol', 'mektup']]) {
-    test(`${p}: the first button leads to the letter, and the letter says when it starts and where to write`, async ({ page }) => {
+test.describe('6b. The letter: a plain form, no script and no cookie', () => {
+  for (const [p, name, dil, email, ad, btn] of [['/', 'Travel with me', 'en', 'E-mail', 'Name (optional)', 'Join by e-mail'], ['/tr/', 'Yol arkadaşım ol', 'tr', 'E-posta', 'Ad (isteğe bağlı)', 'E-postayla katıl']]) {
+    test(`${p}: the first button leads to the letter, and the letter is a labelled form that posts to the list`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(p);
       const first = page.locator('.home-hero .btn');
       await expect(first).toBeInViewport({ ratio: 1 });
       await first.click();
       await expect(page.getByRole('heading', { name, level: 2 })).toBeInViewport();
-      await expect(page.locator('#letter form, #letter details, #letter input')).toHaveCount(0);
-      expect(await page.content()).not.toContain('/api/abone');
-      const yaz = page.locator('#letter .yaz');
-      await expect(yaz).toContainText(p === '/' ? 'First letter: January 2027.' : 'İlk mektup: Ocak 2027.');
-      await expect(yaz.locator('a')).toHaveAttribute('href', `mailto:taha@tahabagatur.com?subject=${word}`);
-      await expect(yaz.locator('a')).toBeVisible();
-      // No promise of a confirmation link or an unsubscribe link that nothing sends yet.
-      await expect(page.locator('#letter')).not.toContainText(p === '/' ? /confirm|one-click/i : /onay|tek tık/i);
+      const form = page.locator('#letter form.abone');
+      await expect(form).toHaveAttribute('method', 'post');
+      await expect(form).toHaveAttribute('action', '/api/abone');
+      await expect(form.locator('input[name="dil"]')).toHaveValue(dil);
+      // Found by their visible labels; the address is required and typed as e-mail, the name is not.
+      const adres = page.getByLabel(email, { exact: true });
+      await expect(adres).toHaveAttribute('type', 'email');
+      await expect(adres).toHaveAttribute('required', '');
+      await expect(adres).toHaveAttribute('autocomplete', 'email');
+      await expect(page.getByLabel(ad, { exact: true })).not.toHaveAttribute('required', '');
+      await expect(page.getByRole('button', { name: btn })).toBeVisible();
+      // The honeypot is in the form but out of sight, out of the tab order and hidden from screen readers.
+      const bal = form.locator('input[name="web"]');
+      await expect(bal).toHaveAttribute('tabindex', '-1');
+      await expect(form.locator('.bal')).toHaveAttribute('aria-hidden', 'true');
+      expect(await bal.evaluate((el) => { const r = el.getBoundingClientRect(); return r.right < 0 || r.width <= 1; })).toBe(true);
+      // An empty address is stopped by the browser; nothing is sent.
+      let sent = false;
+      page.on('request', (r) => { if (r.url().includes('/api/abone')) sent = true; });
+      await page.getByRole('button', { name: btn }).click();
+      expect(sent).toBe(false);
+      expect(await adres.evaluate((el) => el.validity.valueMissing)).toBe(true);
+      // The letter is monthly: no start date on the page. Writing instead is optional and needs no code word.
+      await expect(page.locator('#letter')).not.toContainText(/20\d\d|January|Ocak/);
+      await expect(page.locator('#letter .yaz a')).toHaveAttribute('href', 'mailto:taha@tahabagatur.com');
+      // No mailto draft, and no cookie.
+      await expect(page.locator('#letter a[href^="mailto:"][href*="subject="]')).toHaveCount(0);
       expect(await page.context().cookies()).toEqual([]);
-      // One column on a phone: the sentence sits below the heading, and nothing runs off the side.
+      // One column on a phone: the sentence sits below the heading, and the two fields stack.
       expect(await page.evaluate(() => document.querySelector('.letter-text').getBoundingClientRect().top - document.querySelector('.letter-head').getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(0);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+      const [e1, e2] = await form.locator('.alan').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top));
+      expect(e2).toBeGreaterThan(e1);
+    });
+
+    test(`${p}: the privacy note says where the list lives and how long`, async ({ page }) => {
+      await page.goto(p);
+      const note = page.locator('#letter .priv');
+      await note.locator('summary').click();
+      await expect(note).toContainText('Cloudflare D1');
+      await expect(note).toContainText(dil === 'tr' ? '7 gün' : '7 days');
+      await expect(note).toContainText('6698');
+      await expect(note).not.toContainText(dil === 'tr' ? 'iletin' : 'message if');
     });
 
     test(`${p}: the time on the ruler stays clear of the button above it`, async ({ page }) => {
@@ -638,6 +666,20 @@ test.describe('7. Touch feedback and wide tables', () => {
       await expect(page.locator('#agents')).toHaveCount(0);
       await expect(page.locator('header nav a[href$="#agents"]')).toHaveCount(0);
       await expect(page.locator('h1')).toBeInViewport();
+    }
+  });
+
+  test('the privacy note opens in place and names where the address is kept', async ({ page }) => {
+    for (const [p, name] of [['/', 'Privacy note'], ['/tr/', 'Kişisel veri notu']]) {
+      await page.goto(p);
+      const note = page.locator('#letter details');
+      await expect(note.locator('li').first()).toBeHidden();
+      await page.getByText(name, { exact: true }).focus();
+      await page.keyboard.press('Enter');
+      // Who, what, why, basis, where, against abuse, how long, rights.
+      await expect(note.locator('li')).toHaveCount(8);
+      await expect(note).toContainText('Zoho');
+      await expect(note).toContainText('taha@tahabagatur.com');
     }
   });
 });
