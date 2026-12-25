@@ -454,7 +454,7 @@ test('the whole film block is one link, named by its title and the words that in
     await expect(page.locator('#film img, #film video, #film picture')).toHaveCount(0);
     expect(await page.content()).not.toContain('/assets/img/film-');
     const hit = await page.locator('#film .film').evaluate((el) => {
-      el.scrollIntoView({ block: 'center' });
+      el.scrollIntoView({ block: 'center', behavior: 'instant' });
       const r = el.getBoundingClientRect();
       return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).closest('a')?.getAttribute('href');
     });

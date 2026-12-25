@@ -1,4 +1,4 @@
-/* /curiosity/: four stories, three of them to try by hand. The drawings are made of their own math:
+/* /curiosity/: one walk in eight stops, each with one thing to try by hand. The drawings are made of their own math:
    a square cut to scale, a town as lands and bridges, points as bars. Colours are the site's roles. */
 .merak-hero{padding:clamp(48px,7vw,88px) 0 clamp(48px,7vw,80px)}
 .merak-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px 48px;align-items:end}
@@ -33,6 +33,80 @@ html:not(.js) .yalniz-js{display:none}
 .son .kaynak{margin:12px 0 0;font-size:14px;color:var(--faint);max-width:58ch}
 .son .priv{font-size:16px;max-width:52ch;margin-top:10px}
 .son .priv p{margin:8px 0}
+
+/* One walk: a question closes each stop, and the stone turns into the shape of the next one. */
+.merak-hero .soru{margin:18px 0 0;max-width:30ch;font-size:18px;color:var(--muted)}
+.gecis{display:grid;justify-items:center;text-align:center;margin:clamp(48px,7vw,88px) 0 0}
+.gecis::before{content:"";height:clamp(40px,6vw,72px);border-left:1px dashed var(--zer)}
+.gecis svg{width:104px;height:104px;overflow:visible}
+.gecis path{fill:color-mix(in oklab,var(--lal) 26%,var(--bg));stroke:var(--lal);stroke-width:1.8;stroke-linejoin:round}
+.gecis p{margin:18px 0 0;font:400 clamp(24px,2.9vw,36px)/1.25 var(--serif);letter-spacing:-.01em;max-width:24ch;text-wrap:balance}
+.durak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px 48px;align-items:start}
+.durak h2{font-size:clamp(36px,4.8vw,56px);line-height:1.04;letter-spacing:-.02em;margin:0;font-variation-settings:"opsz" 60}
+.merak #film{margin-top:clamp(36px,5vw,60px);padding-top:28px;border-top:1px solid var(--line)}
+.merak #film .shelf{margin-bottom:0}
+.kapanis{margin:clamp(48px,7vw,88px) auto 0;text-align:center;font:400 clamp(26px,3.4vw,42px)/1.25 var(--serif);letter-spacing:-.015em;max-width:24ch;text-wrap:balance}
+.vurus{fill:transparent}
+
+/* A stone and a sheep */
+.suru .cim{fill:none;stroke:var(--zer);stroke-width:1.4}
+.suru .koyun .yun{fill:var(--bg);stroke:var(--zer);stroke-width:1.8}
+.suru .koyun .bas{fill:var(--zer);stroke:var(--zer)}
+.suru .koyun .ayak{stroke:var(--zer);stroke-width:2.6;stroke-linecap:round}
+.suru .koyun[aria-pressed=true] .yun{fill:color-mix(in oklch,var(--zer) 24%,var(--bg))}
+.suru .tas{pointer-events:none}
+.suru .tas path{fill:var(--lal)}
+.suru .tas[role=button]{pointer-events:auto}
+.suru[data-adim="7"] .tas[role=button] path{stroke:var(--lal);stroke-width:7;stroke-opacity:.35}
+.suru .kayip{opacity:0}
+.suru .kayip.geldi{opacity:1}
+html:not(.js) .suru .kayip{display:none}
+
+/* From stones to digits */
+.basamak .yuz{fill:var(--bg);stroke:var(--zer);stroke-width:1.4}
+.basamak text{text-anchor:middle}
+.basamak .ad{font-size:18px;fill:var(--muted)}
+.basamak .rakam{font-size:64px;dominant-baseline:central}
+.basamak .dolu .yuz{stroke:var(--lal);stroke-width:2.4}
+.basamak .dolu .rakam{fill:var(--lal)}
+.basamak .boncuk{fill:var(--zer);pointer-events:none}
+.basamak .boncuk.iki{fill:var(--lal)}
+.basamak .gitti{opacity:0}
+
+/* Four cards */
+.kartlar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kart{position:relative;aspect-ratio:5/7;display:grid;place-content:center;gap:6px;justify-items:center;padding:10px 6px;border:1.5px solid var(--zer);border-radius:10px;background:var(--bg);color:var(--ink);font:400 clamp(34px,4.6vw,58px)/1 var(--serif);cursor:pointer}
+.kart[aria-pressed=true]{border-color:var(--lal);box-shadow:inset 0 0 0 2px var(--lal)}
+.kart .arka:empty{display:none}
+.kart.acik{cursor:default}
+.kart.acik .on{font-size:.5em;color:var(--muted)}
+.kart.gerek{background:color-mix(in oklab,var(--lal) 18%,var(--bg))}
+.sozlu .kart{font:500 16px/1.3 var(--sans);text-align:center}
+.sozlu .kart.acik .on{font-size:14px;font-weight:400}
+
+/* Switches and lamps */
+.devre .tel{fill:none;stroke:var(--zer);stroke-width:2}
+.devre .tel.acik{stroke:var(--lal);stroke-width:4}
+.devre .kapi{fill:var(--bg);stroke:var(--zer);stroke-width:1.4}
+.devre text{font-size:24px;text-anchor:middle;dominant-baseline:central}
+.devre .yuva{fill:var(--bg);stroke:var(--zer);stroke-width:1.8}
+.devre .topuz{fill:var(--zer)}
+.devre [aria-checked=true] .yuva{fill:color-mix(in oklab,var(--lal) 26%,var(--bg));stroke:var(--lal)}
+.devre [aria-checked=true] .topuz{fill:var(--lal);transform:translateX(42px)}
+.devre .cam{fill:var(--bg);stroke:var(--zer);stroke-width:1.8}
+.devre .ampul text{font-size:34px}
+.devre .isik,.sinir .isik{fill:var(--vurgu);opacity:0}
+.devre .yanik .isik{opacity:.22}
+.devre .yanik .cam{fill:color-mix(in oklab,var(--vurgu) 55%,var(--bg));stroke:var(--lal)}
+
+/* The stone that is left */
+.sinir .cember{fill:color-mix(in oklch,var(--zer) 12%,var(--bg));stroke:var(--zer);stroke-width:1.8}
+.sinir .ic{fill:var(--zer)}
+.sinir .cumle path{fill:var(--lal);transform:scale(1.5)}
+.sinir text{font-size:20px;text-anchor:middle;fill:var(--muted)}
+.sinir[data-hal="1"] .cember{stroke:var(--lal);stroke-width:3;stroke-dasharray:14 12}
+.sinir[data-hal="1"] .ic{opacity:.35}
+.sinir[data-hal="2"] .cumle .isik{opacity:.3}
 
 /* 1. The square */
 .kare-izgara{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px 48px;align-items:start}
@@ -99,7 +173,7 @@ html:not(.js) .harita .yuru,.harita .yuru[hidden],.harita .kopru[hidden]{display
   .kopru-izgara{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:720px){
-  .merak-hero .wrap,.kare-izgara,.son,.oyun-alt{grid-template-columns:minmax(0,1fr)}
+  .merak-hero .wrap,.durak,.kare-izgara,.son,.oyun-alt{grid-template-columns:minmax(0,1fr)}
   .oyun-alt .lejant{order:2;margin-top:4px}
   .part .yer{margin-bottom:12px}
   /* The drawings shrink with the screen; their words must not. */
@@ -109,6 +183,12 @@ html:not(.js) .harita .yuru,.harita .yuru[hidden],.harita .kopru[hidden]{display
   .harita .derece{font-size:56px}
   .oyun text{font-size:30px}
   .oyun .toplam{font-size:54px}
+  .basamak .ad{font-size:28px}
+  .devre text{font-size:30px}
+  .sinir text{font-size:30px}
+  .kartlar{gap:8px}
+  .kartlar.sozlu{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .sozlu .kart{aspect-ratio:auto;min-height:92px}
 }
 @media (hover:hover) and (pointer:fine){
   .harita .kopru:hover line.ic{stroke:color-mix(in oklch,var(--lal) 45%,var(--bg))}
@@ -121,6 +201,12 @@ html:not(.js) .harita .yuru,.harita .yuru[hidden],.harita .kopru[hidden]{display
   .js .kare .birim{transition:opacity 500ms ease 250ms}
   .js .harita .yuru{transition:transform 320ms cubic-bezier(.77,0,.175,1)}
   .js .harita .derece{transition:opacity 200ms ease}
+  .js .suru .tas{transition:transform 420ms cubic-bezier(.77,0,.175,1)}
+  .js .suru .kayip{transition:opacity 500ms ease}
+  .js .basamak .boncuk{transition:transform 420ms cubic-bezier(.77,0,.175,1),opacity 260ms ease 160ms}
+  .js .devre .topuz{transition:transform 180ms var(--ease-out)}
+  .js .devre :is(.isik,.cam){transition:opacity 180ms ease,fill 180ms ease}
+  .js .sinir .cumle{transition:transform 520ms cubic-bezier(.77,0,.175,1)}
   .oyun .cubuk{animation:cubuk 220ms var(--ease-out)}
   @keyframes cubuk{from{opacity:0;transform:scaleY(.9)}}
   .oyun .cubuk{transform-box:view-box;transform-origin:0 130px}

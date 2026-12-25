@@ -19,8 +19,8 @@ for (const p of PAGES) {
   test(`${p}: every story has its lesson, today, a worked answer and sources`, async ({ page }) => {
     await page.goto(p);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('main section > .wrap h2')).toHaveCount(4);
-    for (const id of ['square', 'bridges', 'again']) {
+    await expect(page.locator('main section > .wrap h2')).toHaveCount(8);
+    for (const id of ['stone', 'digits', 'square', 'bridges', 'cards', 'lamps', 'again', 'open']) {
       const s = page.locator(`#${id}`);
       await expect(s.locator('.ders')).toHaveCount(1);
       await expect(s.locator('.bugun')).toContainText(tr(p) ? 'Bugün:' : 'Today:');
@@ -113,7 +113,7 @@ for (const p of PAGES) {
     await expect(page.locator('main button:visible')).toHaveCount(0);
     await expect(page.locator('#again .hikaye')).toBeVisible();
     for (const s of await page.locator('.son summary').all()) await s.click();
-    await expect(page.locator('.son details p:visible')).toHaveCount(12);
+    await expect(page.locator('.son details p:visible')).toHaveCount(34);
     await context.close();
   });
 
@@ -125,6 +125,12 @@ for (const p of PAGES) {
       await page.locator('#kopru-neden').click();
       await press(land(page, 'a'));
       await press(bridge(page, 'a d'));
+      for (let i = 0; i < 7; i++) await press(page.locator('.koyun:not(.kayip)').nth(i));
+      await press(page.locator('.sutun').nth(2));
+      await page.locator('.kart').first().click();
+      await page.locator('#kart-cevir').click();
+      await press(page.locator('.anahtar').first());
+      await page.locator('#sinir-hayir').click();
       for (let i = 0; i < 10; i++) await page.locator(i % 3 ? '#oyun-paylas' : '#oyun-sakla').click();
       for (const s of await page.locator('summary').all()) await s.click();
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
@@ -141,7 +147,7 @@ for (const p of PAGES) {
     const m = await page.evaluate(() => {
       const w = innerWidth;
       const spill = [...document.querySelectorAll('main text, main p, main h1, main h2, main button, main a, main .kopru')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.right > w + 0.5 || r.left < -0.5); }).map((e) => e.textContent.trim().slice(0, 30));
-      const small = [...document.querySelectorAll('main .kopru, main .parca, main .dugmeler button')].map((e) => { const r = e.getBoundingClientRect(); return Math.min(r.width, r.height); });
+      const small = [...document.querySelectorAll('main .kopru, main .parca, main .koyun:not(.kayip), main .sutun, main .anahtar, main .kart, main .dugmeler button')].map((e) => { const r = e.getBoundingClientRect(); return Math.min(r.width, r.height); });
       const words = [...document.querySelectorAll('main svg text')].map((e) => parseFloat(getComputedStyle(e).fontSize) * e.ownerSVGElement.getScreenCTM().a);
       return { wide: document.documentElement.scrollWidth, w, spill, small: Math.min(...small), words: Math.min(...words) };
     });
@@ -200,4 +206,80 @@ test('the page sets no cookie, stores nothing and calls no one else', async ({ p
   expect(away).toEqual([]);
   expect(await context.cookies()).toEqual([]);
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+});
+
+for (const p of PAGES) {
+  test(`${p}: one stone per sheep leaves one stone, and that stone brings the last sheep`, async ({ page }) => {
+    await page.goto(p);
+    const svg = page.locator('.suru'), sheep = page.locator('.koyun:not(.kayip)');
+    for (let i = 0; i < 7; i++) { await press(sheep.nth(i)); await expect(svg).toHaveAttribute('data-adim', String(i + 1)); }
+    await press(sheep.nth(0)); // a sheep takes one stone only
+    await expect(svg).toHaveAttribute('data-adim', '7');
+    await press(page.locator('.tas[role=button]'));
+    await expect(svg).toHaveAttribute('data-adim', '8');
+    await expect(page.locator('.kayip')).toHaveClass(/geldi/);
+    await page.locator('#tas-bastan').click();
+    await expect(svg).toHaveAttribute('data-adim', '0');
+  });
+
+  test(`${p}: 478 + 356 is 834 whichever column goes first`, async ({ page }) => {
+    await page.goto(p);
+    const cols = page.locator('.sutun'), digits = () => page.locator('.rakam').allTextContents();
+    for (const order of [[2, 1], [1, 2]]) {
+      await page.locator('#rakam-bastan').click();
+      expect(await digits()).toEqual(['7', '12', '14']);
+      for (const c of order) await press(cols.nth(c));
+      expect(await digits()).toEqual(['8', '3', '4']);
+      await expect(page.locator('.boncuk:not(.gitti)')).toHaveCount(15);
+      await expect(page.locator('#rakam-durum')).toContainText('834');
+    }
+  });
+
+  test(`${p}: the cards ask for E and 7, and for the same two in other clothes`, async ({ page }) => {
+    await page.goto(p);
+    const cards = page.locator('.kart'), say = page.locator('#kart-durum'), turn = page.locator('#kart-cevir');
+    const right = tr(p) ? 'Doğru:' : 'Right:';
+    await turn.click();
+    await expect(page.locator('.kart.acik')).toHaveCount(0);
+    for (const i of [0, 2]) await cards.nth(i).click();
+    await turn.click();
+    await expect(say).not.toContainText(right);
+    await turn.click();
+    for (const mode of [0, 1]) {
+      if (mode) await page.locator('#kart-kilik').click();
+      for (const i of [0, 3]) await cards.nth(i).click();
+      await turn.click();
+      await expect(say).toContainText(right);
+      await expect(page.locator('.kart.gerek')).toHaveCount(2);
+    }
+  });
+
+  test(`${p}: the lamps add the two switches, by keyboard too`, async ({ page }) => {
+    await page.goto(p);
+    const sw = page.locator('.anahtar');
+    const sum = () => page.locator('.ampul').evaluateAll((els) => els.reduce((n, e, i) => n + (e.classList.contains('yanik') ? i + 1 : 0), 0));
+    expect(await sum()).toBe(0);
+    await press(sw.nth(0)); expect(await sum()).toBe(1);
+    await sw.nth(1).focus(); await page.keyboard.press('Space'); expect(await sum()).toBe(2);
+    await press(sw.nth(0)); expect(await sum()).toBe(1);
+  });
+
+  test(`${p}: the sentence ends outside the ring, and seven questions lead from stop to stop`, async ({ page }) => {
+    await page.goto(p);
+    await page.locator('#sinir-evet').click();
+    await expect(page.locator('.sinir')).toHaveAttribute('data-hal', '1');
+    await page.locator('#sinir-hayir').click();
+    await expect(page.locator('.sinir')).toHaveAttribute('data-hal', '2');
+    expect(await page.locator('.gecis p').evaluateAll((els) => els.every((e) => e.textContent.endsWith('?')))).toBe(true);
+    await expect(page.locator('.gecis')).toHaveCount(7);
+  });
+}
+
+test('the stone changes shape while the page scrolls', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/tr/curiosity/');
+  const shape = page.locator('.gecis path').first(), before = await shape.getAttribute('d');
+  await page.locator('.gecis p').first().scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 500);
+  await expect.poll(() => shape.getAttribute('d')).not.toBe(before);
 });
