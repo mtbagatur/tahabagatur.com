@@ -36,7 +36,7 @@ for (const p of PAGES) {
       const s = page.locator(`#${id}`);
       await expect(s.locator('.ders')).toHaveCount(1);
       await expect(s.locator('.bugun')).toContainText(tr(p) ? 'Bugün:' : 'Today:');
-      await expect(s.locator('.kaynak a[target="_blank"]')).toHaveCount({ tens: 2, keys: 2, circle: 2, rooms: 2, state: 0 }[id] ?? 1);
+      await expect(s.locator('.kaynak a[target="_blank"]')).toHaveCount({ tens: 2, keys: 3, circle: 2, rooms: 2, state: 0 }[id] ?? 1);
       await s.locator('summary').click();
       await expect(s.locator('details p').first()).toBeVisible();
     }

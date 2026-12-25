@@ -51,7 +51,7 @@ function on(id,fn){$(id).addEventListener("click",fn)}
   var svg=$(".kilit");if(!svg)return;
   var out=$("#kilit-durum"),keys=$$(".anahtar",svg);
   var T=TR?{none:"Üç anahtar da kapalı. Birine dokun.",miss:["Konsül yok: orduyu yönetecek kimse çıkmadı.","Senato yok: orduya tahıl, giysi ve maaş gitmiyor.","Halk yok: savaşa da barışa da onay çıkmadı."],go:"Üçü de evet dedi, sefer başladı. Birini kapat, yine dursun."}
-    :{none:"All three keys are off. Tap one.",miss:["No consul: there is nobody to lead the army.","No Senate: no grain, no clothes and no pay for the army.","No people: nobody has agreed to war or to peace."],go:"All three said yes, and the campaign begins. Turn one off and it stops again."};
+    :{none:"Nobody has said yes yet. Tap a key.",miss:["No consul: there is nobody to lead the army.","No Senate: no grain, no clothes and no pay for the army.","No people: nobody has agreed to war or to peace."],go:"All three said yes, and the campaign begins. Take one back and it stops again."};
   function draw(){
     var v=keys.map(function(k){return k.getAttribute("aria-checked")==="true"}),n=v.filter(Boolean).length;
     v.forEach(function(x,i){$(".t"+i,svg).classList.toggle("acik",x)});svg.classList.toggle("yuruyor",n===3);
@@ -66,8 +66,8 @@ function on(id,fn){$(id).addEventListener("click",fn)}
   var svg=$(".daire");if(!svg)return;
   var out=$("#daire-durum"),links=$$(".bakla",svg),next=$("#daire-sonra"),first,n;
   // What the weak link i does to the next one.
-  var S=TR?["Adalet zayıfladı: halk kendini koruyamıyor.","Halk zayıfladı: üretim ve mal azalıyor.","Mal azaldı: askerin geçimi kesiliyor.","Asker zayıfladı: hükümdarın dayanağı gidiyor.","Hükümdar zayıfladı: düzeni yürütecek kimse kalmıyor.","Düzen bozuldu: devlet canını yitiriyor.","Devlet zayıfladı: bahçenin çiti yıkılıyor.","Bahçe açıkta kaldı: adalet de tutunamıyor."]
-    :["Justice is weak: the people have no protection.","The people are weak: they bring in less money.","Money is short: the soldiers lose their keep.","The soldiers are weak: the ruler loses support.","The ruler is weak: nobody directs good order.","Order is weak: the state loses its life.","The state is weak: the garden loses its fence.","The garden lies open: justice cannot hold either."];
+  var S=TR?["Adalet zayıfladı: halk korumasız kalıyor.","Halk zayıfladı: üretim ve mal azalıyor.","Mal azaldı: askerin geçimi kesiliyor.","Asker zayıfladı: hükümdarın dayanağı gidiyor.","Hükümdar zayıfladı: düzeni yürütecek kimse kalmıyor.","Düzen bozuldu: devletin yaşatacağı bir şey kalmıyor.","Devlet zayıfladı: bahçenin çiti yıkılıyor.","Bahçe açıkta kaldı: adalet de tutunamıyor."]
+    :["Justice is weak: the people have no protection.","The people are weak: they bring in less money.","Money is short: the soldiers lose their keep.","The soldiers are weak: the ruler loses support.","The ruler is weak: nobody directs good order.","Order is weak: the state has nothing left to keep alive.","The state is weak: the garden loses its fence.","The garden lies open: justice cannot hold either."];
   var T=TR?{start:"Bir halkaya dokun ve onu zayıflat.",end:"Sekiz adımda başladığı yere döndü. Hangi halkadan başlarsan başla, daire kapanıyor.",weak:", zayıf"}
     :{start:"Tap a link to weaken it.",end:"In eight steps it is back where it began. Whichever link you start from, the circle closes.",weak:", weak"};
   function look(){links.forEach(function(l,i){var w=n&&(i-first+8)%8<n;l.classList.toggle("zayif",!!w);l.classList.toggle("ilk",!!n&&i===first);l.setAttribute("aria-label",l.dataset.ad+(w?T.weak:""))});
