@@ -450,15 +450,15 @@ test('the whole film block is one link, named by its title and the words that in
     // Voice control users say what they see: "Watch the film" belongs to the link's name, the arrow does not.
     const cta = (await page.locator('#film-cta').innerText()).replace('→', '').trim();
     await expect(page.getByRole('link', { name: `${title} ${cta}`, exact: true })).toHaveCount(1);
-    for (const frame of await page.locator('.frames .still').all()) {
-      await frame.scrollIntoViewIfNeeded();
-      await expect.poll(() => frame.locator('img').evaluate((i) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
-      const hit = await frame.evaluate((el) => {
-        const r = el.getBoundingClientRect();
-        return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).closest('a')?.getAttribute('href');
-      });
-      expect(hit).toBe(`${p}film/algorithm/`);
-    }
+    // Nothing of the film is shown before it is opened; the whole block still leads to it.
+    await expect(page.locator('#film img, #film video, #film picture')).toHaveCount(0);
+    expect(await page.content()).not.toContain('/assets/img/film-');
+    const hit = await page.locator('#film .film').evaluate((el) => {
+      el.scrollIntoView({ block: 'center' });
+      const r = el.getBoundingClientRect();
+      return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).closest('a')?.getAttribute('href');
+    });
+    expect(hit).toBe(`${p}film/algorithm/`);
   }
 });
 

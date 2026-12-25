@@ -319,21 +319,9 @@ nav.me a{color:var(--ink)}
 :is(.part,.breath-text) h2{font-size:clamp(36px,4.8vw,56px);line-height:1.04;letter-spacing:-.02em;margin:0;font-variation-settings:"opsz" 60}
 .part .lead{margin:0;font-size:18px;max-width:44ch}
 .part h2 .gloss{display:block;margin-top:12px;font-weight:400;line-height:1.4;color:var(--faint);font-variation-settings:normal}
-.still{display:block;position:relative;overflow:hidden;border-radius:4px;background:#040e2a}
-.still::after{content:"";position:absolute;inset:0;border:1px solid rgb(115 169 225/.2);border-radius:inherit;pointer-events:none}
-/* At night the frames sit on almost their own colour; the edge carries a little more light. */
-.is-dark .still::after{border-color:rgb(115 169 225/.34)}
-.still img{display:block;width:100%;height:auto;transition:transform 420ms var(--ease-out)}
-/* The film, told by its own frames: the word large, the route and the sum beside it. Everything is
-   16:9, so two small frames and the gap between them are exactly as tall as the large one. */
+/* The film is only named here; nothing of it is shown until it is opened. */
 .film{position:relative}
-.frames{--g:16px;display:grid;grid-template-columns:minmax(0,1fr) calc((100% - var(--g))/3 - var(--g)*16/27);grid-template-rows:1fr 1fr;gap:var(--g)}
-.frames .still:first-child{grid-row:span 2}
-.frames .still img{height:100%;aspect-ratio:16/9;object-fit:cover}
-.play{position:absolute;left:24px;bottom:24px;width:56px;height:56px;transition:transform 200ms var(--ease-out)}
-.play circle{fill:#040e2a;stroke:#ef9b50;stroke-width:1.5}
-.play path{fill:#ef9b50}
-.film-text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 48px;align-items:baseline;margin-top:24px}
+.film-text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 48px;align-items:baseline}
 .aside.shelf{margin-left:calc((100% - 48px) / 2.2 + 48px)}
 .film-title{margin:0;font:400 clamp(24px,2.6vw,32px)/1.15 var(--serif);letter-spacing:-.01em;text-wrap:balance}
 .film-title a{text-decoration-color:transparent;text-underline-offset:5px}
@@ -347,7 +335,6 @@ nav.me a{color:var(--ink)}
 .film-go{margin:8px 0 0;color:var(--muted)}
 .film-go b{color:var(--lal);font-weight:500;margin-right:12px;white-space:nowrap}
 .film-go b>span{display:inline-block;transition:transform 200ms var(--ease-out)}
-.film:active .frames{opacity:.85}
 /* Breath is a night scene in both themes: the game's own hills, full width, with the words in its sky. */
 .home .breath{--bg:#040e2a;--ink:#e8edf3;--muted:#c3cfdf;--vurgu:#ef9b50;--dugme-ustu:#040e2a;--lal:#ef9b50;
   position:relative;overflow:hidden;display:flex;min-height:clamp(560px,48vw,760px);padding:clamp(56px,7vw,96px) 0;background:#050a18;color:var(--ink);border-color:#1a294e}
@@ -358,9 +345,6 @@ nav.me a{color:var(--ink)}
 @media (max-width:720px){
   .part,.film-text{grid-template-columns:minmax(0,1fr)}
   .aside.shelf{margin-left:0}
-  .frames{--g:10px;grid-template-columns:1fr 1fr;grid-template-rows:auto}
-  .frames .still:first-child{grid-row:auto;grid-column:span 2}
-  .play{left:14px;bottom:14px;width:48px;height:48px}
   /* The picture starts below the sentence, so the bright star never lands on a word. */
   .home .breath{min-height:calc(158vw + 170px)}
   .scene{top:auto;height:158vw;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
@@ -475,8 +459,6 @@ nav.me a{color:var(--ink)}
   .section-foot a:hover span[aria-hidden="true"],
   .btn:hover span{transform:translateX(3px)}
   .ledger a:hover b{color:var(--lal)}
-  .film:hover .still:first-child img{transform:scale(1.02)}
-  .film:hover .play{transform:scale(1.06)}
   .film:hover .film-title a{text-decoration-color:var(--zer)}
   .film:hover .film-go b>span{transform:translateX(3px)}
   .case-card:hover h3{text-decoration:underline;text-decoration-color:var(--zer);text-underline-offset:4px}
@@ -535,7 +517,7 @@ nav.me a{color:var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  a,button,.lang,.btn,.btn span,.asks a::after,.still img,.play,.film-go b>span,
+  a,button,.lang,.btn,.btn span,.asks a::after,.film-go b>span,
   .entry-meta a span[aria-hidden="true"],
   .section-foot a span[aria-hidden="true"]{transition:none}
   button:active,.lang:active,.btn:active{transform:none}

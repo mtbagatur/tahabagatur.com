@@ -9,7 +9,7 @@ Plain static HTML and CSS with no build step and no cookies. Four small first-pa
 - `index.html`, `tr/index.html`: home pages (EN / TR), about the person: the way into the curiosity page, the agents, the game, the letter, contact. No work content; only a small menu link to `/work/`. Text marked `data-placeholder` is not final
 - `work/index.html`, `tr/work/index.html`: the work page (cases, notes, agents, tools, talks, questions, CV)
 - `curiosity/index.html`, `tr/curiosity/index.html`: four short stories with the math inside them: the film, completing the square, the seven bridges, tit for tat. Drawings are inline SVG, styled by `assets/merak.css` and driven by `assets/merak.js`; without the script the stories and the worked answers are still there
-- `assets/img/`: stills on the home and curiosity pages, captured from the film and the game themselves
+- `assets/img/`: stills on the home pages, captured from the game itself
 - `assets/vakit.js`: the time now (UTC+3) on the home pages' day ruler (first-party, no network, no storage); without it the ruler still shows the 05:30 mark
 - `work/*.html`, `tr/work/*.html`: case studies (`/work/<slug>`)
 - `notes/index.html`, `tr/notes/index.html`: notes index (`/notes/`)
