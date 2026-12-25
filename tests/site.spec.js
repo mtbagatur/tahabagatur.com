@@ -381,7 +381,7 @@ test('the home pages are about the person: no work sections, and the work page i
   for (const p of ['/', '/tr/']) {
     await page.goto(p);
     await expect(page).toHaveTitle('Taha Bagatur');
-    expect(await page.locator('main section').evaluateAll((els) => els.map((e) => e.id))).toEqual(['curiosity', 'letter', 'agents', 'breath', 'contact']);
+    expect(await page.locator('main section').evaluateAll((els) => els.map((e) => e.id))).toEqual(['me', 'curiosity', 'agents', 'built', 'letter', 'contact']);
     await expect(page.locator('h1')).toHaveText(p === '/' ? 'I’m Taha. An engineer who thinks in stories.' : 'Ben Taha. Hikâyelerle düşünen bir mühendis.');
     await expect(page.locator('.home-hero .lede').first()).toHaveText(p === '/' ? 'I look for the math in stories, and the story in math.' : 'Hikâyede matematiği, matematikte hikâyeyi ararım.');
     // One line says the trade (Taha, 25.12); below it nothing talks about the job, except the one link that leads to it.
@@ -389,8 +389,9 @@ test('the home pages are about the person: no work sections, and the work page i
     const body = (await page.locator('main').innerText()).replace(await page.locator('h1').innerText(), '').replace(await page.locator('.home-hero .cta-alt').innerText(), '');
     expect(body).not.toMatch(/engineer|mühendis|devops|mlops|kubernetes|LLM|\bRAG\b|\bCV\b/i);
     await expect(page.locator('a[href="/cv.pdf"]')).toHaveCount(0);
-    // The only way to the work page from the body sits beside the main button.
-    await expect(page.locator('main a[href*="/work/"]')).toHaveCount(1);
+    // Two ways to the work page from the body: beside the main button, and under what I've built.
+    await expect(page.locator('main a[href*="/work/"]')).toHaveCount(2);
+    await expect(page.locator(`#built .tum a[href="${p}work/"]`)).toBeVisible();
     await expect(page.locator(`.home-hero .cta a.btn + a.cta-alt[href="${p}work/"]`)).toHaveText(p === '/' ? 'or see my engineering work →' : 'ya da mühendislik işlerime bak →');
     // In the menu it reads like the other items: same size, same colour.
     const menu = await page.locator('header nav a').evaluateAll((els) => els.map((a) => { const c = getComputedStyle(a); return c.fontSize + ' ' + c.color; }));
@@ -564,13 +565,13 @@ test.describe('6. Bottom-of-page account links open in a new tab', () => {
 
 test.describe('6b. The letter: a plain form, no script and no cookie', () => {
   for (const [p, name, dil, email, ad, btn] of [['/', 'Walk with me', 'en', 'Email', 'Name (optional)', 'Join by email'], ['/tr/', 'Yol arkadaşım ol', 'tr', 'E-posta', 'Ad (isteğe bağlı)', 'E-postayla katıl']]) {
-    test(`${p}: the first button leads to the walks; the letter comes right after them, a labelled form that posts to the list`, async ({ page }) => {
+    test(`${p}: the first button leads to the walks; the letter opens the closing, a labelled form that posts to the list`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(p);
       const first = page.locator('.home-hero .btn');
       await expect(first).toBeInViewport({ ratio: 1 });
       await expect(first).toHaveAttribute('href', `${p}curiosity/`);
-      await expect(page.locator('#curiosity + #letter').getByRole('heading', { name, level: 2 })).toBeVisible();
+      await expect(page.locator('#built + #letter').getByRole('heading', { name, level: 2 })).toBeVisible();
       const form = page.locator('#letter form.abone');
       await expect(form).toHaveAttribute('method', 'post');
       await expect(form).toHaveAttribute('action', '/api/abone');
@@ -651,7 +652,7 @@ test.describe('7. Touch feedback and wide tables', () => {
       await page.goto(p);
       await expect(page.locator('#agents .agent-list .name')).toHaveText(['Lala', 'Kurmay', 'Bekçi', 'Ulak', 'Tuğra']);
       for (const href of ['https://ulak.tahabagatur.com/', 'https://github.com/mtbagatur/bekci']) {
-        const a = page.locator(`#agents a[href="${href}"]`);
+        const a = page.locator(`#built a[href="${href}"]`);
         await expect(a).toHaveAttribute('target', '_blank');
         await expect(a).toHaveAttribute('rel', 'noopener noreferrer');
         await expect(a).toHaveAccessibleDescription(p === '/' ? '(opens in a new tab)' : '(yeni sekmede açılır)');
@@ -807,8 +808,8 @@ test.describe('11. Top bar is the same on every page', () => {
   };
   const WORK_EXTRA = { en: 'Talks→/work/#speaking', tr: 'Konuşmalar→/tr/work/#speaking' };
   const HOME_MENU = {
-    en: ['Curiosity→/curiosity/', 'Agents→/#agents', 'Breath→/#breath', 'Hello→/#contact', 'Work→/work/'],
-    tr: ['Merak→/tr/curiosity/', 'Ajanlar→/tr/#agents', 'Nefes→/tr/#breath', 'Selam→/tr/#contact', 'İş→/tr/work/'],
+    en: ['Curiosity→/curiosity/', 'Agents→/#agents', 'Built→/#built', 'Hello→/#contact', 'Work→/work/'],
+    tr: ['Merak→/tr/curiosity/', 'Ajanlar→/tr/#agents', 'Kurduklarım→/tr/#built', 'Selam→/tr/#contact', 'İş→/tr/work/'],
   };
 
   test('every page carries the M mark and the shared section menu', async ({ page }) => {

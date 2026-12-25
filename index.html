@@ -33,7 +33,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=20261225c">
+<link rel="stylesheet" href="/assets/site.css?v=20261225f">
 <script src="/assets/tema.js"></script>
 <script src="/assets/vakit.js" defer></script>
 <script type="application/ld+json">
@@ -50,7 +50,7 @@
       <nav class="me" aria-label="Sections">
         <a href="/curiosity/">Curiosity</a>
         <a href="/#agents">Agents</a>
-        <a href="/#breath">Breath</a>
+        <a href="/#built">Built</a>
         <a href="/#contact">Hello</a>
         <a class="work" id="work" href="/work/">Work</a>
       </nav>
@@ -81,6 +81,13 @@
     </div>
   </div>
 
+  <section id="me" class="ben">
+    <div class="wrap">
+      <h2>Where I lose track of time</h2>
+      <div class="ben-text"><p class="want">As a child I would open a book and not put it down for hours.</p><p>Mostly history: people, states, how an order is built and how it falls apart. My curiosity still lives there.</p><p>These days I also lose track of time in nature, on a motorcycle, in training and in the streets of a new city. And when I build something and put it in front of people.</p></div>
+    </div>
+  </section>
+
   <section id="curiosity">
     <div class="wrap">
       <div class="part"><h2>Curiosity</h2><p class="lead" data-placeholder>Every story has its math, and every piece of math has its story.</p></div>
@@ -88,35 +95,45 @@
     </div>
   </section>
 
-  <section id="letter" class="letter">
-    <div class="wrap">
-      <div class="letter-head"><h2>Walk with me</h2><svg class="meet" viewBox="0 0 420 120" aria-hidden="true" focusable="false"><path class="road" d="M8 18C90 18 130 66 214 66"/><path class="road" d="M8 108C84 108 128 66 214 66"/><path class="one" d="M214 66H412"/><circle cx="8" cy="18" r="4"/><circle cx="8" cy="108" r="4"/><circle class="port" cx="214" cy="66" r="5"/></svg></div>
-      <div class="letter-text"><p class="want">What I want most is to build something useful with curious people.</p><p>One letter a month: a story, how it is put together, and one small thing you can try tomorrow. Now and then, an invitation to set out together.</p><form class="abone" method="post" action="/api/abone"><input type="hidden" name="dil" value="en"><div class="alanlar"><p class="alan"><label for="abone-email">Email</label><input id="abone-email" name="email" type="email" required maxlength="254" autocomplete="email" autocapitalize="off" spellcheck="false"></p><p class="alan"><label for="abone-ad">Name <span class="ist">(optional)</span></label><input id="abone-ad" name="ad" type="text" maxlength="80" autocomplete="given-name"></p></div><p class="bal" aria-hidden="true"><label for="abone-web">Leave this empty</label><input id="abone-web" name="web" type="text" tabindex="-1" autocomplete="off"></p><button class="btn" type="submit">Join by email <span aria-hidden="true">→</span></button></form><p class="fine">I will send you a link; you are on the list once you open it and confirm. I use your address only for this. You can unsubscribe with one click in every letter.</p><details class="priv"><summary>Privacy note</summary><ul><li><b>Who holds it:</b> Mehmet Taha Bağatur, taha@tahabagatur.com.</li><li><b>What:</b> your e-mail address, your name if you write it, the language of the page and the dates you signed up and confirmed.</li><li><b>Why:</b> to send you the monthly letter and the invitations. Nothing else; it is never sold or passed on.</li><li><b>On what basis:</b> your explicit consent. You give it by confirming the link I send you, and take it back with the one-click link in every letter or by writing to me.</li><li><b>Where:</b> in a Cloudflare D1 database kept in the European Union. E-mails go out through Cloudflare and my Zoho Mail mailbox (servers in the European Union). Both are outside Türkiye, so your address is transferred abroad for this purpose only.</li><li><b>Against abuse:</b> to limit repeated sign-ups, one-way keyed fingerprints of your IP address and of the e-mail address are kept for at most a day. The IP address itself is not stored.</li><li><b>How long:</b> until you leave; then it is deleted at once. If you never confirm, it is not used and is deleted after 7 days.</li><li><b>Your rights:</b> to ask what I hold, to have it corrected or deleted, and to object (Turkish law no. 6698, article 11).</li></ul></details></div>
-    </div>
-  </section>
-
   <section id="agents" class="agents">
     <div class="wrap">
-      <div class="part"><h2>Agents</h2><p class="lead" data-placeholder>Every structure has an architecture. Mine is a small team of AI agents. Their names come from an old court, their jobs from today.</p></div>
+      <div class="part"><h2>How I work</h2><p class="lead" data-placeholder>Every structure has an architecture. Mine rests on three rules.</p></div>
+      <ol class="kurallar"><li><b>Every job has one owner.</b> No two people do the same job, and no job is left lying around.</li><li><b>Risky work goes through a gate.</b> A step that is hard to undo stops and asks first.</li><li><b>A person has the last word.</b> Agents prepare, I decide.</li></ol>
+      <p class="ekip">A small team of AI agents works by these rules. Their names come from an old court, their jobs from today.</p>
       <ul class="agent-list">
           <li><span class="name">Lala</span><p>Hands each job to the right agent and brings me the result.</p></li>
           <li><span class="name">Kurmay</span><p>Turns goals into one clear task per day.</p></li>
-          <li><span class="name">Bekçi</span><p>Checks risky commands before they run: <a href="/notes/bekci-agent-security">223 decisions in 8 days</a>. <a href="https://github.com/mtbagatur/bekci" target="_blank" rel="noopener noreferrer" aria-describedby="newtab-hint">Open source</a>.</p></li>
-          <li><span class="name">Ulak</span><p>Carries updates to my phone. <a href="https://ulak.tahabagatur.com/" target="_blank" rel="noopener noreferrer" aria-describedby="newtab-hint">Product page</a>.</p></li>
+          <li><span class="name">Bekçi</span><p>Checks risky commands before they run: <a href="/notes/bekci-agent-security">223 decisions in 8 days</a>.</p></li>
+          <li><span class="name">Ulak</span><p>Carries updates to my phone.</p></li>
           <li><span class="name">Tuğra</span><p>Keeps this site and my profiles in one voice.</p></li>
         </ul>
       <p class="aside">Give them a job and see whose hands it passes through: <a href="/curiosity/order/#state">A small state</a>. Some agents handle private matters; they stay off this page.</p>
+    </div>
+  </section>
+
+  <section id="built" class="built">
+    <div class="wrap">
+      <div class="part"><h2>What I’ve built</h2><p class="lead">One for breathing, two for working safely with AI agents.</p></div>
+      <div class="eserler">
+        <article id="breath" class="breath">
+    <picture class="scene" aria-hidden="true">
+      <source media="(max-width:720px)" srcset="/assets/img/kiris-tall-430.webp 430w, /assets/img/kiris-tall-860.webp 860w" sizes="100vw" width="860" height="1360">
+      <img src="/assets/img/kiris-wide-1440.webp" srcset="/assets/img/kiris-wide-1440.webp 1440w, /assets/img/kiris-wide-2400.webp 2400w" sizes="(max-width:720px) 100vw, 660px" width="2400" height="1050" alt="" loading="lazy" decoding="async">
+    </picture>
+          <div class="breath-text"><h3>Kiriş</h3><p>A five-minute breathing game. Breathe in as you draw the bow, hold, and let go as you breathe out.</p><a class="btn" href="https://kiris.tahabagatur.com/en/">See Kiriş <span aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="eser"><h3>Bekçi</h3><p>Stops a coding agent’s risky commands before they run, or asks you first.</p><a href="https://github.com/mtbagatur/bekci" target="_blank" rel="noopener noreferrer" aria-describedby="newtab-hint">Open source code <span aria-hidden="true">→</span></a></article>
+        <article class="eser"><h3>Ulak</h3><p>When an agent needs approval, it brings the question to your phone. Your “yes” only goes to the question you read.</p><a href="https://ulak.tahabagatur.com/" target="_blank" rel="noopener noreferrer" aria-describedby="newtab-hint">Product page <span aria-hidden="true">→</span></a></article>
+      </div>
+      <p class="tum"><a href="/work/">My other work and case studies <span aria-hidden="true">→</span></a></p>
       <span id="newtab-hint" hidden>(opens in a new tab)</span>
     </div>
   </section>
 
-  <section id="breath" class="breath">
-    <picture class="scene" aria-hidden="true">
-      <source media="(max-width:720px)" srcset="/assets/img/kiris-tall-430.webp 430w, /assets/img/kiris-tall-860.webp 860w" sizes="100vw" width="860" height="1360">
-      <img src="/assets/img/kiris-wide-1440.webp" srcset="/assets/img/kiris-wide-1440.webp 1440w, /assets/img/kiris-wide-2400.webp 2400w" sizes="100vw" width="2400" height="1050" alt="" loading="lazy" decoding="async">
-    </picture>
+  <section id="letter" class="letter">
     <div class="wrap">
-      <div class="breath-text"><h2>Breath</h2><p>A five-minute breathing game. Breathe in as you draw the bow, hold, and let go as you breathe out.</p><a class="btn" href="https://kiris.tahabagatur.com/en/">See Kiriş <span aria-hidden="true">→</span></a></div>
+      <div class="letter-head"><h2>Walk with me</h2><svg class="meet" viewBox="0 0 420 120" aria-hidden="true" focusable="false"><path class="road" d="M8 18C90 18 130 66 214 66"/><path class="road" d="M8 108C84 108 128 66 214 66"/><path class="one" d="M214 66H412"/><circle cx="8" cy="18" r="4"/><circle cx="8" cy="108" r="4"/><circle class="port" cx="214" cy="66" r="5"/></svg></div>
+      <div class="letter-text"><p class="want">What I want most is to build something useful with curious people.</p><p>One letter a month: a story, how it is put together, and one small thing you can try tomorrow. Now and then, an invitation to set out together.</p><form class="abone" method="post" action="/api/abone"><input type="hidden" name="dil" value="en"><div class="alanlar"><p class="alan"><label for="abone-email">Email</label><input id="abone-email" name="email" type="email" required maxlength="254" autocomplete="email" autocapitalize="off" spellcheck="false"></p><p class="alan"><label for="abone-ad">Name <span class="ist">(optional)</span></label><input id="abone-ad" name="ad" type="text" maxlength="80" autocomplete="given-name"></p></div><p class="bal" aria-hidden="true"><label for="abone-web">Leave this empty</label><input id="abone-web" name="web" type="text" tabindex="-1" autocomplete="off"></p><button class="btn" type="submit">Join by email <span aria-hidden="true">→</span></button></form><p class="fine">I will send you a link; you are on the list once you open it and confirm. I use your address only for this. You can unsubscribe with one click in every letter.</p><details class="priv"><summary>Privacy note</summary><ul><li><b>Who holds it:</b> Mehmet Taha Bağatur, taha@tahabagatur.com.</li><li><b>What:</b> your e-mail address, your name if you write it, the language of the page and the dates you signed up and confirmed.</li><li><b>Why:</b> to send you the monthly letter and the invitations. Nothing else; it is never sold or passed on.</li><li><b>On what basis:</b> your explicit consent. You give it by confirming the link I send you, and take it back with the one-click link in every letter or by writing to me.</li><li><b>Where:</b> in a Cloudflare D1 database kept in the European Union. E-mails go out through Cloudflare and my Zoho Mail mailbox (servers in the European Union). Both are outside Türkiye, so your address is transferred abroad for this purpose only.</li><li><b>Against abuse:</b> to limit repeated sign-ups, one-way keyed fingerprints of your IP address and of the e-mail address are kept for at most a day. The IP address itself is not stored.</li><li><b>How long:</b> until you leave; then it is deleted at once. If you never confirm, it is not used and is deleted after 7 days.</li><li><b>Your rights:</b> to ask what I hold, to have it corrected or deleted, and to object (Turkish law no. 6698, article 11).</li></ul></details></div>
     </div>
   </section>
 
