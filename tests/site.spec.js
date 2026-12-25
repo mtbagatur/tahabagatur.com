@@ -407,13 +407,18 @@ test('the home pages are about the person: no work sections, and the work page i
   }
 });
 
-test('the home pages invite to the curiosity page: its four stories by name, no film frames; the game keeps its own scene', async ({ page }) => {
+test('the home pages invite to the two walks, three stories each by name, no film frames; the game keeps its own scene', async ({ page }) => {
   for (const p of ['/', '/tr/']) {
     await page.goto(p);
     const invite = page.locator('#curiosity');
     await expect(invite.locator('h2')).toHaveText(p === '/' ? 'Curiosity' : 'Merak');
     await expect(invite.locator('.lead')).toHaveText(p === '/' ? 'Every story has its math, and all math has its story.' : 'Her hikâyenin bir matematiği, her matematiğin bir hikâyesi var.');
-    expect(await invite.locator('a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual([...['film', 'square', 'bridges', 'again'].map((id) => `${p}curiosity/#${id}`), `${p}curiosity/`]);
+    expect(await invite.locator('a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual(['#film', '#bridges', '#cards', '', 'order/#bread', 'order/#keys', 'order/#circle', 'order/'].map((u) => `${p}curiosity/${u}`));
+    // One pile and one bridge, of the same eleven stones.
+    const stones = await invite.locator('.taslar').evaluateAll((els) => els.map((e) => [...e.querySelectorAll('path:not(.yer-cizgi)')].map((x) => x.getAttribute('d')).sort()));
+    expect(stones[0]).toHaveLength(11);
+    expect(stones[1]).toEqual(stones[0]);
+    await expect(page.locator(`#agents .aside a[href="${p}curiosity/order/#state"]`)).toHaveCount(1);
     await expect(invite.locator('img, video, canvas, .shelf')).toHaveCount(0);
     await expect(page.locator(`#breath a.btn[href="https://kiris.tahabagatur.com/${p === '/' ? 'en/' : ''}"]`)).toHaveCount(1);
     await expect(page.locator('#agents h2 .gloss')).toHaveText('Divan');
