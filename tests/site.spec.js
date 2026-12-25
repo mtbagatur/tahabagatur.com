@@ -381,10 +381,11 @@ test('the home pages are about the person: no work sections, and the work page i
   for (const p of ['/', '/tr/']) {
     await page.goto(p);
     await expect(page).toHaveTitle('Taha Bagatur');
-    expect(await page.locator('main section').evaluateAll((els) => els.map((e) => e.id))).toEqual(['curiosity', 'agents', 'breath', 'letter', 'contact']);
+    expect(await page.locator('main section').evaluateAll((els) => els.map((e) => e.id))).toEqual(['curiosity', 'letter', 'agents', 'breath', 'contact']);
     await expect(page.locator('h1')).toHaveText(p === '/' ? 'I’m Taha. An engineer who thinks in stories.' : 'Ben Taha. Hikâyelerle düşünen bir mühendis.');
-    await expect(page.locator('.home-hero .lede')).toHaveText(p === '/' ? 'I look for the math in stories, and the story in math.' : 'Hikâyede matematiği, matematikte hikâyeyi ararım.');
-    // The headline says who; below it nothing talks about the job, except the one link that leads to it.
+    await expect(page.locator('.home-hero .lede').first()).toHaveText(p === '/' ? 'I look for the math in stories, and the story in math.' : 'Hikâyede matematiği, matematikte hikâyeyi ararım.');
+    // One line says the trade (Taha, 25.12); below it nothing talks about the job, except the one link that leads to it.
+    await expect(page.locator('.home-hero .lede.is')).toHaveText(p === '/' ? 'I build AI systems and keep them running.' : 'Yapay zekâ sistemleri kurar, çalışır hâlde tutarım.');
     const body = (await page.locator('main').innerText()).replace(await page.locator('h1').innerText(), '').replace(await page.locator('.home-hero .cta-alt').innerText(), '');
     expect(body).not.toMatch(/engineer|mühendis|devops|mlops|kubernetes|LLM|\bRAG\b|\bCV\b/i);
     await expect(page.locator('a[href="/cv.pdf"]')).toHaveCount(0);
@@ -396,8 +397,8 @@ test('the home pages are about the person: no work sections, and the work page i
     expect(new Set(menu).size).toBe(1);
     // One note is linked: how the agents stay safe, from the Divan.
     expect(await page.locator('main a[href*="/notes/"]').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual([`${p}notes/bekci-agent-security`]);
-    // Two plain addresses: under the sign-up form for those who would rather write, and in the contact part.
-    expect(await page.locator('a[href^="mailto:"]').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual(['mailto:taha@tahabagatur.com', 'mailto:taha@tahabagatur.com']);
+    // One plain address, in the contact part.
+    expect(await page.locator('a[href^="mailto:"]').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual(['mailto:taha@tahabagatur.com']);
     await expect(page.locator(`header nav a.work[href="${p}work/"]`)).toHaveCount(1);
     // The search snippet says what the page says: the headline and the line under it.
     expect(await page.locator('meta[name="description"]').getAttribute('content')).toBe(p === '/' ? "I'm Taha, an engineer who thinks in stories. I look for the math in stories, and the story in math." : 'Ben Taha, hikâyelerle düşünen bir mühendis. Hikâyede matematiği, matematikte hikâyeyi ararım.');
@@ -412,7 +413,7 @@ test('the home pages invite to the two walks, three stories each by name, no fil
     await page.goto(p);
     const invite = page.locator('#curiosity');
     await expect(invite.locator('h2')).toHaveText(p === '/' ? 'Curiosity' : 'Merak');
-    await expect(invite.locator('.lead')).toHaveText(p === '/' ? 'Every story has its math, and all math has its story.' : 'Her hikâyenin bir matematiği, her matematiğin bir hikâyesi var.');
+    await expect(invite.locator('.lead')).toHaveText(p === '/' ? 'Every story has its math, and every piece of math has its story.' : 'Her hikâyenin bir matematiği, her matematiğin bir hikâyesi var.');
     expect(await invite.locator('a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual(['#film', '#bridges', '#cards', '', 'order/#bread', 'order/#keys', 'order/#circle', 'order/'].map((u) => `${p}curiosity/${u}`));
     // One pile and one bridge, of the same eleven stones.
     const stones = await invite.locator('.taslar').evaluateAll((els) => els.map((e) => [...e.querySelectorAll('path:not(.yer-cizgi)')].map((x) => x.getAttribute('d')).sort()));
@@ -421,7 +422,7 @@ test('the home pages invite to the two walks, three stories each by name, no fil
     await expect(page.locator(`#agents .aside a[href="${p}curiosity/order/#state"]`)).toHaveCount(1);
     await expect(invite.locator('img, video, canvas, .shelf')).toHaveCount(0);
     await expect(page.locator(`#breath a.btn[href="https://kiris.tahabagatur.com/${p === '/' ? 'en/' : ''}"]`)).toHaveCount(1);
-    await expect(page.locator('#agents h2 .gloss')).toHaveText('Divan');
+    await expect(page.locator('#agents .gloss')).toHaveCount(0);
     await expect(page.locator('footer a')).toHaveCount(0);
   }
 });
@@ -562,14 +563,14 @@ test.describe('6. Bottom-of-page account links open in a new tab', () => {
 });
 
 test.describe('6b. The letter: a plain form, no script and no cookie', () => {
-  for (const [p, name, dil, email, ad, btn] of [['/', 'Travel with me', 'en', 'E-mail', 'Name (optional)', 'Join by e-mail'], ['/tr/', 'Yol arkadaşım ol', 'tr', 'E-posta', 'Ad (isteğe bağlı)', 'E-postayla katıl']]) {
-    test(`${p}: the first button leads to the letter, and the letter is a labelled form that posts to the list`, async ({ page }) => {
+  for (const [p, name, dil, email, ad, btn] of [['/', 'Walk with me', 'en', 'Email', 'Name (optional)', 'Join by email'], ['/tr/', 'Yol arkadaşım ol', 'tr', 'E-posta', 'Ad (isteğe bağlı)', 'E-postayla katıl']]) {
+    test(`${p}: the first button leads to the walks; the letter comes right after them, a labelled form that posts to the list`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(p);
       const first = page.locator('.home-hero .btn');
       await expect(first).toBeInViewport({ ratio: 1 });
-      await first.click();
-      await expect(page.getByRole('heading', { name, level: 2 })).toBeInViewport();
+      await expect(first).toHaveAttribute('href', `${p}curiosity/`);
+      await expect(page.locator('#curiosity + #letter').getByRole('heading', { name, level: 2 })).toBeVisible();
       const form = page.locator('#letter form.abone');
       await expect(form).toHaveAttribute('method', 'post');
       await expect(form).toHaveAttribute('action', '/api/abone');
@@ -592,9 +593,8 @@ test.describe('6b. The letter: a plain form, no script and no cookie', () => {
       await page.getByRole('button', { name: btn }).click();
       expect(sent).toBe(false);
       expect(await adres.evaluate((el) => el.validity.valueMissing)).toBe(true);
-      // The letter is monthly: no start date on the page. Writing instead is optional and needs no code word.
+      // The letter is monthly: no start date on the page.
       await expect(page.locator('#letter')).not.toContainText(/20\d\d|January|Ocak/);
-      await expect(page.locator('#letter .yaz a')).toHaveAttribute('href', 'mailto:taha@tahabagatur.com');
       // No mailto draft, and no cookie.
       await expect(page.locator('#letter a[href^="mailto:"][href*="subject="]')).toHaveCount(0);
       expect(await page.context().cookies()).toEqual([]);

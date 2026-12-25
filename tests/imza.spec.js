@@ -10,13 +10,13 @@ const bursa = (hhmm) => {
 
 const HOMES = [
   {
-    path: '/', lang: 'en', start: '05:30 day starts',
+    path: '/', lang: 'en', start: '05:30 my day starts',
     still: 'A ruler of my day, 00 to 24. My day starts at 05:30.',
     live: (t) => `A ruler of my day, 00 to 24. My day starts at 05:30. It is ${t} now (UTC+3).`, now: 'now',
     figure: '7,565 commands audited', words: /123 would have asked, 6 would have been denied/,
   },
   {
-    path: '/tr/', lang: 'tr', start: '05:30 gün başlar',
+    path: '/tr/', lang: 'tr', start: '05:30 günüm başlar',
     still: "Günümün cetveli, 00'dan 24'e. Günüm 05:30'da başlar.",
     live: (t) => `Günümün cetveli, 00'dan 24'e. Günüm 05:30'da başlar. Şu an saat ${t} (UTC+3).`, now: 'şimdi',
     figure: '7.565 komut denetlendi', words: /123 komutta sorulurdu, 6 komut engellenirdi/,
@@ -63,7 +63,7 @@ for (const home of HOMES) {
 
     test('the time label clears the introduction above it', async ({ page }) => {
       await openAt(page, home.path, '13:00');
-      const lede = await page.locator('.home-hero .lede').boundingBox();
+      const lede = await page.locator('.home-hero .lede.is').boundingBox();
       const label = await page.locator('.gun-mark.now i').boundingBox();
       expect(label.y).toBeGreaterThanOrEqual(lede.y + lede.height + 16);
     });
@@ -86,7 +86,7 @@ for (const home of HOMES) {
       });
     }
 
-    for (const width of [320, 375, 561, 768, 1280]) {
+    for (const width of [320, 375, 641, 768, 1280]) {
       test(`every ruler label stays inside the page and clear of the others at ${width}px, all day`, async ({ page }) => {
         await page.setViewportSize({ width, height: 800 });
         for (const hhmm of ['00:00', '05:30', '12:00', '23:59']) {
