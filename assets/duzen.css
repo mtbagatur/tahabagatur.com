@@ -1,0 +1,93 @@
+/* /curiosity/order/: the second walk. Layout, colours and the shared pieces come from merak.css. */
+.merak i{font-style:italic}
+.dene text{text-anchor:middle;dominant-baseline:central}
+.sec[aria-pressed=true]{background:color-mix(in oklab,var(--lal) 18%,var(--bg));border-color:var(--lal)}
+.sec.ana[aria-disabled=true],.sec.ana[aria-disabled=true]:hover{background:var(--vurgu);border-color:var(--vurgu)}
+.dene [role=switch]{cursor:pointer;outline:none}
+.dene [role=switch]:focus-visible .halka{stroke:var(--lal);stroke-width:4}
+
+/* Bread */
+.ekmek .gun{fill:none;stroke:var(--zer);stroke-width:1.4;stroke-dasharray:4 7}
+.ekmek .gunes{fill:var(--vurgu)}
+.ekmek.aksam .gunes{fill:var(--zer)}
+.ekmek .yuz{fill:var(--bg);stroke:var(--zer);stroke-width:1.4}
+.ekmek text{font-size:24px}
+.ekmek .kisi{fill:none;stroke:var(--zer);stroke-width:1.4}
+.ekmek .bitti .yuz{fill:color-mix(in oklab,var(--lal) 18%,var(--bg));stroke:var(--lal)}
+.ekmek .bitti .kisi{fill:var(--lal);stroke:var(--lal)}
+.ekmek .somun{fill:color-mix(in oklab,var(--vurgu) 40%,var(--bg));stroke:var(--lal);stroke-width:1.6}
+.js .ekmek .somun{opacity:0}
+.js .ekmek.komsulu .somun{opacity:1}
+
+/* Ten by ten */
+.onlu .hat{fill:none;stroke:var(--zer);stroke-width:1;opacity:.5}
+.onlu[data-duzen="0"] .hat{stroke-width:.6;opacity:.28}
+.onlu .er{fill:var(--zer)}
+.onlu .bas{fill:var(--lal)}
+.onlu[data-duzen="0"] .bas{fill:var(--zer)}
+.onlu[data-duzen="2"] .son{opacity:0}
+.onlu text{font-size:34px;font-variant-numeric:lining-nums tabular-nums}
+
+/* Three keys */
+.kilit .tel{fill:none;stroke:var(--zer);stroke-width:2}
+.kilit .tel.acik,.kilit.yuruyor .yol-cizgi{stroke:var(--lal);stroke-width:4}
+.kilit .kapi,.kilit .yuva,.kilit .cam{fill:var(--bg);stroke:var(--zer);stroke-width:1.6}
+.kilit text{font-size:24px}
+.kilit .kim{text-anchor:start}
+.kilit .alt{fill:var(--muted)}
+.kilit .topuz{fill:var(--zer)}
+.kilit [aria-checked=true] .yuva{fill:color-mix(in oklab,var(--lal) 26%,var(--bg));stroke:var(--lal)}
+.kilit [aria-checked=true] .topuz{fill:var(--lal);transform:translateX(42px)}
+.kilit .isik{fill:var(--vurgu);opacity:0}
+.kilit.yuruyor .isik{opacity:.22}
+.kilit .bayrak{fill:none;stroke:var(--zer);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.kilit.yuruyor .cam{stroke:var(--lal)}
+.kilit.yuruyor .bayrak{fill:var(--lal);stroke:var(--lal)}
+
+/* The circle of justice */
+.daire .yuz{fill:var(--bg);stroke:var(--zer);stroke-width:1.6}
+.daire .ok{fill:none;stroke:var(--zer);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.daire text{font-size:23px}
+.daire .zayif .yuz{fill:color-mix(in oklab,var(--lal) 18%,var(--bg));stroke:var(--lal);stroke-dasharray:7 8}
+.daire .ilk .yuz{stroke-width:4}
+
+/* Rooms and walls */
+.odalar .ip{fill:none;stroke:var(--zer);stroke-width:1.2;opacity:.6}
+.odalar .ip.dis{opacity:.4}
+.odalar .duvar{fill:none;stroke:var(--ink);stroke-width:3}
+.odalar .gecit{stroke:var(--lal);stroke-width:22}
+.odalar .yuz{fill:var(--bg);stroke:var(--zer);stroke-width:1.8}
+.odalar .bak .yuz{fill:color-mix(in oklab,var(--lal) 26%,var(--bg));stroke:var(--lal)}
+.odalar .degisen .yuz{fill:var(--lal)}
+.js .odalar:not(.duvarli) :is(.duvar,.gecit){opacity:0}
+html:not(.js) .odalar .dis,.odalar.duvarli .dis{opacity:0}
+
+/* A small state */
+.devlet .bagi{fill:none;stroke:var(--zer);stroke-width:1.4}
+.devlet .iz{fill:none;stroke:var(--lal);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.devlet .yuz{fill:var(--bg);stroke:var(--zer);stroke-width:1.6}
+.devlet .gecti .yuz{fill:color-mix(in oklab,var(--lal) 18%,var(--bg));stroke:var(--lal)}
+.devlet.bekcisiz [data-k=bekci] .yuz{stroke-dasharray:5 7}
+.devlet.bekcisiz [data-k=bekci] text{opacity:.4}
+.devlet text{font-size:25px}
+.devlet .is-tasi path{fill:var(--lal);transform:scale(1.5)}
+html:not(.js) .devlet .is-tasi{display:none}
+
+/* Three generations */
+.kemer .su{fill:none;stroke:var(--zer);stroke-width:1.4}
+.kemer .kiyi{fill:color-mix(in oklch,var(--zer) 20%,var(--bg));stroke:var(--zer);stroke-width:1.4}
+.kemer .kama path{fill:color-mix(in oklch,var(--zer) 34%,var(--bg));stroke:var(--zer);stroke-width:1.6;stroke-linejoin:round}
+.kemer[data-kusak="3"] .kama path{fill:color-mix(in oklab,var(--lal) 26%,var(--bg));stroke:var(--lal)}
+
+@media (max-width:720px){
+  .ekmek text,.kilit text{font-size:27px}
+  .daire text{font-size:25.8px}
+  .devlet text{font-size:30px}
+  .onlu text{font-size:44px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .ekmek .gunes,.kama{transition:transform .5s cubic-bezier(.23,1,.32,1)}
+  .is-tasi{transition:transform .45s cubic-bezier(.77,0,.175,1)}
+  .kilit .topuz{transition:transform .2s cubic-bezier(.23,1,.32,1)}
+  .ekmek .somun,.onlu .son{transition:opacity .3s ease-out}
+}

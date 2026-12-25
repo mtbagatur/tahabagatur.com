@@ -216,3 +216,7 @@ html:not(.js) .harita .yuru,.harita .yuru[hidden],.harita .kopru[hidden]{display
 }
 @media (prefers-reduced-motion:reduce){.sec{transition:none}}
 @media print{.yalniz-js,.dugmeler,.durum{display:none}}
+
+/* The door to the second walk */
+.kapi-yol{margin:28px 0 0;text-align:center;font-size:18px;color:var(--muted)}
+.kapi-yol a{display:inline-block;padding:10px 0;color:var(--ink);text-decoration-color:var(--lal);text-underline-offset:4px}

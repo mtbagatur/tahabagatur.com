@@ -10,6 +10,7 @@ const BASE_ORIGIN = 'https://tahabagatur.com';
 const BILINGUAL_PAIRS = [
   ['/', '/tr/'],
   ['/curiosity/', '/tr/curiosity/'],
+  ['/curiosity/order/', '/tr/curiosity/order/'],
   ['/notes/', '/tr/notes/'],
   ['/notes/red-team-my-own-rag-bot', '/tr/notes/red-team-my-own-rag-bot'],
   ['/notes/parallel-ai-sessions', '/tr/notes/parallel-ai-sessions'],
@@ -816,7 +817,7 @@ test.describe('11. Top bar is the same on every page', () => {
         menu: [...document.querySelectorAll('header nav a')].map((a) => `${a.textContent.trim()}→${a.getAttribute('href')}`),
       }));
       const lang = p.startsWith('/tr/') ? 'tr' : 'en';
-      const isHome = ['/', '/tr/', '/curiosity/', '/tr/curiosity/'].includes(p); // the personal pages share one menu
+      const isHome = ['/', '/tr/', '/curiosity/', '/tr/curiosity/', '/curiosity/order/', '/tr/curiosity/order/'].includes(p); // the personal pages share one menu
       const isWork = p === '/work/' || p === '/tr/work/';
       const want = isHome ? HOME_MENU[lang] : isWork ? [...MENU[lang].slice(0, 2), WORK_EXTRA[lang], MENU[lang][2]] : MENU[lang];
       if (bar.brand !== 'Taha Bagatur' || !bar.mark || JSON.stringify(bar.menu) !== JSON.stringify(want)) {
@@ -834,7 +835,7 @@ test.describe('12. Section menu on phones', () => {
     const stray = [];
     for (const width of [320, 360, 375, 414]) {
       await page.setViewportSize({ width, height: 800 });
-      for (const p of ['/', '/tr/', '/curiosity/', '/tr/curiosity/', '/work/', '/tr/work/', '/notes/', '/tr/notes/', '/tr/logs/canary/', '/404']) {
+      for (const p of ['/', '/tr/', '/curiosity/', '/tr/curiosity/', '/tr/curiosity/order/', '/work/', '/tr/work/', '/notes/', '/tr/notes/', '/tr/logs/canary/', '/404']) {
         await page.goto(p);
         await page.evaluate(() => document.fonts.ready);
         const rows = await page.evaluate(() => {
@@ -851,7 +852,7 @@ test.describe('12. Section menu on phones', () => {
 test.describe('13. Touch targets', () => {
   // A finger needs about 44px. Checked the way a finger meets the page: the points 21px above,
   // below, left and right of a control's centre must still land on that control.
-  const TOUCH_PAGES = ['/', '/tr/', '/curiosity/', '/tr/curiosity/', '/work/', '/tr/work/', '/notes/gpu-persistence-mode', '/tr/work/slow-llm-prefill', '/tr/logs/canary/', '/404', '/live/'];
+  const TOUCH_PAGES = ['/', '/tr/', '/curiosity/', '/tr/curiosity/', '/tr/curiosity/order/', '/work/', '/tr/work/', '/notes/gpu-persistence-mode', '/tr/work/slow-llm-prefill', '/tr/logs/canary/', '/404', '/live/'];
   const touchPage = async (browser, baseURL, width) => {
     const context = await browser.newContext({ baseURL, viewport: { width, height: 800 }, hasTouch: true, isMobile: true });
     const page = await context.newPage();

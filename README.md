@@ -2,13 +2,14 @@
 
 Source of [tahabagatur.com](https://tahabagatur.com), the personal site of Taha Bagatur (DevOps & MLOps engineer).
 
-Plain static HTML and CSS with no build step and no cookies. Four small first-party scripts ship: `assets/tema.js` (the day/night toggle; it keeps the choice in `localStorage`), `assets/vakit.js` (the time now, UTC+3, on the home pages' day ruler), `assets/merak.js` (the three things to try on the curiosity page) and `film/algorithm/film.js` (the short film). The only third-party script is Cloudflare Web Analytics' cookieless beacon, which Cloudflare adds when it serves the pages (see below). Every other page works with JavaScript turned off and then follows the system colour scheme. Default language is English (`/`), with a full Turkish mirror under `/tr/`. Served by Cloudflare Pages.
+Plain static HTML and CSS with no build step and no cookies. Five small first-party scripts ship: `assets/tema.js` (the day/night toggle; it keeps the choice in `localStorage`), `assets/vakit.js` (the time now, UTC+3, on the home pages' day ruler), `assets/merak.js` (the things to try on the curiosity page), `assets/duzen.js` (the same for its second walk) and `film/algorithm/film.js` (the short film). The only third-party script is Cloudflare Web Analytics' cookieless beacon, which Cloudflare adds when it serves the pages (see below). Every other page works with JavaScript turned off and then follows the system colour scheme. Default language is English (`/`), with a full Turkish mirror under `/tr/`. Served by Cloudflare Pages.
 
 ## Layout
 
 - `index.html`, `tr/index.html`: home pages (EN / TR), about the person: the way into the curiosity page, the agents, the game, the letter, contact. No work content; only a small menu link to `/work/`. Text marked `data-placeholder` is not final
 - `work/index.html`, `tr/work/index.html`: the work page (cases, notes, agents, tools, talks, questions, CV)
 - `curiosity/index.html`, `tr/curiosity/index.html`: one walk in eight stops, each with one thing to try: matching stones and sheep, carrying, completing the square, the seven bridges, the four cards, an adder made of logic, tit for tat, and the sentence that cannot be proved. Drawings are inline SVG, styled by `assets/merak.css` and driven by `assets/merak.js`; without the script the stories and the worked answers are still there
+- `curiosity/order/index.html`, `tr/curiosity/order/index.html`: the second walk, in seven stops: bread, groups of ten, three keys, the circle of justice, rooms and walls, a small state of agents, three generations (`assets/duzen.js`, `assets/duzen.css`)
 - `assets/img/`: stills on the home pages, captured from the game itself
 - `assets/vakit.js`: the time now (UTC+3) on the home pages' day ruler (first-party, no network, no storage); without it the ruler still shows the 05:30 mark
 - `work/*.html`, `tr/work/*.html`: case studies (`/work/<slug>`)
