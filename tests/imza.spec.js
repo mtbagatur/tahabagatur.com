@@ -1,5 +1,7 @@
 // @ts-check
-// Home signature: the day ruler in the hero. The Bekci figure stands in the proof ledger of the work page.
+// Home signature: the day ruler in the hero, which is also the ground the stones stand on.
+// The mark on the line is .gun-mark.now; its label (.gun-simdi) sits under the line, clear of the stones.
+// The Bekci figure stands in the proof ledger of the work page.
 const { test, expect } = require('@playwright/test');
 
 // Türkiye is UTC+3 all year.
@@ -27,14 +29,15 @@ const HOMES = [
 async function openAt(page, path, hhmm) {
   await page.clock.setFixedTime(bursa(hhmm));
   await page.goto(path);
-  const now = page.locator('.gun-mark.now');
+  const now = page.locator('.gun-simdi');
   await expect(now).toHaveText(new RegExp(`^(now|şimdi) ${hhmm}$`));
-  await now.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
+  await expect(page.locator('.gun-mark.now')).toBeVisible();
+  await page.evaluate(() => Promise.all([...document.querySelectorAll('.gun-mark.now, .gun-simdi')].flatMap((el) => el.getAnimations({ subtree: true })).map((a) => a.finished)));
 }
 
 /** Where a mark stands on the ruler, as a share of the ruler's width. */
 const shareOfRuler = (page, mark) => page.evaluate((sel) => {
-  const rule = document.querySelector('.home-hero .gun-rule').getBoundingClientRect();
+  const rule = document.querySelector('.acilis .gun-rule').getBoundingClientRect();
   const m = document.querySelector(sel).getBoundingClientRect();
   return (m.left + m.width / 2 - rule.left) / rule.width;
 }, mark);
@@ -43,10 +46,12 @@ for (const home of HOMES) {
   test.describe(`Home signature (${home.lang})`, () => {
     test('the day ruler marks 05:30 and the current time', async ({ page }) => {
       await openAt(page, home.path, '13:00');
-      await expect(page.locator('.home-hero .gun-rule')).toBeVisible();
+      await expect(page.locator('.acilis .gun-rule')).toBeVisible();
       await expect(page.locator('.gun-hours .gun-start')).toHaveText(home.start);
       expect(await shareOfRuler(page, '.gun-mark.start')).toBeCloseTo(5.5 / 24, 2);
       expect(await shareOfRuler(page, '.gun-mark.now')).toBeCloseTo(13 / 24, 2);
+      // The label stands under its own mark.
+      expect(await page.evaluate(() => { const m = document.querySelector('.gun-mark.now').getBoundingClientRect(), l = document.querySelector('.gun-simdi i').getBoundingClientRect(); return m.left + m.width / 2 >= l.left - 1 && m.left + m.width / 2 <= l.right + 1 && l.top >= m.top; })).toBe(true);
       // The drawing is one image to assistive technology; its name says the same in words.
       await expect(page.getByRole('img', { name: home.live('13:00'), exact: true })).toBeVisible();
     });
@@ -54,31 +59,31 @@ for (const home of HOMES) {
     test('the now-mark follows the clock', async ({ page }) => {
       await page.clock.install({ time: bursa('13:00') });
       await page.goto(home.path);
-      await expect(page.locator('.gun-mark.now')).toHaveText(`${home.now} 13:00`);
+      await expect(page.locator('.gun-simdi')).toHaveText(`${home.now} 13:00`);
       await page.clock.fastForward('02:30:00');
-      await expect(page.locator('.gun-mark.now')).toHaveText(`${home.now} 15:30`);
+      await expect(page.locator('.gun-simdi')).toHaveText(`${home.now} 15:30`);
       expect(await shareOfRuler(page, '.gun-mark.now')).toBeCloseTo(15.5 / 24, 2);
       await expect(page.getByRole('img', { name: home.live('15:30'), exact: true })).toBeVisible();
     });
 
     test('the time label clears the introduction above it', async ({ page }) => {
       await openAt(page, home.path, '13:00');
-      const lede = await page.locator('.home-hero .lede.is').boundingBox();
-      const label = await page.locator('.gun-mark.now i').boundingBox();
+      const lede = await page.locator('.acilis .lede').boundingBox();
+      const label = await page.locator('.gun-simdi i').boundingBox();
       expect(label.y).toBeGreaterThanOrEqual(lede.y + lede.height + 16);
     });
 
     for (const width of [375, 900, 1440]) {
-      test(`the ruler leaves the compass rose where the live look has it at ${width}px`, async ({ page }) => {
+      test(`the ruler does not move the compass rose at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         await openAt(page, home.path, '13:00');
         const rose = () => page.evaluate(() => {
-          const r = document.querySelector('.home-hero .rhumb .port').getBoundingClientRect();
+          const r = document.querySelector('.acilis .harita .port').getBoundingClientRect();
           return { x: r.left + r.width / 2, y: r.top + r.height / 2, size: r.width };
         });
         const withRuler = await rose();
-        // Without the ruler the hero is as tall as it is on the live site.
-        await page.evaluate(() => document.querySelector('.home-hero .gun').remove());
+        // The rose hangs from the top of the page; taking the ruler and its labels out leaves it where it was.
+        await page.evaluate(() => document.querySelectorAll('.acilis .gun, .acilis .gun-simdi, .acilis .gun-hours').forEach((el) => el.remove()));
         const live = await rose();
         expect(withRuler.x).toBeCloseTo(live.x, 0);
         expect(withRuler.y).toBeCloseTo(live.y, 0);
@@ -92,17 +97,20 @@ for (const home of HOMES) {
         for (const hhmm of ['00:00', '05:30', '12:00', '23:59']) {
           await openAt(page, home.path, hhmm);
           const found = await page.evaluate(() => {
-            const wrap = document.querySelector('.home-hero .wrap');
+            const wrap = document.querySelector('.acilis .wrap');
             const pad = parseFloat(getComputedStyle(wrap).paddingLeft);
             const edge = wrap.getBoundingClientRect();
             const box = (el) => { const r = el.getBoundingClientRect(); return { text: el.textContent, left: r.left, right: r.right, top: r.top, bottom: r.bottom }; };
             const shown = (el) => el.getClientRects().length > 0;
             const hours = [...document.querySelectorAll('.gun-hours > span')].filter(shown).map(box);
-            const now = box(document.querySelector('.gun-mark.now i'));
+            const now = box(document.querySelector('.gun-simdi i'));
             const startMark = box(document.querySelector('.gun-mark.start'));
             const outside = [...hours, now].filter((b) => b.left < edge.left + pad - 1 || b.right > edge.right - pad + 1).map((b) => b.text);
             const touching = hours.filter((b, i) => i > 0 && b.left < hours[i - 1].right + 6).map((b) => `${b.text} runs into the label before it`);
-            if (now.bottom > startMark.top) touching.push('the time label sits on the 05:30 mark');
+            // The time label has a row of its own: under the line and its marks, above the hours.
+            const meets = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+            if (meets(now, startMark)) touching.push('the time label sits on the 05:30 mark');
+            for (const h of hours) if (meets(now, h)) touching.push(`the time label sits on ${h.text}`);
             return { outside, touching, extra: document.documentElement.scrollWidth - document.documentElement.clientWidth };
           });
           expect(found.outside, `${hhmm}: labels outside the content column`).toEqual([]);
@@ -119,6 +127,7 @@ for (const home of HOMES) {
       await expect(page.locator('.gun-hours .gun-start')).toHaveText(home.start);
       await expect(page.locator('.gun-mark.start')).toBeVisible();
       await expect(page.locator('.gun-mark.now')).toBeHidden();
+      await expect(page.locator('.gun-simdi')).toBeHidden();
       await expect(page.getByRole('img', { name: home.still, exact: true })).toBeVisible();
       await context.close();
     });
@@ -127,15 +136,17 @@ for (const home of HOMES) {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.clock.setFixedTime(bursa('13:00'));
       await page.goto(home.path);
-      await expect(page.locator('.gun-mark.now')).toHaveText(`${home.now} 13:00`);
-      expect(await page.locator('.gun-mark.now').evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+      await expect(page.locator('.gun-simdi')).toHaveText(`${home.now} 13:00`);
+      expect(await page.evaluate(() => [...document.querySelectorAll('.gun-mark.now, .gun-simdi')].flatMap((el) => el.getAnimations({ subtree: true })).length)).toBe(0);
     });
 
     test('a printed page leaves the live ruler out', async ({ page }) => {
       await openAt(page, home.path, '13:00');
       await page.emulateMedia({ media: 'print' });
-      await expect(page.locator('.home-hero .gun')).toBeHidden();
-      await expect(page.locator('.home-hero h1')).toBeVisible();
+      await expect(page.locator('.acilis .gun')).toBeHidden();
+      await expect(page.locator('.acilis .gun-simdi')).toBeHidden();
+      await expect(page.locator('.acilis .gun-hours')).toBeHidden();
+      await expect(page.locator('.acilis h1')).toBeVisible();
     });
 
     test('the ruler script runs without console noise under the site security policy', async ({ page }) => {
@@ -144,9 +155,9 @@ for (const home of HOMES) {
       page.on('pageerror', (e) => noise.push(`pageerror: ${e.message}`));
       const response = await page.goto(home.path);
       expect(response.headers()['content-security-policy']).toContain("script-src 'self'");
-      await expect(page.locator('.gun-mark.now')).toHaveText(new RegExp(`^${home.now} \\d\\d:\\d\\d$`));
+      await expect(page.locator('.gun-simdi')).toHaveText(new RegExp(`^${home.now} \\d\\d:\\d\\d$`));
       // No inline style attributes in the markup: the ruler works under a stricter style policy too.
-      await expect(page.locator('.home-hero .gun [style]:not(.gun-mark.now)')).toHaveCount(0);
+      await expect(page.locator('.acilis .gun [style]:not(.gun-mark.now)')).toHaveCount(0);
       expect(noise).toEqual([]);
     });
 

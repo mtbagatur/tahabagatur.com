@@ -2,7 +2,7 @@
 
 Source of [tahabagatur.com](https://tahabagatur.com), the personal site of Taha Bagatur (DevOps & MLOps engineer).
 
-Plain static HTML and CSS with no build step and no cookies. Five small first-party scripts ship: `assets/tema.js` (the day/night toggle; it keeps the choice in `localStorage`), `assets/vakit.js` (the time now, UTC+3, on the home pages' day ruler), `assets/merak.js` (the things to try on the curiosity page), `assets/duzen.js` (the same for its second walk) and `film/algorithm/film.js` (the short film). The only third-party script is Cloudflare Web Analytics' cookieless beacon, which Cloudflare adds when it serves the pages (see below). Every other page works with JavaScript turned off and then follows the system colour scheme. Default language is English (`/`), with a full Turkish mirror under `/tr/`. Served by Cloudflare Pages.
+Plain static HTML and CSS with no build step and no cookies. Eight small first-party scripts ship: `assets/tema.js` (the day/night toggle; it keeps the choice in `localStorage`), `assets/vakit.js` (the time now, UTC+3, on the home pages' day ruler), `assets/merak.js` (the things to try on the curiosity page), `assets/duzen.js` (the same for its second walk), `assets/kopru.js` and `assets/ana.js` (the stones on the home pages that become a bridge, and the dashed route from the compass rose; that the bridge stands is kept in `localStorage`), `assets/rol.js` (the role game) and `film/algorithm/film.js` (the short film). The only third-party script is Cloudflare Web Analytics' cookieless beacon, which Cloudflare adds when it serves the pages (see below). Every other page works with JavaScript turned off and then follows the system colour scheme. Default language is English (`/`), with a full Turkish mirror under `/tr/`. Served by Cloudflare Pages.
 
 ## Layout
 
@@ -11,6 +11,8 @@ Plain static HTML and CSS with no build step and no cookies. Five small first-pa
 - `curiosity/index.html`, `tr/curiosity/index.html`: one walk in eight stops, each with one thing to try: matching stones and sheep, carrying, completing the square, the seven bridges, the four cards, an adder made of logic, tit for tat, and the sentence that cannot be proved. Drawings are inline SVG, styled by `assets/merak.css` and driven by `assets/merak.js`; without the script the stories and the worked answers are still there
 - `curiosity/order/index.html`, `tr/curiosity/order/index.html`: the second walk, in seven stops: bread, groups of ten, three keys, the circle of justice, rooms and walls, a small state of agents, three generations (`assets/duzen.js`, `assets/duzen.css`)
 - `assets/img/`: stills on the home pages, captured from the game itself
+- `assets/ana.css`, `assets/kopru.js`, `assets/ana.js`: the home pages only. The day ruler is the ground the stones stand on; a tap, a drag or Enter on the orange stone builds the arch. Without JavaScript the ruler stays and one line says the stones need it. The photograph band (`figure.bant`) and the listening link are in the markup but hidden until a real photograph and a recording exist
+- `curiosity/role/index.html`, `tr/curiosity/role/index.html`: the role game, three roles played with the same nine stones (`assets/rol.js`, `assets/rol.css`)
 - `assets/vakit.js`: the time now (UTC+3) on the home pages' day ruler (first-party, no network, no storage); without it the ruler still shows the 05:30 mark
 - `work/*.html`, `tr/work/*.html`: case studies (`/work/<slug>`)
 - `notes/index.html`, `tr/notes/index.html`: notes index (`/notes/`)
@@ -28,6 +30,7 @@ Plain static HTML and CSS with no build step and no cookies. Five small first-pa
 - `scripts/build-live.py`: renders the EN/TR static status pages from `live/data.json` (the public data export contract for open-ops-lab). Start with `python3 scripts/build-live.py && node scripts/og.mjs`; see the live-data section below.
 - `scripts/og.mjs`: one social preview card per page (`og/…png`), rendered from the page's own og:title/description; re-renders only what changed. `--check` fails on stale cards (also run by the test suite). Pre-commit hook (`scripts/hooks`, enable once with `git config core.hooksPath scripts/hooks`) runs it automatically. Home pages keep the hand-made `/og.png`.
 - `tests/site.spec.js`: Playwright + axe-core end-to-end and WCAG AA accessibility suite
+- `tests/kopru.spec.js`, `tests/rol.spec.js`: the bridge on the home pages (mouse, touch, keyboard, reduced motion, no JavaScript, print) and the role game
 
 ## Check & Test
 

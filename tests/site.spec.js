@@ -11,6 +11,7 @@ const BILINGUAL_PAIRS = [
   ['/', '/tr/'],
   ['/curiosity/', '/tr/curiosity/'],
   ['/curiosity/order/', '/tr/curiosity/order/'],
+  ['/curiosity/role/', '/tr/curiosity/role/'],
   ['/notes/', '/tr/notes/'],
   ['/notes/red-team-my-own-rag-bot', '/tr/notes/red-team-my-own-rag-bot'],
   ['/notes/parallel-ai-sessions', '/tr/notes/parallel-ai-sessions'],
@@ -377,30 +378,35 @@ test('Retired service URLs redirect away and the work pages avoid employment-see
   }
 });
 
-test('the home pages are about the person: no work sections, and the work page is easy to find: in the menu and beside the main button', async ({ page }) => {
+test('the home pages are about the person: a headline, the stones, three doors into curiosity, the roles, the game, the letter and a hello; the work page is in the menu', async ({ page }) => {
   for (const p of ['/', '/tr/']) {
     await page.goto(p);
     await expect(page).toHaveTitle('Taha Bagatur');
-    expect(await page.locator('main section').evaluateAll((els) => els.map((e) => e.id))).toEqual(['me', 'curiosity', 'agents', 'built', 'letter', 'contact']);
+    expect(await page.locator('main section').evaluateAll((els) => els.map((e) => e.id))).toEqual(['curiosity', 'agents', 'built', 'letter', 'contact']);
     await expect(page.locator('h1')).toHaveText(p === '/' ? 'I’m Taha. An engineer who thinks in stories.' : 'Ben Taha. Hikâyelerle düşünen bir mühendis.');
-    await expect(page.locator('.home-hero .lede').first()).toHaveText(p === '/' ? 'I look for the math in stories, and the story in math.' : 'Hikâyede matematiği, matematikte hikâyeyi ararım.');
-    // One line says the trade (Taha, 25.12); below it nothing talks about the job, except the one link that leads to it.
-    await expect(page.locator('.home-hero .lede.is')).toHaveText(p === '/' ? 'I build AI systems and keep them running.' : 'Yapay zekâ sistemleri kurar, çalışır hâlde tutarım.');
-    const body = (await page.locator('main').innerText()).replace(await page.locator('h1').innerText(), '').replace(await page.locator('.home-hero .cta-alt').innerText(), '');
+    // One line under the headline, and nothing else before the stones.
+    await expect(page.locator('.acilis .lede')).toHaveText([p === '/' ? 'I look for the math in stories, and the story in math.' : 'Hikâyede matematiği, matematikte hikâyeyi ararım.']);
+    await expect(page.locator('.acilis a')).toHaveCount(0);
+    // Below the headline nothing talks about the job.
+    const body = (await page.locator('main').innerText()).replace(await page.locator('h1').innerText(), '');
     expect(body).not.toMatch(/engineer|mühendis|devops|mlops|kubernetes|LLM|\bRAG\b|\bCV\b/i);
     await expect(page.locator('a[href="/cv.pdf"]')).toHaveCount(0);
-    // Two ways to the work page from the body: beside the main button, and under what I've built.
-    await expect(page.locator('main a[href*="/work/"]')).toHaveCount(2);
-    await expect(page.locator(`#built .tum a[href="${p}work/"]`)).toBeVisible();
-    await expect(page.locator(`.home-hero .cta a.btn + a.cta-alt[href="${p}work/"]`)).toHaveText(p === '/' ? 'or see my engineering work →' : 'ya da mühendislik işlerime bak →');
+    // The short home (Taha, 26.12) keeps the work page one step away: in the menu, on every screen size.
+    const work = page.locator(`header nav a.work[href="${p}work/"]`);
+    await expect(work).toHaveCount(1);
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect(work).toBeInViewport({ ratio: 1 });
+    }
     // In the menu it reads like the other items: same size, same colour.
     const menu = await page.locator('header nav a').evaluateAll((els) => els.map((a) => { const c = getComputedStyle(a); return c.fontSize + ' ' + c.color; }));
     expect(new Set(menu).size).toBe(1);
-    // One note is linked: how the agents stay safe, from the Divan.
-    expect(await page.locator('main a[href*="/notes/"]').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual([`${p}notes/bekci-agent-security`]);
+    // Every menu item that points into this page finds its part.
+    for (const href of await page.locator(`header nav a[href^="${p}#"]`).evaluateAll((els) => els.map((a) => a.getAttribute('href')))) {
+      await expect(page.locator(`main ${href.slice(href.indexOf('#'))}`), href).toHaveCount(1);
+    }
     // One plain address, in the contact part.
     expect(await page.locator('a[href^="mailto:"]').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual(['mailto:taha@tahabagatur.com']);
-    await expect(page.locator(`header nav a.work[href="${p}work/"]`)).toHaveCount(1);
     // The search snippet says what the page says: the headline and the line under it.
     expect(await page.locator('meta[name="description"]').getAttribute('content')).toBe(p === '/' ? "I'm Taha, an engineer who thinks in stories. I look for the math in stories, and the story in math." : 'Ben Taha, hikâyelerle düşünen bir mühendis. Hikâyede matematiği, matematikte hikâyeyi ararım.');
     const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
@@ -409,22 +415,51 @@ test('the home pages are about the person: no work sections, and the work page i
   }
 });
 
-test('the home pages invite to the two walks, three stories each by name, no film frames; the game keeps its own scene', async ({ page }) => {
+test('the home pages open three doors into curiosity, each with one line of what is behind it; the roles and the game keep their own buttons', async ({ page }) => {
+  const DOORS = {
+    '/': [['curiosity/', 'What is math, really?', 'It starts with a stone in a shepherd’s pouch. Eight stops.'], ['curiosity/order/', 'What makes a bridge?', 'From a loaf of bread to Rome, and on to my AI agents. Seven stops.'], ['film/algorithm/', 'Algorithm was a man’s name', '9th century. 78 seconds.']],
+    '/tr/': [['curiosity/', 'Matematik aslında ne?', 'Bir çobanın kesesindeki taştan başlar. Sekiz durak.'], ['curiosity/order/', 'Yığını köprü yapan ne?', 'Bir ekmekten Roma’ya, oradan yapay zekâ ajanlarıma. Yedi durak.'], ['film/algorithm/', 'Algoritma bir adamın adı', '9. yüzyıl. 78 saniye.']],
+  };
   for (const p of ['/', '/tr/']) {
     await page.goto(p);
     const invite = page.locator('#curiosity');
     await expect(invite.locator('h2')).toHaveText(p === '/' ? 'Curiosity' : 'Merak');
     await expect(invite.locator('.lead')).toHaveText(p === '/' ? 'Every story has its math, and every piece of math has its story.' : 'Her hikâyenin bir matematiği, her matematiğin bir hikâyesi var.');
-    expect(await invite.locator('a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual(['#film', '#bridges', '#cards', '', 'order/#bread', 'order/#keys', 'order/#circle', 'order/'].map((u) => `${p}curiosity/${u}`));
-    // One pile and one bridge, of the same eleven stones.
-    const stones = await invite.locator('.taslar').evaluateAll((els) => els.map((e) => [...e.querySelectorAll('path:not(.yer-cizgi)')].map((x) => x.getAttribute('d')).sort()));
-    expect(stones[0]).toHaveLength(11);
-    expect(stones[1]).toEqual(stones[0]);
-    await expect(page.locator(`#agents .aside a[href="${p}curiosity/order/#state"]`)).toHaveCount(1);
+    const doors = invite.locator('.yollar a');
+    expect(await doors.evaluateAll((els) => els.map((a) => [a.getAttribute('href'), a.firstChild.textContent, a.querySelector('small').textContent]))).toEqual(DOORS[p].map(([u, name, hint]) => [p + u, name, hint]));
+    expect(await invite.locator('a').count()).toBe(3);
+    // The hint is its own line under the name, and the film says it is a film.
+    for (const a of await doors.all()) {
+      expect(await a.evaluate((el) => { const s = el.querySelector('small').getBoundingClientRect(); const r = document.createRange(); r.selectNodeContents(el.firstChild); return s.top >= r.getBoundingClientRect().bottom - 4; })).toBe(true);
+    }
+    await expect(invite.locator('.yollar li').nth(2).locator('.gloss')).toHaveText('film');
     await expect(invite.locator('img, video, canvas, .shelf')).toHaveCount(0);
+    // The roles: one heading, two sentences, one button to the role game.
+    await expect(page.locator('#agents h2')).toHaveText(p === '/' ? 'I handed out the roles.' : 'Rolleri ben dağıtırdım.');
+    await expect(page.locator('#agents p')).toHaveText([p === '/' ? 'As a child I would gather my siblings and shoot films. Today I hand out the roles to AI agents.' : 'Çocukken kardeşlerimi toplar, film çekerdim. Bugün rolleri yapay zekâ ajanlarına dağıtıyorum.']);
+    await expect(page.locator(`#agents a.btn[href="${p}curiosity/role/"]`)).toHaveText(p === '/' ? 'Which role will you take today? →' : 'Bugün hangi rolü alırsın? →');
+    await expect(page.locator('#agents a')).toHaveCount(1);
     await expect(page.locator(`#breath a.btn[href="https://kiris.tahabagatur.com/${p === '/' ? 'en/' : ''}"]`)).toHaveCount(1);
+    await expect(page.locator('#built a')).toHaveCount(1);
     await expect(page.locator('#agents .gloss')).toHaveCount(0);
     await expect(page.locator('footer a')).toHaveCount(0);
+  }
+});
+
+test('what is not ready stays out of the home pages: no listening link, and the photograph band takes no room until a real photograph is in it', async ({ page }) => {
+  for (const p of ['/', '/tr/']) {
+    await page.goto(p);
+    await expect(page.locator('main a, main button').filter({ hasText: /Dinle|Listen/ })).toHaveCount(0);
+    await expect(page.locator('main audio')).toHaveCount(0);
+    const band = page.locator('main figure.bant');
+    await expect(band).toHaveCount(1);
+    await expect(band).toBeHidden();
+    await expect(band.locator('img, picture, source')).toHaveCount(0);
+    expect(await band.evaluate((el) => el.getBoundingClientRect().height)).toBe(0);
+    // The first screen runs straight into Curiosity: no empty band between them.
+    expect(await page.evaluate(() => document.querySelector('#curiosity').getBoundingClientRect().top - document.querySelector('.acilis').getBoundingClientRect().bottom)).toBe(0);
+    // No picture on the page other than the night scene of the game.
+    expect(await page.locator('main img').evaluateAll((els) => els.map((i) => i.getAttribute('src')))).toEqual(['/assets/img/kiris-wide-1440.webp']);
   }
 });
 
@@ -477,8 +512,13 @@ test('on phones the compass rose stays above the headline', async ({ page }) => 
       await page.goto(p);
       const gap = await page.evaluate(() => {
         // The ink of the headline's first line against the drawn star (the rose without its thin outer rings).
-        const r = document.createRange(); r.selectNodeContents(document.querySelector('h1'));
-        const line = r.getClientRects()[0], star = document.querySelector('.rose .pt').getBoundingClientRect();
+        // Measured on the words themselves, so a first line that is a block of its own counts by its text, not by its box.
+        const rects = [];
+        const walk = document.createTreeWalker(document.querySelector('h1'), NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) { const r = document.createRange(); r.selectNodeContents(n); rects.push(...r.getClientRects()); }
+        const first = rects[0], same = rects.filter((q) => q.top < first.top + first.height / 2);
+        const line = { top: first.top, height: first.height, right: Math.max(...same.map((q) => q.right)) };
+        const star = document.querySelector('.rose .pt').getBoundingClientRect();
         return Math.max(line.top + line.height * .2 - star.bottom, star.left - line.right);
       });
       expect(gap, `${p} at ${width}px`).toBeGreaterThanOrEqual(0);
@@ -565,12 +605,13 @@ test.describe('6. Bottom-of-page account links open in a new tab', () => {
 
 test.describe('6b. The letter: a plain form, no script and no cookie', () => {
   for (const [p, name, dil, email, ad, btn] of [['/', 'Walk with me', 'en', 'Email', 'Name (optional)', 'Join by email'], ['/tr/', 'Yol arkadaşım ol', 'tr', 'E-posta', 'Ad (isteğe bağlı)', 'E-postayla katıl']]) {
-    test(`${p}: the first button leads to the walks; the letter opens the closing, a labelled form that posts to the list`, async ({ page }) => {
+    test(`${p}: the orange stone is on the first screen; the letter opens the closing, a labelled form that posts to the list`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(p);
-      const first = page.locator('.home-hero .btn');
-      await expect(first).toBeInViewport({ ratio: 1 });
-      await expect(first).toHaveAttribute('href', `${p}curiosity/`);
+      // The first thing to do is on the first screen, with the sentence that says so.
+      await expect(page.locator('#tas')).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('#soz')).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('#soz')).toHaveText(dil === 'tr' ? 'Turuncu taşa dokun.' : 'Touch the orange stone.');
       await expect(page.locator('#built + #letter').getByRole('heading', { name, level: 2 })).toBeVisible();
       const form = page.locator('#letter form.abone');
       await expect(form).toHaveAttribute('method', 'post');
@@ -615,14 +656,24 @@ test.describe('6b. The letter: a plain form, no script and no cookie', () => {
       await expect(note).not.toContainText(dil === 'tr' ? 'iletin' : 'message if');
     });
 
-    test(`${p}: the time on the ruler stays clear of the button above it`, async ({ page }) => {
+    test(`${p}: the time on the ruler stays clear of the words around it`, async ({ page }) => {
       await page.clock.install({ time: new Date('2026-12-17T02:00:00+03:00') });
       for (const width of [320, 375, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(p);
         await page.evaluate(() => document.fonts.ready);
-        const b = await page.locator('.home-hero .btn').boundingBox(); const t = await page.locator('.gun-mark.now i').boundingBox();
-        expect(t.y - (b.y + b.height), `at ${width}px`).toBeGreaterThanOrEqual(12);
+        await expect(page.locator('.gun-simdi')).toHaveText(/02:00$/);
+        // The label has clear room on every side: the sentence, the note under it and the hours never come closer than 6px.
+        const gaps = await page.evaluate(() => {
+          const t = document.querySelector('.gun-simdi i').getBoundingClientRect();
+          return [...document.querySelectorAll('.acilis .lede, #soz, #olcu, .acilis .gun-hours > span')].filter((el) => el.getClientRects().length && el.textContent.trim()).map((el) => {
+            const r = el.getBoundingClientRect();
+            const dx = Math.max(r.left - t.right, t.left - r.right), dy = Math.max(r.top - t.bottom, t.top - r.bottom);
+            return [el.textContent.trim().slice(0, 16), Math.round(Math.max(dx, dy))];
+          });
+        });
+        expect(gaps.length, `at ${width}px`).toBeGreaterThanOrEqual(6);
+        for (const [what, gap] of gaps) expect(gap, `at ${width}px: ${what}`).toBeGreaterThanOrEqual(6);
       }
     });
   }
@@ -647,16 +698,10 @@ test.describe('7. Touch feedback and wide tables', () => {
     expect(css).toMatch(/\.case-card:active[^{]*\{opacity:\.7\}/);
   });
 
-  test('the Divan lives on the home pages: five public seats, no private ones, and its links say they leave the site', async ({ page }) => {
-    for (const p of ['/', '/tr/']) {
+  test('no page names the private agents: the home pages speak of roles, the work pages of work', async ({ page }) => {
+    for (const p of ['/', '/tr/', '/curiosity/role/', '/tr/curiosity/role/']) {
       await page.goto(p);
-      await expect(page.locator('#agents .agent-list .name')).toHaveText(['Lala', 'Kurmay', 'Bekçi', 'Ulak', 'Tuğra']);
-      for (const href of ['https://ulak.tahabagatur.com/', 'https://github.com/mtbagatur/bekci']) {
-        const a = page.locator(`#built a[href="${href}"]`);
-        await expect(a).toHaveAttribute('target', '_blank');
-        await expect(a).toHaveAttribute('rel', 'noopener noreferrer');
-        await expect(a).toHaveAccessibleDescription(p === '/' ? '(opens in a new tab)' : '(yeni sekmede açılır)');
-      }
+      await expect(page.locator('main .agent-list')).toHaveCount(0);
       // Agents that handle private matters are never named, anywhere on the page or in its source.
       expect(await page.content()).not.toMatch(/Gönül|Gonul|Hekim|Ocak(?! 20\d\d)|Defterdar|Rütbe|Rutbe|Akıncı|Akinci|Kalyon/i);
     }
@@ -823,7 +868,7 @@ test.describe('11. Top bar is the same on every page', () => {
         menu: [...document.querySelectorAll('header nav a')].map((a) => `${a.textContent.trim()}→${a.getAttribute('href')}`),
       }));
       const lang = p.startsWith('/tr/') ? 'tr' : 'en';
-      const isHome = ['/', '/tr/', '/curiosity/', '/tr/curiosity/', '/curiosity/order/', '/tr/curiosity/order/'].includes(p); // the personal pages share one menu
+      const isHome = ['/', '/tr/', '/curiosity/', '/tr/curiosity/', '/curiosity/order/', '/tr/curiosity/order/', '/curiosity/role/', '/tr/curiosity/role/'].includes(p); // the personal pages share one menu
       const isWork = p === '/work/' || p === '/tr/work/';
       const want = isHome ? HOME_MENU[lang] : isWork ? [...MENU[lang].slice(0, 2), WORK_EXTRA[lang], MENU[lang][2]] : MENU[lang];
       if (bar.brand !== 'Taha Bagatur' || !bar.mark || JSON.stringify(bar.menu) !== JSON.stringify(want)) {
@@ -867,26 +912,32 @@ test.describe('13. Touch targets', () => {
     return page;
   };
 
-  test('the way to the work page beside the main button is finger-sized and fits a 320px screen', async ({ browser, baseURL }) => {
+  test('the orange stone and the way back to the pile are finger-sized and fit a 320px screen', async ({ browser, baseURL }) => {
+    test.setTimeout(60000); // four bridges are built stone by stone, about four seconds each
     for (const width of [320, 375]) {
       const page = await touchPage(browser, baseURL, width);
       for (const p of ['/', '/tr/']) {
         await page.goto(p);
-        await page.evaluate(() => document.fonts.ready);
-        const m = await page.evaluate(() => {
-          const box = (q) => document.querySelector(q).getBoundingClientRect();
-          const alt = box('.home-hero .cta .cta-alt');
-          const btn = box('.home-hero .cta .btn');
-          const apart = alt.left >= btn.right || alt.top >= btn.bottom;
-          return { h: alt.height, right: alt.right, apart, toRuler: box('.home-hero .gun').top - alt.bottom, wide: document.documentElement.scrollWidth, vw: innerWidth };
-        });
-        expect(m.h, `${p} at ${width}px: height`).toBeGreaterThanOrEqual(44);
-        expect(m.right, `${p} at ${width}px: inside the screen`).toBeLessThanOrEqual(width);
-        expect(m.apart, `${p} at ${width}px: clear of the main button`).toBe(true);
-        expect(m.toRuler, `${p} at ${width}px: clear of the day ruler`).toBeGreaterThanOrEqual(0);
-        expect(m.wide, `${p} at ${width}px: no sideways scroll`).toBeLessThanOrEqual(m.vw);
-        await page.locator('.home-hero .cta .cta-alt').tap();
-        await expect(page).toHaveURL(new RegExp(`${p}work/$`));
+        await page.evaluate(() => { localStorage.removeItem('tb-kopru'); return document.fonts.ready; });
+        await page.reload();
+        const box = (q) => page.evaluate((sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return { w: r.width, h: r.height, left: r.left, right: r.right, top: r.top, bottom: r.bottom }; }, q);
+        const stone = await box('#tas');
+        expect(Math.min(stone.w, stone.h), `${p} at ${width}px: the stone`).toBeGreaterThanOrEqual(44);
+        expect(stone.left, `${p} at ${width}px: inside the screen`).toBeGreaterThanOrEqual(0);
+        expect(stone.right, `${p} at ${width}px: inside the screen`).toBeLessThanOrEqual(width);
+        await page.locator('#tas').tap();
+        await expect(page.locator('#yer')).toHaveAttribute('data-durum', 'kopru', { timeout: 9000 });
+        const again = page.locator('#bastan');
+        await expect(again).toBeVisible();
+        const b = await box('#bastan');
+        expect(b.h, `${p} at ${width}px: height`).toBeGreaterThanOrEqual(44);
+        expect(b.w, `${p} at ${width}px: width`).toBeGreaterThanOrEqual(44);
+        expect(b.right, `${p} at ${width}px: inside the screen`).toBeLessThanOrEqual(width);
+        // Clear of the day ruler and its labels.
+        expect(await page.evaluate(() => { const r = document.querySelector('#bastan').getBoundingClientRect(); return [...document.querySelectorAll('.acilis .gun-rule, .acilis .gun-hours > span, .gun-simdi i')].filter((el) => el.getClientRects().length).every((el) => { const q = el.getBoundingClientRect(); return q.bottom <= r.top || q.top >= r.bottom || q.right <= r.left || q.left >= r.right; }); }), `${p} at ${width}px: clear of the day ruler`).toBe(true);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${p} at ${width}px: no sideways scroll`).toBeLessThanOrEqual(0);
+        await again.tap();
+        await expect(page.locator('#yer')).toHaveAttribute('data-durum', 'yigin', { timeout: 9000 });
       }
       await page.context().close();
     }
@@ -1148,9 +1199,9 @@ test.describe('16. Printing', () => {
       const got = await page.evaluate(() => {
         const css = (sel, prop) => getComputedStyle(document.querySelector(sel))[prop];
         return {
-          body: css('body', 'backgroundColor'), lead: css('#agents .lead', 'color'), agents: css('#agents', 'backgroundColor'),
-          breath: css('#breath', 'backgroundColor'), breathText: css('#breath p', 'color'), btn: css('#breath .btn', 'color'),
-          tema: css('header .tema', 'display'), mark: getComputedStyle(document.querySelector('.mark .m-ust')).fill, breathHeight: document.querySelector('#breath').getBoundingClientRect().height,
+          body: css('body', 'backgroundColor'), lead: css('#agents p', 'color'), agents: css('#agents', 'backgroundColor'),
+          breath: css('#built', 'backgroundColor'), breathText: css('#breath p', 'color'), btn: css('#breath .btn', 'color'),
+          tema: css('header .tema', 'display'), mark: getComputedStyle(document.querySelector('.mark .m-ust')).fill, breathHeight: document.querySelector('#built').getBoundingClientRect().height,
         };
       });
       const white = ['rgb(255, 255, 255)', 'rgba(0, 0, 0, 0)'];

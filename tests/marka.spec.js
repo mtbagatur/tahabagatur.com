@@ -87,7 +87,7 @@ for (const [name, system, stored, look] of SCHEMES) {
       const cs = (sel, pseudo) => getComputedStyle(document.querySelector(sel), pseudo || null);
       return {
         zemin: cs('body').backgroundColor, metin: cs('body').color, vurgu: cs('#contact .big em').color,
-        night: [cs('#breath .btn').backgroundColor, cs('#breath .btn').color, cs('#breath h3').color],
+        night: [cs('#breath .btn').backgroundColor, cs('#breath .btn').color, cs('#breath h2').color],
         mark: document.querySelector('header .brand svg.mark') ? [cs('header .brand svg.mark .m-ust').fill, cs('header .brand svg.mark .m-alt').fill] : null,
         stripe: cs('header', '::after').backgroundImage, stripeHeight: cs('header', '::after').height,
       };
