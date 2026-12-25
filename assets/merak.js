@@ -154,7 +154,7 @@ function press(el,fn){
     mine+=p[0];theirs+=p[1];last=me;if(!me)kept++;round++;total();
     var s=M[k]+": "+p[0]+"–"+p[1]+". ";
     if(round<N)return void(out.textContent=(TR?round+". el. ":"Round "+round+". ")+s);
-    var rule=TR?" Karşındakinin kuralı tek cümle: önce paylaş, sonra rakibin son ne yaptıysa onu yap.":" Its whole rule is one sentence: share first, then do what the other one did last.";
+    var rule=TR?" Karşındakinin kuralı tek cümle: önce paylaş, sonra rakibin en son ne yaptıysa onu yap.":" Its whole rule is one sentence: share first, then do what the other one did last.";
     out.textContent=(TR?"Bitti: "+mine+"–"+theirs+". ":"Over: "+mine+"–"+theirs+". ")+(
       !kept?(TR?"Kimse kimseyi yenmedi, ikiniz de 30 aldınız.":"Nobody beat anybody, and you both got 30."):
       mine>30?(TR?"Son elde sakladın ve kazançlı çıktın, çünkü bir daha karşılaşmayacaktınız.":"You kept in the last round and it paid, because you were never going to meet again."):
@@ -215,19 +215,19 @@ function press(el,fn){
 (function(){
   var cards=$$(".kart");if(!cards.length)return;
   var box=$(".kartlar"),out=$("#kart-durum"),turn=$("#kart-cevir"),dress=$("#kart-kilik"),mode=0,shown;
-  var K=[["E","K","4","7"],TR?["Araba kullanıyor","Yürüyor","Ehliyeti var","Ehliyeti yok"]:["Driving","Walking","Has a licence","Has no licence"]];
-  var B=[["2","9","K","A"],TR?["Ehliyeti var","Ehliyeti yok","Yürüyor","Araba kullanıyor"]:["Has a licence","Has no licence","Walking","Driving"]];
+  var K=[["E","K","4","7"],TR?["Araba kullanıyor","Yürüyor","Ehliyeti var","Ehliyeti yok"]:["Driving","Walking","Has a license","Has no license"]];
+  var B=[["2","9","K","A"],TR?["Ehliyeti var","Ehliyeti yok","Yürüyor","Araba kullanıyor"]:["Has a license","Has no license","Walking","Driving"]];
   var T=TR?{
-    start:["Kural: bir yüzde sesli harf varsa öbür yüzde çift sayı var. Kuralı sınamak için hangi kartları çevirmek zorundasın? Seç, sonra çevir.","Kural: araba kullanıyorsa ehliyeti olmalı. Her kart bir kişi: bir yüzünde ne yaptığı, öbür yüzünde ehliyeti yazıyor. Kimi kontrol edersin?"],
+    start:["Kuralı sınamak için hangi kartları çevirmek zorundasın? Seç, sonra çevir.","Kural: araba kullanıyorsa ehliyeti olmalı. Her kart bir kişi: bir yüzünde ne yaptığı, öbür yüzünde ehliyeti olup olmadığı yazıyor. Kimi kontrol edersin?"],
     none:"Önce en az bir kart seç.",
     right:["Doğru: E ve 7. 7’nin arkasında A var, kural bozulmuş. Çoğu kişi 7’yi atlıyor.","Doğru: araba kullanan ve ehliyeti olmayan. Bu da E ile 7’nin aynısı, yalnız kılığı değişti."],
     wrong:["Cevap E ve 7. 7’nin arkasında A var, kural bozulmuş. 4’ün arkasında ne olursa olsun kural bozulmaz: çift sayının arkasında sesli harf olmalı diyen yok.","Cevap: araba kullanan ve ehliyeti olmayan. Ehliyeti olan yürüyebilir, bu kuralı bozmaz."],
     again:"Yeniden seç",turn:"Çevir",dress:["Aynı soru, başka kılıkta","Harflere dön"]
   }:{
-    start:["The rule: if one side has a vowel, the other side has an even number. Which cards must you turn over to test it? Pick them, then turn.","The rule: if you drive, you need a licence. Each card is a person, with what they are doing on one side and their licence on the other. Whom do you check?"],
+    start:["Which cards must you turn over to test the rule? Pick them, then turn.","The rule: if you drive, you need a license. Each card is a person, with what they are doing on one side and whether they have a license on the other. Whom do you check?"],
     none:"Pick at least one card first.",
-    right:["Right: E and 7. There is an A behind the 7, so the rule is broken. Most people leave the 7 out.","Right: the one driving and the one without a licence. That is E and 7 again, in other clothes."],
-    wrong:["It is E and 7. There is an A behind the 7, so the rule is broken. Nothing behind the 4 can break it: nobody said an even number needs a vowel.","It is the one driving and the one without a licence. Someone with a licence may walk; that breaks nothing."],
+    right:["Right: E and 7. There is an A behind the 7, so the rule is broken. Most people leave the 7 out.","Right: the one driving and the one without a license. That is E and 7 again, in other clothes."],
+    wrong:["It is E and 7. There is an A behind the 7, so the rule is broken. Nothing behind the 4 can break it: nobody said an even number needs a vowel.","It is the one driving and the one without a license. Someone with a license may walk; that breaks nothing."],
     again:"Pick again",turn:"Turn over",dress:["Same question, other clothes","Back to the letters"]
   };
   function reset(){shown=false;cards.forEach(function(c,i){$(".on",c).textContent=K[mode][i];$(".arka",c).textContent="";c.setAttribute("aria-pressed","false");c.classList.remove("acik","gerek");c.removeAttribute("aria-disabled")});
@@ -260,12 +260,13 @@ function press(el,fn){
 /* ---------- The sentence outside the ring ---------- */
 (function(){
   var svg=$(".sinir");if(!svg)return;
-  var out=$("#sinir-durum"),s=$(".cumle",svg);
-  var T=TR?["Taş şu cümle olsun: “Bu cümle, bu kurallarla ispatlanamaz.” Sence ispatlanır mı?","İspatlanırsa söylediği yanlış olur. O zaman kurallar yanlış bir şeyi ispatlamış olur ve hiçbirine güvenemeyiz. Öbürünü dene.","O zaman söylediği doğru. Doğru bir cümle var ve kurallar ona yetişemiyor. Taş elinde kaldı."]
-    :["Let the stone be this sentence: “This sentence cannot be proved with these rules.” Can it be proved?","If it can, what it says is false. Then the rules have proved something false, and none of them can be trusted. Try the other one.","Then what it says is true. There is a true sentence, and the rules cannot reach it. The stone stays in your hand."];
-  function set(k){svg.dataset.hal=k;s.style.transform=k===1?"translate(220px,150px)":"translate(480px,150px)";out.textContent=T[k]}
+  var out=$("#sinir-durum"),s=$(".cumle",svg),add=$("#sinir-ekle");
+  var T=TR?["“Bu cümle, bu kurallarla ispatlanamaz.” Sence ispatlanır mı?","İspatlanırsa söylediği yanlış olur. O zaman kurallar yanlış bir şeyi ispatlamış olur ve hiçbirine güvenemeyiz. Öbürünü dene.","O zaman söylediği doğru. Doğru bir cümle var ve kurallar ona yetişemiyor. Taş elinde kaldı.","Taş çembere girdi. Ama kurallar değişince yeni bir cümle doğdu: “Bu cümle, yeni kurallarla ispatlanamaz.” Elinde yine bir taş var."]
+    :["“This sentence cannot be proved with these rules.” Can it be proved?","If it can, what it says is false. Then the rules have proved something false, and none of them can be trusted. Try the other one.","Then what it says is true. There is a true sentence, and the rules cannot reach it. The stone stays in your hand.","The stone is in the ring. But with the new rules comes a new sentence: “This sentence cannot be proved with the new rules.” You are holding a stone again."];
+  function set(k){svg.dataset.hal=k;s.style.transform=k===1?"translate(220px,150px)":"translate(480px,150px)";out.textContent=T[k];add.hidden=k<2;if(k!==3)svg.classList.remove("eklendi")}
   $("#sinir-evet").addEventListener("click",function(){set(1)});
   $("#sinir-hayir").addEventListener("click",function(){set(2)});
+  add.addEventListener("click",function(){svg.classList.add("eklendi");set(3)});
   set(0);
 })();
 

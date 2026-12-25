@@ -106,7 +106,10 @@ html:not(.js) .suru .kayip{display:none}
 .sinir text{font-size:20px;text-anchor:middle;fill:var(--muted)}
 .sinir[data-hal="1"] .cember{stroke:var(--lal);stroke-width:3;stroke-dasharray:14 12}
 .sinir[data-hal="1"] .ic{opacity:.35}
-.sinir[data-hal="2"] .cumle .isik{opacity:.3}
+.sinir:is([data-hal="2"],[data-hal="3"]) .cumle .isik{opacity:.3}
+.sinir .eklenen{fill:var(--lal);opacity:0}
+.sinir.eklendi .eklenen{opacity:1}
+.dugmeler [hidden]{display:none}
 
 /* 1. The square */
 .kare-izgara{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px 48px;align-items:start}

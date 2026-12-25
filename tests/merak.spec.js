@@ -113,7 +113,7 @@ for (const p of PAGES) {
     await expect(page.locator('main button:visible')).toHaveCount(0);
     await expect(page.locator('#again .hikaye')).toBeVisible();
     for (const s of await page.locator('.son summary').all()) await s.click();
-    await expect(page.locator('.son details p:visible')).toHaveCount(34);
+    await expect(page.locator('.son details p:visible')).toHaveCount(35);
     await context.close();
   });
 
@@ -147,7 +147,7 @@ for (const p of PAGES) {
     const m = await page.evaluate(() => {
       const w = innerWidth;
       const spill = [...document.querySelectorAll('main text, main p, main h1, main h2, main button, main a, main .kopru')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.right > w + 0.5 || r.left < -0.5); }).map((e) => e.textContent.trim().slice(0, 30));
-      const small = [...document.querySelectorAll('main .kopru, main .parca, main .koyun:not(.kayip), main .sutun, main .anahtar, main .kart, main .dugmeler button')].map((e) => { const r = e.getBoundingClientRect(); return Math.min(r.width, r.height); });
+      const small = [...document.querySelectorAll('main .kopru, main .parca, main .koyun:not(.kayip), main .sutun, main .anahtar, main .kart, main .dugmeler button:not([hidden])')].map((e) => { const r = e.getBoundingClientRect(); return Math.min(r.width, r.height); });
       const words = [...document.querySelectorAll('main svg text')].map((e) => parseFloat(getComputedStyle(e).fontSize) * e.ownerSVGElement.getScreenCTM().a);
       return { wide: document.documentElement.scrollWidth, w, spill, small: Math.min(...small), words: Math.min(...words) };
     });
@@ -270,6 +270,9 @@ for (const p of PAGES) {
     await expect(page.locator('.sinir')).toHaveAttribute('data-hal', '1');
     await page.locator('#sinir-hayir').click();
     await expect(page.locator('.sinir')).toHaveAttribute('data-hal', '2');
+    await page.locator('#sinir-ekle').click(); // the rule goes in, a new sentence is left outside
+    await expect(page.locator('.sinir')).toHaveClass(/eklendi/);
+    await expect(page.locator('.sinir')).toHaveAttribute('data-hal', '3');
     expect(await page.locator('.gecis p').evaluateAll((els) => els.every((e) => e.textContent.endsWith('?')))).toBe(true);
     await expect(page.locator('.gecis')).toHaveCount(7);
   });
