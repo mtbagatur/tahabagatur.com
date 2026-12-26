@@ -91,3 +91,8 @@ html:not(.js) .devlet .is-tasi{display:none}
   .kilit .topuz{transition:transform .2s cubic-bezier(.23,1,.32,1)}
   .ekmek .somun,.onlu .son{transition:opacity .3s ease-out}
 }
+
+/* The small state: the three working rules answer its three questions. */
+.son .uc{margin:16px 0 0;max-width:50ch;color:var(--ink);font-size:17px}
+.son .kurallar{grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0 4px;max-width:50ch}
+.son .kurallar b{font-size:20px;margin-bottom:2px}

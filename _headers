@@ -21,6 +21,12 @@ https://tahabagatur.pages.dev/*
 /tr/live/*
   X-Robots-Tag: noindex
 
+# The role game is a game, not a search result.
+/curiosity/role/*
+  X-Robots-Tag: noindex
+/tr/curiosity/role/*
+  X-Robots-Tag: noindex
+
 # Repo-only files are served too (Pages publishes the repo root); keep them out of search results.
 /README.md
   X-Robots-Tag: noindex

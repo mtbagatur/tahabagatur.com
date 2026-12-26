@@ -80,6 +80,7 @@ for (const pg of PAGES) {
   }
 
   test(`${pg.path}: fits a 320px touch screen, with finger-sized choices at every step`, async ({ browser, baseURL }) => {
+    test.setTimeout(40000); // five taps, each waiting for the stones to settle
     const context = await browser.newContext({ baseURL, viewport: { width: 320, height: 640 }, hasTouch: true, isMobile: true });
     const page = await context.newPage();
     await page.goto(pg.path);

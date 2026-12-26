@@ -19,7 +19,9 @@ for (const p of PAGES) {
   test(`${p}: every story has its lesson, today, a worked answer and sources`, async ({ page }) => {
     await page.goto(p);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('main section > .wrap h2')).toHaveCount(8);
+    // Eight stops, and one closing part about the walker.
+    await expect(page.locator('main section > .wrap h2')).toHaveCount(9);
+    await expect(page.locator('main section:not(#me) > .wrap h2')).toHaveCount(8);
     for (const id of ['stone', 'digits', 'square', 'bridges', 'cards', 'lamps', 'again', 'open']) {
       const s = page.locator(`#${id}`);
       await expect(s.locator('.ders')).toHaveCount(1);
@@ -286,3 +288,23 @@ test('the stone changes shape while the page scrolls', async ({ page }) => {
   await page.mouse.wheel(0, 500);
   await expect.poll(() => shape.getAttribute('d')).not.toBe(before);
 });
+
+for (const p of PAGES) {
+  test(`${p}: the walk ends with where I lose track of time, after the last stop and before the letter line`, async ({ page }) => {
+    await page.goto(p);
+    const me = page.locator('#open + #me + .veda-bolum').locator('xpath=preceding-sibling::section[1]');
+    await expect(me).toHaveAttribute('id', 'me');
+    await expect(me.locator('h2')).toHaveText(tr(p) ? 'Zamanı unuttuğum yerler' : 'Where I lose track of time');
+    await expect(me.locator('p')).toHaveText(tr(p)
+      ? ['Çocukken bir kitabı açar, saatlerce kapatmazdım.', 'En çok tarih okurdum: insanı, devletleri, bir düzenin nasıl kurulup nasıl dağıldığını. Merakım hâlâ orada.', 'Bugün zamanı doğada, motosiklette, antrenmanda ve yeni bir şehrin sokaklarında da unutuyorum. Bir de bir şey kurup insanların önüne koyarken.']
+      : ['As a child I would open a book and not put it down for hours.', 'Mostly history: people, states, how an order is built and how it falls apart. My curiosity still lives there.', 'These days I also lose track of time in nature, on a motorcycle, in training and in the streets of a new city. And when I build something and put it in front of people.']);
+    // It does not run into the closing of the walk above it or the letter line below it.
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const g = await page.evaluate(() => { const b = (q) => document.querySelector(q).getBoundingClientRect(); return [b('#me h2').top - b('#open .kapi-yol').bottom, b('.veda-bolum .veda').top - b('#me .ben-text').bottom, document.documentElement.scrollWidth - innerWidth]; });
+      expect(g[0], `at ${width}px: room above`).toBeGreaterThanOrEqual(40);
+      expect(g[1], `at ${width}px: room below`).toBeGreaterThanOrEqual(40);
+      expect(g[2], `at ${width}px: sideways scroll`).toBeLessThanOrEqual(0);
+    }
+  });
+}

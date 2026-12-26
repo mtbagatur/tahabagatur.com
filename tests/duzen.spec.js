@@ -167,3 +167,21 @@ for (const p of PAGES) {
     await context.close();
   });
 }
+
+for (const p of PAGES) {
+  test(`${p}: the small state carries the three working rules, as the answers to its three questions`, async ({ page }) => {
+    await page.goto(p);
+    const son = page.locator('#state .son');
+    await expect(son.locator('.uc')).toHaveText(tr(p) ? 'Her yapının bir mimarisi var. Benimki üç kurala dayanıyor.' : 'Every structure has an architecture. Mine rests on three rules.');
+    await expect(son.locator('.kurallar li')).toHaveText(tr(p)
+      ? ['Her işin tek sahibi var. Aynı işi iki kişi yapmaz, hiçbir iş ortada kalmaz.', 'Riskli iş kapıdan geçer. Geri dönüşü zor adım önce durur ve sorar.', 'Son söz insanda. Ajanlar hazırlar, kararı ben veririm.']
+      : ['Every job has one owner. No two people do the same job, and no job is left lying around.', 'Risky work goes through a gate. A step that is hard to undo stops and asks first.', 'A person has the last word. Agents prepare, I decide.']);
+    // Under the three questions, above the step-by-step reading, one rule per line, and nothing spills on a phone.
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const g = await page.evaluate(() => { const b = (q) => document.querySelector(q).getBoundingClientRect(); const li = [...document.querySelectorAll('#state .kurallar li')].map((e) => e.getBoundingClientRect()); return { order: b('#state .bugun').bottom <= b('#state .uc').top && b('#state .kurallar').bottom <= b('#state .son details').top, stacked: li[1].top >= li[0].bottom && li[2].top >= li[1].bottom, extra: document.documentElement.scrollWidth - innerWidth }; });
+      expect(g).toEqual({ order: true, stacked: true, extra: expect.any(Number) });
+      expect(g.extra).toBeLessThanOrEqual(0);
+    }
+  });
+}

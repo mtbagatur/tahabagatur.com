@@ -33,7 +33,7 @@ const BILINGUAL_PAIRS = [
 const FILM_PAIR = ['/film/algorithm/', '/tr/film/algorithm/'];
 
 // Served and tested, but kept out of the sitemap and out of search results.
-const NOINDEX_PAGES = ['/live/', '/tr/live/'];
+const NOINDEX_PAGES = ['/live/', '/tr/live/', '/curiosity/role/', '/tr/curiosity/role/'];
 
 const SITEMAP_PAIRS = BILINGUAL_PAIRS.filter(([en]) => !NOINDEX_PAGES.includes(en));
 
@@ -378,7 +378,7 @@ test('Retired service URLs redirect away and the work pages avoid employment-see
   }
 });
 
-test('the home pages are about the person: a headline, the stones, three doors into curiosity, the roles, the game, the letter and a hello; the work page is in the menu', async ({ page }) => {
+test('the home pages are about the person: a headline, the stones, three doors into curiosity, the cast, what I have built, the letter and a hello; one line leads to the work page', async ({ page }) => {
   for (const p of ['/', '/tr/']) {
     await page.goto(p);
     await expect(page).toHaveTitle('Taha Bagatur');
@@ -387,11 +387,15 @@ test('the home pages are about the person: a headline, the stones, three doors i
     // One line under the headline, and nothing else before the stones.
     await expect(page.locator('.acilis .lede')).toHaveText([p === '/' ? 'I look for the math in stories, and the story in math.' : 'Hikâyede matematiği, matematikte hikâyeyi ararım.']);
     await expect(page.locator('.acilis a')).toHaveCount(0);
-    // Below the headline nothing talks about the job.
-    const body = (await page.locator('main').innerText()).replace(await page.locator('h1').innerText(), '');
+    // Below the headline nothing talks about the job, except the one link that leads to it.
+    const gate = page.locator(`#built .gecit a[href="${p}work/"]`);
+    await expect(gate).toHaveText(p === '/' ? 'See my engineering work →' : 'Mühendislik işlerime bak →');
+    await expect(page.locator('#built .gecit')).toContainText(p === '/' ? 'I build AI systems and keep them running.' : 'Yapay zekâ sistemleri kurar, çalışır hâlde tutarım.');
+    await expect(page.locator('main a[href*="/work/"]')).toHaveCount(1);
+    const body = (await page.locator('main').innerText()).replace(await page.locator('h1').innerText(), '').replace(await gate.innerText(), '');
     expect(body).not.toMatch(/engineer|mühendis|devops|mlops|kubernetes|LLM|\bRAG\b|\bCV\b/i);
     await expect(page.locator('a[href="/cv.pdf"]')).toHaveCount(0);
-    // The short home (Taha, 26.12) keeps the work page one step away: in the menu, on every screen size.
+    // The work page is also in the menu, on every screen size.
     const work = page.locator(`header nav a.work[href="${p}work/"]`);
     await expect(work).toHaveCount(1);
     for (const width of [320, 1280]) {
@@ -405,6 +409,8 @@ test('the home pages are about the person: a headline, the stones, three doors i
     for (const href of await page.locator(`header nav a[href^="${p}#"]`).evaluateAll((els) => els.map((a) => a.getAttribute('href')))) {
       await expect(page.locator(`main ${href.slice(href.indexOf('#'))}`), href).toHaveCount(1);
     }
+    // One note is linked: how the agents stay safe, from the cast.
+    expect(await page.locator('main a[href*="/notes/"]').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual([`${p}notes/bekci-agent-security`]);
     // One plain address, in the contact part.
     expect(await page.locator('a[href^="mailto:"]').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual(['mailto:taha@tahabagatur.com']);
     // The search snippet says what the page says: the headline and the line under it.
@@ -434,13 +440,17 @@ test('the home pages open three doors into curiosity, each with one line of what
     }
     await expect(invite.locator('.yollar li').nth(2).locator('.gloss')).toHaveText('film');
     await expect(invite.locator('img, video, canvas, .shelf')).toHaveCount(0);
-    // The roles: one heading, two sentences, one button to the role game.
+    // The roles: one heading, two sentences, the cast, then the button to the role game and one door to the small state.
     await expect(page.locator('#agents h2')).toHaveText(p === '/' ? 'I handed out the roles.' : 'Rolleri ben dağıtırdım.');
-    await expect(page.locator('#agents p')).toHaveText([p === '/' ? 'As a child I would gather my siblings and shoot films. Today I hand out the roles to AI agents.' : 'Çocukken kardeşlerimi toplar, film çekerdim. Bugün rolleri yapay zekâ ajanlarına dağıtıyorum.']);
+    await expect(page.locator('#agents .roller-soz > p').first()).toHaveText(p === '/' ? 'As a child I would gather my siblings and shoot films. Today I hand out the roles to AI agents.' : 'Çocukken kardeşlerimi toplar, film çekerdim. Bugün rolleri yapay zekâ ajanlarına dağıtıyorum.');
     await expect(page.locator(`#agents a.btn[href="${p}curiosity/role/"]`)).toHaveText(p === '/' ? 'Which role will you take today? →' : 'Bugün hangi rolü alırsın? →');
-    await expect(page.locator('#agents a')).toHaveCount(1);
+    expect(await page.locator('#agents a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual([`${p}notes/bekci-agent-security`, `${p}curiosity/role/`, `${p}curiosity/order/#state`]);
+    const state = page.locator(`#agents .yollar a[href="${p}curiosity/order/#state"]`);
+    expect(await state.evaluate((a) => [a.firstChild.textContent, a.querySelector('small').textContent])).toEqual(p === '/' ? ['A small state', 'Give them a job and see whose hands it passes through.'] : ['Küçük bir devlet', 'Bir iş ver, hangi ellerden geçtiğini gör.']);
+    // The door to the small state is drawn like the doors of Curiosity: same letters, same hint.
+    expect(await page.evaluate(() => { const f = (q) => { const a = getComputedStyle(document.querySelector(q)), s = getComputedStyle(document.querySelector(q + ' small')); return [a.fontFamily, a.fontSize, s.fontSize, s.color].join('|'); }; return f('.merak .yollar a') === f('#agents .yollar a') && f('.merak .yollar a') === f('#built .yollar a'); })).toBe(true);
     await expect(page.locator(`#breath a.btn[href="https://kiris.tahabagatur.com/${p === '/' ? 'en/' : ''}"]`)).toHaveCount(1);
-    await expect(page.locator('#built a')).toHaveCount(1);
+    expect(await page.locator('#built a').evaluateAll((els) => els.map((a) => a.getAttribute('href')))).toEqual([`https://kiris.tahabagatur.com/${p === '/' ? 'en/' : ''}`, 'https://github.com/mtbagatur/bekci', 'https://ulak.tahabagatur.com/', `${p}work/`]);
     await expect(page.locator('#agents .gloss')).toHaveCount(0);
     await expect(page.locator('footer a')).toHaveCount(0);
   }
@@ -698,7 +708,39 @@ test.describe('7. Touch feedback and wide tables', () => {
     expect(css).toMatch(/\.case-card:active[^{]*\{opacity:\.7\}/);
   });
 
-  test('no page names the private agents: the home pages speak of roles, the work pages of work', async ({ page }) => {
+  test('the cast is on the home pages: five public seats as a credit roll, no private ones, and the links that leave the site say so', async ({ page }) => {
+    const JOBS = {
+      '/': ['Hands each job to the right agent and brings me the result.', 'Turns goals into one clear task per day.', 'Checks risky commands before they run: 223 decisions in 8 days.', 'Carries updates to my phone.', 'Keeps this site and my profiles in one voice.'],
+      '/tr/': ['İşi doğru ajana verir, sonucu bana getirir.', 'Hedefleri her gün için tek net işe çevirir.', 'Riskli komutları çalışmadan önce denetler: 8 günde 223 karar.', 'Gelişmeleri telefonuma taşır.', 'Bu siteyi ve profillerimi aynı dilde tutar.'],
+    };
+    const BUILT = {
+      '/': [['Bekçi', 'Stops a coding agent’s risky commands before they run, or asks you first.', 'Open source code'], ['Ulak', 'When an agent needs approval, it brings the question to your phone. Your “yes” only goes to the question you read.', 'Product page']],
+      '/tr/': [['Bekçi', 'Kodlama ajanının riskli komutlarını çalışmadan önce durdurur ya da sana sorar.', 'Açık kaynak kodu'], ['Ulak', 'Ajan onay istediğinde soruyu telefonuna getirir. Verdiğin “evet” yalnız okuduğun soruya gider.', 'Ürün sayfası']],
+    };
+    for (const p of ['/', '/tr/']) {
+      await page.goto(p);
+      await expect(page.locator('#agents .kadro .ad')).toHaveText(['Lala', 'Kurmay', 'Bekçi', 'Ulak', 'Tuğra']);
+      await expect(page.locator('#agents .kadro .is')).toHaveText(JOBS[p]);
+      await expect(page.locator('#agents .kadro')).toContainText(p === '/' ? '223 decisions in 8 days' : '8 günde 223 karar');
+      await expect(page.locator('#agents .ozel')).toHaveText(p === '/' ? 'Some agents handle private matters; they stay off this page.' : 'Bazı ajanlar özel işlere bakar; bu sayfada yer almazlar.');
+      // A credit roll: on a wide screen the name and the job share one line, on a phone the job goes under the name.
+      const row = () => page.evaluate(() => [...document.querySelectorAll('#agents .kadro li')].map((li) => { const a = li.querySelector('.ad').getBoundingClientRect(), b = li.querySelector('.is').getBoundingClientRect(); return b.left > a.right ? 'side' : b.top >= a.bottom ? 'under' : 'mixed'; }));
+      await page.setViewportSize({ width: 1280, height: 800 });
+      expect(new Set(await row())).toEqual(new Set(['side']));
+      // The role button comes after the cast, the door to the small state after the button.
+      expect(await page.evaluate(() => { const y = (q) => document.querySelector(q).getBoundingClientRect().top; return y('#agents .kadro') < y('#agents a.btn') && y('#agents a.btn') < y('#agents .yollar'); })).toBe(true);
+      await page.setViewportSize({ width: 390, height: 800 });
+      expect(new Set(await row())).toEqual(new Set(['under']));
+      expect(await page.locator('#built .isler .yollar li').evaluateAll((els) => els.map((li) => [li.querySelector('a').firstChild.textContent, li.querySelector('small').textContent, li.querySelector('.gloss').textContent]))).toEqual(BUILT[p]);
+      for (const href of ['https://ulak.tahabagatur.com/', 'https://github.com/mtbagatur/bekci']) {
+        const a = page.locator(`#built a[href="${href}"]`);
+        await expect(a).toHaveAttribute('target', '_blank');
+        await expect(a).toHaveAttribute('rel', 'noopener noreferrer');
+        await expect(a).toHaveAccessibleDescription(p === '/' ? '(opens in a new tab)' : '(yeni sekmede açılır)');
+      }
+      // The rows come after the night scene, inside the part the menu calls Built.
+      expect(await page.evaluate(() => document.querySelector('#built .isler').getBoundingClientRect().top >= document.querySelector('#built .nefes').getBoundingClientRect().bottom)).toBe(true);
+    }
     for (const p of ['/', '/tr/', '/curiosity/role/', '/tr/curiosity/role/']) {
       await page.goto(p);
       await expect(page.locator('main .agent-list')).toHaveCount(0);
@@ -1201,14 +1243,14 @@ test.describe('16. Printing', () => {
         return {
           body: css('body', 'backgroundColor'), lead: css('#agents p', 'color'), agents: css('#agents', 'backgroundColor'),
           breath: css('#built', 'backgroundColor'), breathText: css('#breath p', 'color'), btn: css('#breath .btn', 'color'),
-          tema: css('header .tema', 'display'), mark: getComputedStyle(document.querySelector('.mark .m-ust')).fill, breathHeight: document.querySelector('#built').getBoundingClientRect().height,
+          tema: css('header .tema', 'display'), mark: getComputedStyle(document.querySelector('.mark .m-ust')).fill, breathHeight: document.querySelector('#built .nefes').getBoundingClientRect().height, rows: css('#built .isler small', 'color'),
         };
       });
       const white = ['rgb(255, 255, 255)', 'rgba(0, 0, 0, 0)'];
       expect(white).toContain(got.body);
       expect(white).toContain(got.agents);
       expect(white).toContain(got.breath);
-      for (const c of [got.lead, got.breathText, got.btn]) {
+      for (const c of [got.lead, got.breathText, got.btn, got.rows]) {
         const [r, g, b] = c.match(/\d+/g).map(Number);
         expect(r + g + b, `ink ${c} is dark`).toBeLessThan(3 * 90);
       }
